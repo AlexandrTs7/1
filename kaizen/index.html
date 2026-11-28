@@ -429,6 +429,8 @@ ol.steps li small{display:block;color:var(--muted);font-size:13px;margin-bottom:
 
 <script>
 /* ===== Настройки: ссылки (заполнить, когда будут) ===== */
+var PAGE = window.KT_PAGE || null, BASE = PAGE ? '../' : './';
+function testUrl(k){ return BASE + k + '/'; }
 var LINKS = {
   tgBot: '',                                   // бот, например https://t.me/kaizentrack_bot — пока пусто, ведём в канал
   channel: 'https://t.me/atsyrulnikov',        // Telegram-канал
@@ -563,7 +565,7 @@ function renderCards(){
     if(last) done++;
     html+='<div class="card tcard'+(last?' has':'')+'"><div class="num">0'+T.n+'</div><h3>'+esc(T.title)+'</h3><p class="muted">'+esc(T.sub)+'</p><div class="meta">'+T.meta+'</div><div class="grow"></div>'+
       (last?'<div class="done"><b>'+last.index+'</b><span class="muted">из 100 · '+esc(last.type)+'</span></div>':'')+
-      '<a class="btn '+(last?'ghost':'main')+' block" href="#test-'+k+'">'+(last?'Смотреть результат':'Пройти тест')+'</a></div>';
+      '<a class="btn '+(last?'ghost':'main')+' block" href="'+testUrl(k)+'">'+(last?'Смотреть результат':'Пройти тест')+'</a></div>';
   });
   document.getElementById('tcards').innerHTML=html;
   var dots=document.querySelectorAll('#pdots i'); ORDER.forEach(function(k,i){ dots[i].className=(d[k]&&d[k].length)?'on':''; });
@@ -583,13 +585,13 @@ function qText(T,qi){ var q=T.q[qi]; return (T.slug==='energiya' && st && st.rol
 function open(k, showLast){
   var T=TESTS[k]; if(!T){ return closeApp(); }
   document.body.classList.add('testing'); window.scrollTo(0,0);
-  document.getElementById('atitle').textContent='Тест '+T.n+' из 3';
+  document.getElementById('atitle').textContent=PAGE?'Kaizen Track':'Тест '+T.n+' из 3'; if(PAGE) document.getElementById('aclose').textContent='Сайт клуба →';
   var last=(load()[k]||[]).slice(-1)[0];
   st={k:k,T:T,i:-1,ans:[],role:null,self:null};
   if(showLast && last){ st.result=last; return renderResult(); }
   renderIntro();
 }
-function closeApp(){ document.body.classList.remove('testing'); st=null; renderCards(); if(location.hash.indexOf('#test-')===0) history.replaceState(null,'',location.pathname+location.search+'#tests'); var el=document.getElementById('tests'); if(el) el.scrollIntoView(); }
+function closeApp(){ if(PAGE){ location.href=BASE+'#tests'; return; } document.body.classList.remove('testing'); st=null; renderCards(); if(location.hash.indexOf('#test-')===0) history.replaceState(null,'',location.pathname+location.search+'#tests'); var el=document.getElementById('tests'); if(el) el.scrollIntoView(); }
 document.getElementById('aclose').onclick=closeApp;
 document.getElementById('aback').onclick=function(){
   if(!st) return;
@@ -701,21 +703,21 @@ function renderResult(){
   // точка А и следующий тест
   var d=load(), rest=ORDER.filter(function(k){ return k!==T.slug && !(d[k]&&d[k].length); });
   h+='<div class="rcard"><div class="q">Точка отсчёта сохранена</div><p class="muted">Результат записан на этом устройстве с датой. Пройдите тест снова через 12 недель, примерно '+fmtDate(r.t+84*864e5)+', и увидите рост в цифрах.</p>';
-  if(rest.length){ h+='<div class="next" style="margin-top:14px">'; rest.forEach(function(k){ h+='<a href="#test-'+k+'">'+esc(TESTS[k].title)+'<span>'+TESTS[k].meta+' →</span></a>'; }); h+='</div>'; }
+  if(rest.length){ h+='<div class="next" style="margin-top:14px">'; rest.forEach(function(k){ h+='<a href="'+testUrl(k)+'">'+esc(TESTS[k].title)+'<span>'+TESTS[k].meta+' →</span></a>'; }); h+='</div>'; }
   else { h+='<p style="margin-top:10px"><b class="gold">Все три теста пройдены: Ваша точка А собрана.</b></p>'; }
   h+='</div>';
   // CTA
-  h+='<div class="cta"><a class="btn main block" id="tgb" target="_blank" rel="noopener">Получить план на 4 недели в Telegram</a>'+
+  h+='<div class="cta"><a class="btn main block" id="tgb" target="_blank" rel="noopener">Полный разбор и план на 7 дней в Telegram</a>'+
      '<button class="btn ghost block" id="card">Сохранить карточку для сторис</button>'+
      '<button class="btn ghost block" id="share">Отправить тест другу</button>'+
      '<a class="btn ghost block" href="#price" id="club">Узнать про клуб Kaizen Track</a></div>'+
-     '<p class="small" style="margin-top:14px">В Telegram придёт план закрытия «'+esc(weak.type)+'» и напоминание о повторном замере.</p></div>';
+     '<p class="small" style="margin-top:14px">В Telegram придёт полный разбор «'+esc(weak.type)+'» и 5 дней по 15 минут, чтобы закрыть это место. Плюс напоминание о повторном замере.</p></div>';
   scr.innerHTML=h;
   var payload='kt_'+T.slug.slice(0,2)+'_'+String(r.src||'site').replace(/[^a-zA-Z0-9]/g,'').slice(0,20)+'_'+r.index+'_'+r.weak;
   document.getElementById('tgb').href = LINKS.tgBot ? LINKS.tgBot+'?start='+encodeURIComponent(payload).slice(0,64) : LINKS.channel;
-  document.getElementById('club').onclick=function(e){ e.preventDefault(); closeApp(); setTimeout(function(){ document.getElementById('price').scrollIntoView(); },30); };
+  document.getElementById('club').onclick=function(e){ e.preventDefault(); if(PAGE){ location.href=BASE+'#price'; return; } closeApp(); setTimeout(function(){ document.getElementById('price').scrollIntoView(); },30); };
   document.getElementById('share').onclick=function(){
-    var url=location.origin+location.pathname+'?src=friend#test-'+T.slug, text='Тест «'+T.title+'» от Kaizen Track. 3 минуты, попробуйте:';
+    var url=new URL(testUrl(T.slug),location.href).href+'?src=friend', text='Тест «'+T.title+'» от Kaizen Track. 3 минуты, попробуйте:';
     if(navigator.share){ navigator.share({title:T.title,text:text,url:url}).catch(function(){}); }
     else { try{ navigator.clipboard.writeText(text+' '+url); this.textContent='Ссылка скопирована'; }catch(e){ prompt('Скопируйте ссылку',url); } }
   };
@@ -745,8 +747,9 @@ function wrapText(x,t,X,Y,W,L){ var w=t.split(' '),line=''; for(var i=0;i<w.leng
 
 /* ===== Маршрутизация ===== */
 function route(){
+  if(PAGE){ return open(PAGE, true); }
   var m=location.hash.match(/^#test-(\w+)/);
-  if(m && TESTS[m[1]]){ open(m[1], true); }
+  if(m && TESTS[m[1]]){ return location.replace(testUrl(m[1])+location.search); }
   else if(document.body.classList.contains('testing')){ document.body.classList.remove('testing'); st=null; renderCards(); }
 }
 window.addEventListener('hashchange',route);
