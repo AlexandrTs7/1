@@ -112,19 +112,20 @@ body.vk header.top{top:31px}
 
 <div class="vk-panel" id="vkPanel">
   <h4 id="vkHead">Вкус сайта <span id="vkMin">свернуть</span></h4>
+  <label><input type="checkbox" data-v="person">Блок «Узнаёте себя?»</label>
   <label><input type="checkbox" data-v="dark">Тёмная тема</label>
   <label><input type="checkbox" data-v="gold">Золотые акценты</label>
   <label><input type="checkbox" data-v="anim">Микроанимации</label>
   <label><input type="checkbox" data-v="path">Горный путь</label>
   <label><input type="checkbox" data-v="video">Видео-герой</label>
-  <div class="pre"><button type="button" data-p="">Как сейчас</button><button type="button" data-p="dark,gold,anim,path,video">Всё вместе</button></div>
+  <div class="pre"><button type="button" data-p="">Как сейчас</button><button type="button" data-p="person,dark,gold,anim,path,video">Всё вместе</button></div>
 </div>
 
 <div class="vk-path" id="vkPath" aria-hidden="true"></div>
 
 <script>
 (function(){
-  var ALL=['dark','gold','anim','path','video'];
+  var ALL=['person','dark','gold','anim','path','video'];
   document.body.classList.add('vk');
   var bar=document.createElement('div'); bar.className='vk-bar'; bar.textContent='Тестовая страница: варианты оформления. Клиенты её не видят, основной сайт не меняется.';
   document.getElementById('site').insertBefore(bar,document.getElementById('site').firstChild);
@@ -132,7 +133,7 @@ body.vk header.top{top:31px}
   /* --- выбор вариантов: ?v=dark,gold или сохранённое --- */
   var q=new URLSearchParams(location.search).get('v'), on;
   if(q!==null) on=q.split(',').filter(function(x){return ALL.indexOf(x)>=0;});
-  else { try{ on=JSON.parse(localStorage.getItem('kt_vkus')||'null'); }catch(e){} if(!on) on=['dark','gold','anim','path','video']; }
+  else { try{ on=JSON.parse(localStorage.getItem('kt_vkus')||'null'); }catch(e){} if(!on) on=ALL.slice(); if(on.indexOf('person')<0) on.unshift('person'); }
   var boxes=document.querySelectorAll('#vkPanel input');
   function apply(){
     ALL.forEach(function(v){ document.body.classList.toggle('v-'+v,on.indexOf(v)>=0); });
@@ -149,7 +150,7 @@ body.vk header.top{top:31px}
   var io=null;
   function reveal(){
     if(io) return;
-    var sel='#site section h2, #site section .lead, #site .card, #site .ladder div, #site .rhythm div, #site details, #site .phrase, #site .next-test, #site .pointa, #site .case-you, #site .whochips';
+    var sel='#site section h2, #site section .lead, #site .card, #site .ladder div, #site .rhythm div, #site details, #site .phrase, #site .next-test, #site .pointa, #site .case-you, #site .whochips, #site .ptime li, #site .pthinks button, #site .pwant div';
     var els=document.querySelectorAll(sel);
     io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
     els.forEach(function(el){ if(el.closest('.hero')) return; el.classList.add('rv');
@@ -160,7 +161,7 @@ body.vk header.top{top:31px}
   }
 
   /* --- горный путь --- */
-  var CP=[['tests','Точка А'],['system','Система'],['program','Программа'],['how','Клуб'],['club-people','Люди'],['price','Вступить']];
+  var CP=[['you','Это Вы'],['tests','Точка А'],['system','Система'],['program','Программа'],['how','Клуб'],['club-people','Люди'],['price','Вступить']];
   var built=false, pv, ph;
   function buildPath(){
     if(built) return; built=true;

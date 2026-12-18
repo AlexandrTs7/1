@@ -36,6 +36,11 @@ s = re.sub(r'<title>.*?</title>', '<title>Тестовая страница вк
 s = s.replace('</head>', '<meta name="robots" content="noindex,nofollow">\n<script>window.KT_BASE=\'../\';</script>\n</head>', 1)
 addon = open(os.path.join(HERE, 'vkus_addon.html'), encoding='utf-8').read()
 s = s.replace('</body>', addon + '\n</body>', 1)
+# Блок про человека из ЦА — сразу после первого экрана
+person = open(os.path.join(HERE, 'vkus_person.html'), encoding='utf-8').read()
+anchor = '<section class="light">\n  <div class="wrap">\n    <p class="phrase">'
+assert anchor in s
+s = s.replace(anchor, person + '\n' + anchor, 1)
 os.makedirs(os.path.join(HERE, 'vkus'), exist_ok=True)
 open(os.path.join(HERE, 'vkus', 'index.html'), 'w', encoding='utf-8').write(s)
 print('kaizen/vkus/index.html')
