@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Выдающийся год · бесплатный челлендж 27–31 декабря</title>
+<meta name="description" content="Как спланировать 2027, когда непонятно, что будет. 5 дней по 20–30 минут, и к Новому году у Вас готовый план. Бесплатно.">
+<meta property="og:title" content="Выдающийся год · 5 дней, чтобы собрать свой 2027">
+<meta property="og:description" content="Как спланировать 2027, когда непонятно, что будет. Бесплатный челлендж 27–31 декабря.">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B1E33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Продающая страница челленджа «Выдающийся год». Тестовая. Бренд-кит Kaizen Track. */
+:root{
+  --navy:#0B1E33; --navy2:#10283F; --navy3:#173351; --gold:#D6A25E; --gold2:#E7BE85;
+  --light:#F6F2E8; --steel:#7A8A9A;
+  --muted:rgba(246,242,232,.68); --line:rgba(246,242,232,.16); --line2:rgba(246,242,232,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+html,body{background:var(--navy);color:var(--light)}
+body{font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.1;text-wrap:balance}
+a{color:inherit}
+.in{max-width:760px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px)) 0 max(20px,env(safe-area-inset-right,0px))}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{width:34px;height:34px}
+.brand b{font:800 15px Manrope,sans-serif;letter-spacing:.12em}
+.brand b span{color:var(--gold)}
+header a.top{font:700 14px Manrope,sans-serif;text-decoration:none;color:var(--gold);border:1.5px solid rgba(214,162,94,.5);border-radius:10px;padding:8px 12px}
+section{padding:56px 0;border-top:1px solid var(--line2)}
+.hero{padding:34px 0 60px;border:0;position:relative}
+.badge{display:inline-flex;gap:8px;flex-wrap:wrap;font:700 13px Manrope,sans-serif;color:var(--navy);background:var(--gold);border-radius:20px;padding:6px 14px}
+h1{font-size:clamp(40px,10vw,64px);margin-top:20px}
+h1 em{font-style:normal;color:var(--gold)}
+.sub{font:700 clamp(21px,4.6vw,27px)/1.25 Manrope,sans-serif;margin-top:14px;color:var(--light)}
+.lead{color:var(--muted);margin-top:16px;font-size:18px;max-width:600px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:28px}
+.facts div{background:var(--navy2);border:1px solid var(--line2);border-radius:16px;padding:14px}
+.facts b{display:block;font:800 24px/1.1 Manrope,sans-serif;color:var(--gold)}
+.facts span{font-size:14px;color:var(--muted)}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;font:800 17px Manrope,sans-serif;border:0;border-radius:14px;padding:18px 20px;cursor:pointer;margin-top:26px;background:var(--gold);color:var(--navy);transition:background .15s}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;color:var(--light);border:1.5px solid var(--line);margin-top:12px}
+.btn.ghost:hover{border-color:var(--gold)}
+.note{font-size:14px;color:var(--muted);margin-top:12px;text-align:center}
+.note b{color:var(--light)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h2{font-size:clamp(28px,6vw,38px)}
+h2 + p{color:var(--muted);margin-top:12px}
+.pains{list-style:none;display:grid;gap:10px;margin-top:24px}
+.pains li{background:var(--navy2);border:1px solid var(--line2);border-radius:16px;padding:16px 18px;font:600 18px/1.35 Manrope,sans-serif}
+.pains li::before{content:"«";color:var(--gold)}
+.pains li::after{content:"»";color:var(--gold)}
+.turn{margin-top:22px;font-size:18px}
+.turn b{color:var(--gold2)}
+.get{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.get div{background:var(--navy2);border:1px solid var(--line2);border-radius:18px;padding:18px}
+.get b{display:block;font:800 18px Manrope,sans-serif;margin-bottom:6px}
+.get p{font-size:15px;color:var(--muted)}
+.get .wide{grid-column:1/-1;background:rgba(214,162,94,.1);border:1.5px solid var(--gold)}
+.prog{list-style:none;margin-top:26px;position:relative}
+.prog li{display:grid;grid-template-columns:92px 1fr;gap:16px;padding:0 0 22px;position:relative}
+.prog li::before{content:"";position:absolute;left:45px;top:34px;bottom:0;width:2px;background:var(--line)}
+.prog li:last-child::before{display:none}
+.prog .d{display:flex;flex-direction:column;align-items:center;justify-content:center;width:92px;height:64px;border-radius:16px;background:var(--navy2);border:1.5px solid var(--line);position:relative;z-index:1}
+.prog .d b{font:800 20px/1 Manrope,sans-serif;color:var(--gold)}
+.prog .d span{font:600 12px Manrope,sans-serif;color:var(--muted);margin-top:4px}
+.prog h3{font-size:20px;margin-top:6px}
+.prog p{font-size:15px;color:var(--muted);margin-top:4px}
+.prog li.live .d{border-color:var(--gold);background:rgba(214,162,94,.12)}
+.why{display:grid;gap:12px;margin-top:24px}
+.why>div{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start}
+.why i{font:800 28px/56px Manrope,sans-serif;font-style:normal;color:var(--gold);text-align:center;background:var(--navy2);border-radius:16px;height:56px}
+.why b{display:block;font:800 18px Manrope,sans-serif;margin-top:4px}
+.why p{font-size:15px;color:var(--muted)}
+.steps{counter-reset:s;list-style:none;display:grid;gap:10px;margin-top:22px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:12px;font-size:16px}
+.steps li::before{content:counter(s);font:800 16px/36px Manrope,sans-serif;text-align:center;width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--navy)}
+.steps b{font-family:Manrope,sans-serif}
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.who div{background:var(--navy2);border-radius:18px;padding:18px;border:1px solid var(--line2)}
+.who h3{font-size:17px;margin-bottom:10px}
+.who ul{padding-left:18px;font-size:15px;color:var(--muted)}
+.who li+li{margin-top:6px}
+.who .no h3{color:var(--steel)}
+.who .yes h3{color:var(--gold)}
+.host{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:center;margin-top:22px;background:var(--navy2);border-radius:20px;padding:20px;border:1px solid var(--line2)}
+.ava{width:96px;height:96px;border-radius:50%;background:var(--navy3);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font:800 32px Manrope,sans-serif;color:var(--gold)}
+.host b{font:800 20px Manrope,sans-serif;display:block}
+.host p{font-size:15px;color:var(--muted);margin-top:4px}
+details{background:var(--navy2);border:1px solid var(--line2);border-radius:16px;margin-top:10px}
+summary{cursor:pointer;list-style:none;padding:16px 18px;font:700 17px Manrope,sans-serif;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{padding:0 18px 16px;color:var(--muted);font-size:16px}
+.final{text-align:center;padding-bottom:30px}
+.final h2{margin:0 auto;max-width:560px}
+.final .sub{font-size:19px;color:var(--muted);font-weight:600}
+.count{display:flex;justify-content:center;gap:10px;margin-top:22px}
+.count div{background:var(--navy2);border-radius:14px;padding:10px 14px;min-width:72px}
+.count b{display:block;font:800 28px/1 Manrope,sans-serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.count span{font-size:12px;color:var(--muted)}
+footer{padding:30px 0 40px;font-size:12px;color:var(--muted);text-align:center;line-height:1.6;border-top:1px solid var(--line2)}
+.sticky{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(11,30,51,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line2);transform:translateY(110%);transition:transform .25s;z-index:5}
+.sticky.on{transform:none}
+.sticky a{margin:0 auto;max-width:520px;padding:14px}
+@media (max-width:520px){.hero{padding-top:22px}.lead{font-size:16px}.facts{gap:8px;margin-top:22px}.facts div{padding:12px}.facts span{font-size:13px;line-height:1.35;display:block}.facts b{font-size:19px}.get,.who{grid-template-columns:1fr}.prog li{grid-template-columns:76px 1fr;gap:12px}.prog .d{width:76px;height:58px}.prog li::before{left:37px}.host{grid-template-columns:72px 1fr}.ava{width:72px;height:72px;font-size:24px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticky{transition:none}}
+</style>
+</head>
+<body>
+<div class="in">
+<header>
+  <a class="brand" href="../" aria-label="Kaizen Track, на главную">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#F6F2E8"/><stop offset="1" stop-color="#D6A25E"/></linearGradient></defs><path d="M18 22a20 20 0 0 1 36 6" fill="none" stroke="#D6A25E" stroke-width="3.2" stroke-linecap="round"/><path d="M4 52 L22 34 L28 40 L38 22 L58 52" fill="none" stroke="url(#lg)" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 52c6-4 2-8 8-11" fill="none" stroke="#D6A25E" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <b>KAIZEN <span>TRACK</span></b>
+  </a>
+  <a class="top js-join" href="#join">Участвовать</a>
+</header>
+
+<section class="hero">
+  <span class="badge">Бесплатно · 27–31 декабря · онлайн</span>
+  <h1>Выдающийся <em>год</em></h1>
+  <p class="sub">Как спланировать 2027, когда непонятно, что будет</p>
+  <p class="lead">5 дней по 20–30 минут. К Новому году у Вас готовый план на 2027: три главные цели, запасной сценарий на случай, если всё пойдёт не так, и первые 12 недель по шагам.</p>
+  <div class="facts">
+    <div><b>5 дней</b><span>по одному заданию</span></div>
+    <div><b>20–30 мин</b><span>в день, в удобное время</span></div>
+    <div><b>1 эфир</b><span>разбор планов 30.12</span></div>
+  </div>
+  <a class="btn js-join" id="join" href="#" target="_blank" rel="noopener">Участвовать бесплатно</a>
+  <p class="note">Кнопка откроет чат челленджа в Telegram. Или напишите слово <b>ГОД</b> в директ <a href="https://instagram.com/atsyrulnikov" target="_blank" rel="noopener">@atsyrulnikov</a>.</p>
+</section>
+
+<section>
+  <h2>Знакомо?</h2>
+  <ul class="pains">
+    <li>Непонятно, что будет в следующем году. Какой смысл что-то планировать?</li>
+    <li>Знаю, что надо сесть и подумать о годе, но откладываю</li>
+    <li>Дела наваливаются, и год проходит в режиме «тушу пожары»</li>
+    <li>Каждый январь ставлю цели, а к февралю про них уже не помню</li>
+  </ul>
+  <p class="turn">Когда всё меняется, хочется не планировать вовсе. Но именно в такой год план нужнее всего. <b>Просто он должен быть другим: короче, гибче и с запасом.</b></p>
+</section>
+
+<section>
+  <h2>Что у Вас будет 31 декабря</h2>
+  <div class="get">
+    <div class="wide"><b>Ваш план на 2027 на одной странице</b><p>Сохраняется у Вас: личная ссылка, PDF и карточка «Мой выдающийся 2027» для сторис.</p></div>
+    <div><b>Итоги 2026</b><p>Победы, уроки и то, что Вы забираете в новый год.</p></div>
+    <div><b>Образ 2027</b><p>Что для Вас важно при любом раскладе, а не «как у всех».</p></div>
+    <div><b>3 цели с запасом</b><p>Для каждой цели два сценария: как задумано и если всё пойдёт не так.</p></div>
+    <div><b>Первые 12 недель</b><p>Где Вы будете к апрелю, первый шаг и час на себя каждую неделю.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Программа по дням</h2>
+  <p>Каждое утро в 8:00 по Алматы открывается задание дня. Его можно сделать в любое время до вечера.</p>
+  <ol class="prog">
+    <li><div class="d"><b>27</b><span>вс</span></div><div><h3>Итоги 2026</h3><p>7 вопросов о годе. Что получилось, что пошло не так и как Вы справились.</p></div></li>
+    <li><div class="d"><b>28</b><span>пн</span></div><div><h3>Чего я хочу, даже если всё изменится</h3><p>Образ 31 декабря 2027 по шести сферам жизни и письмо себе из будущего.</p></div></li>
+    <li><div class="d"><b>29</b><span>вт</span></div><div><h3>3 цели и план с запасом</h3><p>Что убрать, что уменьшить, что добавить. Три цели и запасной сценарий для каждой.</p></div></li>
+    <li class="live"><div class="d"><b>30</b><span>ср · эфир</span></div><div><h3>Почему цели умирают в феврале</h3><p>Короткий тест покажет Ваш тип срыва и защиту от него. Вечером в 20:00 эфир: разбираю планы участников вживую.</p></div></li>
+    <li><div class="d"><b>31</b><span>чт</span></div><div><h3>12 недель вместо года</h3><p>Раскладываем цели на первые 12 недель, расписываем первую неделю и встречаем 2027 с готовым планом.</p></div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Почему это работает, когда всё меняется</h2>
+  <div class="why">
+    <div><i>12</i><div><b>12 недель вместо года</b><p>Год целиком в такое время не спланируешь, а 12 недель можно. В апреле Вы сверите план с жизнью и спланируете следующие 12.</p></div></div>
+    <div><i>2</i><div><b>Два сценария для каждой цели</b><p>Запасной сценарий держит цель живой в трудный месяц, и план не рушится от первой неожиданности.</p></div></div>
+    <div><i>3</i><div><b>Не больше трёх целей</b><p>Чем меньше целей, тем больше шансов, что они доживут до весны.</p></div></div>
+    <div><i>1</i><div><b>Не в одиночку</b><p>Общий чат, короткий отчёт каждый день и эфир с разбором. Так проще дойти до конца.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Как проходит челлендж</h2>
+  <ol class="steps">
+    <li><span><b>Вступаете в чат</b> челленджа в Telegram. Это бесплатно.</span></li>
+    <li><span><b>Каждое утро</b> в чате появляется ссылка на задание дня. Ответы Вы пишете прямо на странице, они сохраняются только у Вас.</span></li>
+    <li><span><b>Отправляете в чат</b> короткий отчёт в одну строку. Текст отчёта страница подскажет сама.</span></li>
+    <li><span><b>30 декабря в 20:00</b> эфир: разбор планов участников вживую.</span></li>
+    <li><span><b>31 декабря</b> у Вас готовый план на 2027.</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Кому подойдёт</h2>
+  <div class="who">
+    <div class="yes"><h3>Подойдёт, если Вы</h3><ul><li>хотите войти в 2027 с ясным планом, а не с «посмотрим»</li><li>ведёте своё дело или отвечаете за результат и устали тушить пожары</li><li>ставили цели раньше, но они не доживали до весны</li><li>готовы уделить 20–30 минут в день пять дней подряд</li></ul></div>
+    <div class="no"><h3>Не подойдёт, если</h3><ul><li>ищете мотивационную речь без работы руками</li><li>хотите, чтобы план за Вас составил кто-то другой</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>Кто ведёт</h2>
+  <div class="host">
+    <div class="ava" aria-hidden="true">АЦ</div>
+    <div><b>Александр Цырульников</b><p>Бизнес-трекер, работаю с собственниками бизнеса. Веду клуб планирования жизни и энергии Kaizen Track. Алматы.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Вопросы</h2>
+  <details><summary>Это правда бесплатно?</summary><p>Да. Челлендж бесплатный, оплаты и скрытых платежей нет.</p></details>
+  <details><summary>Сколько времени нужно?</summary><p>20–30 минут в день, 5 дней подряд. Задание можно сделать в любое время до вечера.</p></details>
+  <details><summary>Что если я пропущу день?</summary><p>Все задания остаются открытыми. Пропущенный день можно догнать за один вечер.</p></details>
+  <details><summary>Нужно ли что-то устанавливать?</summary><p>Нет. Нужны только Telegram и браузер на телефоне или компьютере.</p></details>
+  <details><summary>Мои ответы кто-то увидит?</summary><p>Нет. Ответы хранятся только у Вас в браузере. В чат Вы пишете лишь то, чем сами решите поделиться.</p></details>
+  <details><summary>Можно присоединиться после 27 декабря?</summary><p>Да, до 31 декабря. Вы начнёте с первого дня и догоните группу.</p></details>
+</section>
+
+<section class="final">
+  <h2>Встретьте 2027 с готовым планом</h2>
+  <p class="sub">Старт 27 декабря в 8:00 по Алматы</p>
+  <div class="count" id="count" aria-live="polite"></div>
+  <a class="btn js-join" href="#" target="_blank" rel="noopener">Участвовать бесплатно</a>
+  <p class="note">Или слово <b>ГОД</b> в директ <a href="https://instagram.com/atsyrulnikov" target="_blank" rel="noopener">@atsyrulnikov</a></p>
+</section>
+</div>
+<footer>Kaizen Track · клуб планирования жизни и энергии<br><a href="../">на главную</a></footer>
+<div class="sticky" id="sticky"><a class="btn js-join" href="#" target="_blank" rel="noopener">Участвовать бесплатно · 27–31 декабря</a></div>
+
+<script>
+{
+/* ===== Настройки ===== */
+const LINKS = {
+  chat: '',                                   // ссылка-приглашение в Telegram-чат челленджа
+  fallback: 'https://t.me/atsyrulnikov'       // пока чата нет, ведём в канал
+};
+const START = Date.UTC(2026, 11, 27, 3);      // 27.12.2026, 8:00 по Алматы (UTC+5)
+const END = Date.UTC(2027, 0, 1, 0);          // после этого регистрация закрыта
+/* ===================== */
+
+const q = new URLSearchParams(location.search);
+const src = (q.get('src') || '').replace(/[^a-zA-Z0-9_\-]/g, '').slice(0, 40);
+try { if (src) localStorage.setItem('kt_god_src', src); } catch (e) {}
+const href = LINKS.chat || LINKS.fallback;
+const now = Date.now();
+const started = now >= START;
+
+document.querySelectorAll('.js-join').forEach(a => {
+  if (a.classList.contains('top')) return;
+  a.href = href;
+  if (started && now < END) a.textContent = a.closest('.sticky') ? 'Челлендж идёт · присоединиться' : 'Присоединиться: челлендж уже идёт';
+});
+
+const box = document.getElementById('count');
+const pl = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; };
+const tick = () => {
+  const ms = START - Date.now();
+  if (ms <= 0) { box.innerHTML = '<a class="btn ghost" style="margin-top:0" href="zadaniya/">Перейти к заданиям</a>'; return; }
+  const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
+  box.innerHTML = [[d, pl(d, 'день', 'дня', 'дней')], [h, pl(h, 'час', 'часа', 'часов')], [m, pl(m, 'минута', 'минуты', 'минут')]].map(([n, l]) => '<div><b>' + n + '</b><span>' + l + '</span></div>').join('');
+};
+tick(); setInterval(tick, 30000);
+
+const sticky = document.getElementById('sticky'), hero = document.getElementById('join');
+const io = new IntersectionObserver(([e]) => sticky.classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0));
+io.observe(hero);
+}
+</script>
+</body>
+</html>

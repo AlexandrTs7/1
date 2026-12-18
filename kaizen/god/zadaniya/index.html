@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Выдающийся год · челлендж Kaizen Track</title>
+<meta name="description" content="5 дней по 20–30 минут. К Новому году у Вас готовый план на 2027, даже если непонятно, что будет.">
+<meta property="og:title" content="Выдающийся год · 5 дней, чтобы собрать свой 2027">
+<meta property="og:description" content="Как спланировать 2027, когда непонятно, что будет. 5 дней по 20–30 минут, бесплатно.">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B1E33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Челлендж «Выдающийся год». Тестовая страница. Оформление по бренд-киту Kaizen Track. */
+:root{
+  --navy:#0B1E33; --navy2:#10283F; --navy3:#173351; --gold:#D6A25E; --gold2:#E7BE85;
+  --light:#F6F2E8; --steel:#7A8A9A;
+  --muted:rgba(246,242,232,.66); --line:rgba(246,242,232,.16); --line2:rgba(246,242,232,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--navy);color:var(--light);min-height:100%}
+body{font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.12;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:600px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px)) 48px max(20px,env(safe-area-inset-right,0px));min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line2)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{width:34px;height:34px}
+.brand b{font:800 15px Manrope,sans-serif;letter-spacing:.12em}
+.brand b span{color:var(--gold)}
+header small{font:600 12px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.kicker{font:700 12px/1 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:30px 0 14px}
+h1{font-size:36px}
+h1 em{font-style:normal;color:var(--gold)}
+h2{font-size:27px}
+h3{font-size:18px;margin:28px 0 6px}
+.lead{color:var(--muted);margin-top:14px;font-size:17px}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;font:800 16px Manrope,sans-serif;border:0;border-radius:14px;padding:17px 20px;cursor:pointer;margin-top:22px;transition:background .15s,border-color .15s}
+.btn.main{background:var(--gold);color:var(--navy)}
+.btn.main:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;color:var(--light);border:1.5px solid var(--line);margin-top:12px}
+.btn.ghost:hover{border-color:var(--gold)}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.center{text-align:center}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* дни */
+.days{list-style:none;display:grid;gap:10px;margin-top:24px}
+.days li a,.days li div{display:grid;grid-template-columns:58px 1fr;gap:14px;align-items:center;background:var(--navy2);border:1px solid var(--line2);border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--muted);font-size:14px}
+.days li a:hover{border-color:var(--gold)}
+.days b{font:700 11px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.days strong{display:block;font:800 16px Manrope,sans-serif;color:var(--light)}
+.days .st{display:block;font:700 12px Manrope,sans-serif;color:var(--muted);margin-top:4px}
+.days .done .st{color:var(--gold)}
+.days .lock{opacity:.6}
+.tabs{display:flex;gap:6px;margin-top:22px;overflow-x:auto;padding-bottom:4px}
+.tabs button{flex:1;min-width:44px;white-space:nowrap;background:var(--navy2);color:var(--muted);border:1.5px solid var(--line2);border-radius:12px;padding:9px 6px;font:700 13px Manrope,sans-serif;cursor:pointer}
+.tabs button.on{border-color:var(--gold);color:var(--light)}
+.tabs button.ok{color:var(--gold)}
+.tabs button:disabled{opacity:.45;cursor:default}
+.meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font:600 13px Manrope,sans-serif;color:var(--muted)}
+.meta span{background:var(--navy2);border-radius:20px;padding:5px 12px}
+.video{margin-top:20px;border-radius:16px;overflow:hidden;background:var(--navy2);aspect-ratio:16/9}
+.video iframe{width:100%;height:100%;border:0}
+/* поля */
+.f{margin-top:20px}
+.f label{display:block;font:700 15px/1.35 Manrope,sans-serif;margin-bottom:8px}
+.f .h{display:block;font-size:13.5px;color:var(--muted);margin:-4px 0 8px}
+.f input,.f textarea{width:100%;background:var(--navy2);color:var(--light);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:400 16px/1.45 Inter,sans-serif}
+.f textarea{min-height:92px;resize:vertical}
+.f input::placeholder,.f textarea::placeholder{color:rgba(246,242,232,.34)}
+.f input:focus,.f textarea:focus{border-color:var(--gold);outline:none}
+.f .multi{display:grid;gap:8px}
+.goal{background:var(--navy2);border:1px solid var(--line2);border-radius:18px;padding:4px 16px 18px;margin-top:16px}
+.goal .f input,.goal .f textarea{background:var(--navy)}
+.goal h3{margin-top:16px;color:var(--gold)}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid4 .f{margin-top:8px}
+.grid4 textarea{min-height:80px}
+.choices{display:grid;gap:10px}
+.choices button{display:block;width:100%;text-align:left;background:var(--navy2);color:var(--light);border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;cursor:pointer;font:400 14px/1.4 Inter,sans-serif}
+.choices button b{display:block;font:800 16px Manrope,sans-serif;margin-bottom:3px}
+.choices button span{color:var(--muted)}
+.choices button.sel{border-color:var(--gold);background:rgba(214,162,94,.12)}
+.tip{background:rgba(214,162,94,.1);border:1.5px solid var(--gold);border-radius:16px;padding:14px 16px;margin-top:14px;font-size:15px}
+.tip b{font-family:Manrope,sans-serif}
+.more{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;background:var(--navy3);border-radius:14px;padding:14px 16px;font:700 15px Manrope,sans-serif;margin-top:14px}
+.more span{color:var(--gold)}
+.saved{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--navy3);color:var(--muted);font:600 13px Manrope,sans-serif;border-radius:20px;padding:7px 14px;opacity:0;transition:opacity .3s;pointer-events:none}
+.saved.on{opacity:1}
+.card{background:var(--navy2);border:1px solid var(--line2);border-radius:20px;padding:20px;margin-top:16px}
+.card .q{font:700 12px Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.card.key{background:rgba(214,162,94,.1);border:1.5px solid var(--gold)}
+.card p+p{margin-top:8px}
+.card ul{padding-left:18px}
+.card li+li{margin-top:6px}
+.line{font:600 15px Manrope,sans-serif;background:var(--navy);border:1.5px dashed var(--line);border-radius:12px;padding:12px 14px;word-break:break-word;white-space:pre-wrap}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.small{font:700 14px Manrope,sans-serif;background:var(--navy3);color:var(--light);border:0;border-radius:10px;padding:10px 14px;cursor:pointer;text-decoration:none}
+.small:hover{background:#1f4166}
+.pg{margin-top:8px}
+.pg b{color:var(--gold2);font-family:Manrope,sans-serif}
+.pg .sub{color:var(--muted);font-size:14px}
+.banner{background:var(--navy3);border:1.5px solid var(--gold);border-radius:16px;padding:14px 16px;margin-top:18px;font-size:15px}
+footer{margin-top:auto;padding-top:36px;font-size:12px;color:var(--muted);text-align:center;line-height:1.6}
+footer a{color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.scr{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}
+@media (max-width:420px){h1{font-size:30px}h2{font-size:24px}.grid4{grid-template-columns:1fr}}
+@media print{
+  :root{--navy:#fff;--navy2:#fff;--navy3:#fff;--light:#111;--muted:#444;--line:#bbb;--line2:#ddd;--gold:#9a6a2c;--gold2:#9a6a2c}
+  header,footer,.noprint,.tabs,.saved{display:none!important}
+  .card{break-inside:avoid;border:1px solid #ccc}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="../../" aria-label="Kaizen Track, на главную">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#F6F2E8"/><stop offset="1" stop-color="#D6A25E"/></linearGradient></defs><path d="M18 22a20 20 0 0 1 36 6" fill="none" stroke="#D6A25E" stroke-width="3.2" stroke-linecap="round"/><path d="M4 52 L22 34 L28 40 L38 22 L58 52" fill="none" stroke="url(#lg)" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 52c6-4 2-8 8-11" fill="none" stroke="#D6A25E" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <b>KAIZEN <span>TRACK</span></b>
+  </a>
+  <small>Челлендж · 5 дней</small>
+</header>
+<main id="app"></main>
+<footer>Kaizen Track · клуб планирования жизни и энергии<br>Ваши ответы хранятся только у Вас в браузере · <a href="../../">на главную</a></footer>
+</div>
+<div class="saved" id="saved" aria-live="polite">Сохранено</div>
+
+<script>
+/* ===== Настройки: меняются здесь ===== */
+var CFG = {
+  start: '2026-12-27',        // день 1; каждый следующий день открывается в 8:00 по Алматы
+  openHour: 8,
+  tz: 5,                      // Алматы, UTC+5
+  live: '30 декабря, 20:00',  // эфир «Разбор планов»
+  meeting: '6 января',        // открытая встреча клуба
+  seasonStart: '11 января'
+};
+var LINKS = {
+  chat: '',                                  // ссылка-приглашение в Telegram-чат челленджа (пока пусто → канал)
+  channel: 'https://t.me/atsyrulnikov',
+  live: '',                                  // ссылка на эфир 30.12
+  meeting: '',                               // ссылка на открытую встречу 6.01
+  videos: ['', '', '', '', '']               // YouTube-ссылки на видео дня 1–5
+};
+/* ===================================== */
+
+var KEY = 'kt_god_2027';
+var Q = new URLSearchParams(location.search);
+var PREVIEW = Q.has('preview');
+var SRC = (Q.get('src') || '').replace(/[^a-zA-Z0-9_\-]/g, '').slice(0, 40);
+var S = load();
+if (SRC && !S.src) { S.src = SRC; save(true); }
+
+var SPH = [
+  ['sp_h', 'Здоровье и энергия'], ['sp_s', 'Деньги и запас прочности'], ['sp_d', 'Дело и работа'],
+  ['sp_e', 'Близкие и окружение'], ['sp_f', 'Свобода и время'], ['sp_b', 'Радость и яркая жизнь']
+];
+var TYPES = [
+  {id: 'o', name: 'Не свои цели', ph: 'Цели поставлены из «так надо», поэтому на них нет сил.', fix: 'Проверьте каждую цель вопросом «я этого хочу или так надо?». Оставьте те, где есть «хочу», или найдите в цели свой смысл.'},
+  {id: 'g', name: 'Цели в голове', ph: 'Цели, которых нет на бумаге, проигрывают любой срочной задаче.', fix: 'Запишите 3 цели одной строкой каждая и держите их там, где видите каждый день: экран телефона, первая страница ежедневника.'},
+  {id: 'p', name: 'Всё и сразу', ph: 'Целей больше, чем сил, и ни одна не получает достаточно внимания.', fix: 'Не больше 3 целей. Всё остальное в список «не в эти 12 недель», к нему вернётесь в апреле.'},
+  {id: 'r', name: 'Рывок без ритма', ph: 'Старт сильный, но без еженедельной сверки цели тают к февралю.', fix: 'Час на себя раз в неделю в одно и то же время. В этот час Вы сверяете план с жизнью и выбираете шаги на неделю.'}
+];
+
+function g(id) { return S.a[id] || ''; }
+function goalName(i) { return g('g' + i + '_name') || ('Цель ' + i); }
+
+var DAYS = [
+  {n: 1, title: 'Итоги 2026', min: '20 минут',
+   intro: 'Прежде чем планировать новый год, честно посмотрим на этот. Не чтобы себя оценить, а чтобы забрать в 2027 то, что сработало, даже в непростой год.',
+   f: [
+     {t: 'multi', id: 'd1_win', n: 3, l: 'Три победы 2026 года', h: 'Большие и маленькие. То, чем Вы гордитесь.'},
+     {t: 'area', id: 'd1_hard', l: 'Что пошло не по плану и как Вы с этим справились?', h: 'Именно это и есть Ваша устойчивость. Она пригодится в 2027.'},
+     {t: 'multi', id: 'd1_lesson', n: 3, l: 'Три урока года'},
+     {t: 'area', id: 'd1_take', l: 'Что забираю с собой в 2027?', h: 'Привычки, люди, подходы, которые работали.'},
+     {t: 'area', id: 'd1_leave', l: 'Что оставляю в 2026?'},
+     {t: 'text', id: 'd1_word', l: 'Одним словом: каким был Ваш 2026?'}
+   ],
+   report: function () { return 'День 1 ✓ Моя победа 2026: ' + (g('d1_win_1') || '…'); }},
+  {n: 2, title: 'Чего я хочу, даже если всё изменится', min: '30 минут',
+   intro: 'Обстоятельства мы не выбираем. А то, что для Вас важно, остаётся при любом раскладе. Представьте 31 декабря 2027 года: год получился выдающимся. Что в нём есть?',
+   test: {href: '../../karta/?src=god', text: 'Не проходили тест «Куда Вы идёте»? Он покажет, какие сферы просят внимания'},
+   f: [
+     {t: 'h', l: '31 декабря 2027. В каждой сфере у меня…'},
+     {t: 'sph'},
+     {t: 'area', id: 'd2_core', l: 'Что из этого важно для Вас при любом раскладе?', h: 'Даже если год будет трудным, это Вы хотите сохранить или получить.'},
+     {t: 'area', id: 'd2_letter', l: 'Письмо себе из 31 декабря 2027', h: '5–7 предложений. Начните с «Этот год получился выдающимся, потому что…»', big: 1},
+     {t: 'text', id: 'd2_phrase', l: 'Одна главная фраза Вашего 2027', h: 'Её Вы увидите в итоговом плане.'}
+   ],
+   report: function () { return 'День 2 ✓ Мой 2027 одной фразой: ' + (g('d2_phrase') || '…'); }},
+  {n: 3, title: '3 цели и план с запасом', min: '30 минут',
+   intro: 'Сначала расчистим место: в новом году нельзя только добавлять. Потом выберем не больше трёх целей. Для каждой будет два сценария: как задумано и если всё пойдёт не так.',
+   f: [
+     {t: 'h', l: 'Что меняю в 2027'},
+     {t: 'grid4'},
+     {t: 'h', l: 'Три цели выдающегося года', sub: 'Не больше трёх. Чем меньше целей, тем больше шансов, что они доживут до весны.'},
+     {t: 'goals'},
+     {t: 'text', id: 'd3_owner', l: 'Если у Вас свой бизнес: какую одну роль в компании Вы перестанете выполнять сами в 2027?', h: 'Можно пропустить.'}
+   ],
+   report: function () { return 'День 3 ✓ Мои 3 цели на 2027:\n1) ' + (g('g1_name') || '…') + '\n2) ' + (g('g2_name') || '…') + '\n3) ' + (g('g3_name') || '…'); }},
+  {n: 4, title: 'Почему цели умирают в феврале', min: '15 минут + эфир',
+   intro: 'Большинство новогодних планов бросают не из-за лени. У каждого есть свой тип срыва, и от него можно защититься заранее. Пройдите короткий тест и выберите свой тип.',
+   test: {href: '../../fevral/?src=god', text: 'Тест «Почему цели умирают в феврале», 12 вопросов'},
+   f: [
+     {t: 'type'},
+     {t: 'area', id: 'd4_shield', l: 'Моя защита: что я сделаю, когда почувствую, что выпадаю из плана?', h: 'Конкретно: какой шаг, когда и кому скажу.'}
+   ],
+   live: 1,
+   report: function () { var t = TYPES.filter(function (x) { return x.id === g('d4_type'); })[0]; return 'День 4 ✓ Мой тип срыва: ' + (t ? t.name : '…') + '\nМоя защита: ' + (g('d4_shield') || '…'); }},
+  {n: 5, title: '12 недель вместо года', min: '30 минут',
+   intro: 'Год в такое время целиком не спланируешь. А 12 недель можно. Распишите для каждой цели, где Вы будете через 12 недель и с чего начнёте. В апреле Вы сверите план с жизнью и спланируете следующие 12.',
+   f: [
+     {t: 'g12'},
+     {t: 'area', id: 'd5_week', l: 'Первые 7 дней: что я сделаю', h: 'По одному маленькому шагу на день. Начать можно уже 1 января.'},
+     {t: 'text', id: 'd5_hour', l: 'Мой час на себя: день и время каждую неделю', h: 'Например: воскресенье, 19:00. Сразу поставьте в календарь.'},
+     {t: 'text', id: 'd5_who', l: 'Кто узнает о моём плане и поддержит?'}
+   ],
+   report: function () { return 'День 5 ✓ План на 2027 готов. Мой час на себя: ' + (g('d5_hour') || '…'); }}
+];
+
+/* ---------- хранение ---------- */
+function load() {
+  try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.a) return s; } catch (e) {}
+  return {a: {}, done: {}, src: ''};
+}
+var tmr;
+function save(quiet) {
+  S.t = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  if (!quiet) { var el = document.getElementById('saved'); el.classList.add('on'); clearTimeout(tmr); tmr = setTimeout(function () { el.classList.remove('on'); }, 1200); }
+}
+function b64u(bytes) { var s = ''; for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function unb64u(str) { str = str.replace(/-/g, '+').replace(/_/g, '/'); while (str.length % 4) str += '='; var s = atob(str), b = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; }
+function packLink() {
+  var raw = new TextEncoder().encode(JSON.stringify({a: S.a, done: S.done}));
+  var base = location.origin + location.pathname;
+  if (window.CompressionStream) {
+    var cs = new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+    return new Response(cs).arrayBuffer().then(function (buf) { return base + '#z=' + b64u(new Uint8Array(buf)); });
+  }
+  return Promise.resolve(base + '#j=' + b64u(raw));
+}
+function unpackHash() {
+  var h = location.hash, m = h.match(/^#([zj])=(.+)$/);
+  if (!m) return Promise.resolve(null);
+  try {
+    var bytes = unb64u(m[2]);
+    if (m[1] === 'j') return Promise.resolve(JSON.parse(new TextDecoder().decode(bytes)));
+    var ds = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return new Response(ds).text().then(JSON.parse).catch(function () { return null; });
+  } catch (e) { return Promise.resolve(null); }
+}
+
+/* ---------- даты ---------- */
+function openAt(n) { var p = CFG.start.split('-').map(Number); return Date.UTC(p[0], p[1] - 1, p[2] + n - 1, CFG.openHour - CFG.tz); }
+function isOpen(n) { return PREVIEW || Date.now() >= openAt(n); }
+var MON = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+var WD = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+function dayDate(n) { var d = new Date(openAt(n) + CFG.tz * 3600e3); return d.getUTCDate() + ' ' + MON[d.getUTCMonth()]; }
+function span() { var a = dayDate(1).split(' '), b = dayDate(5).split(' '); return a[1] === b[1] ? a[0] + '–' + b[0] + ' ' + b[1] : dayDate(1) + ' – ' + dayDate(5); }
+function dayWd(n) { var d = new Date(openAt(n) + CFG.tz * 3600e3); return WD[d.getUTCDay()]; }
+
+/* ---------- отрисовка ---------- */
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
+var app = document.getElementById('app');
+var view = 'home', pending = null;
+
+function chatLink() { return LINKS.chat || LINKS.channel; }
+
+function home() {
+  var started = isOpen(1);
+  var h = '<section class="scr"><p class="kicker">Челлендж · ' + span() + '</p>';
+  h += '<h1>Выдающийся <em>год</em></h1>';
+  h += '<p class="lead">Как спланировать 2027, когда непонятно, что будет. 5 дней по 20–30 минут, и к Новому году у Вас готовый план, который выдержит неожиданности.</p>';
+  if (pending) h += pendingBanner();
+  h += '<ul class="days">';
+  DAYS.forEach(function (d) {
+    var open = isOpen(d.n), done = S.done[d.n];
+    var st = done ? 'готово ✓' : open ? 'открыт' : 'откроется в 8:00';
+    var inner = '<b>День ' + d.n + '</b><span><strong>' + esc(d.title) + '</strong>' + dayWd(d.n) + ', ' + dayDate(d.n) + ' · ' + d.min + '<span class="st">' + st + '</span></span>';
+    h += '<li class="' + (done ? 'done' : '') + '">' + (open ? '<a href="#" data-day="' + d.n + '">' + inner + '</a>' : '<div class="lock">' + inner + '</div>') + '</li>';
+  });
+  h += '</ul>';
+  var any = Object.keys(S.done).length;
+  if (started) {
+    var next = DAYS.filter(function (d) { return isOpen(d.n) && !S.done[d.n]; })[0];
+    if (next) h += '<button class="btn main" data-day="' + next.n + '">' + (any ? 'Продолжить: день ' + next.n : 'Начать день 1') + '</button>';
+    else h += '<button class="btn main" data-plan>Мой план на 2027</button>';
+  } else {
+    h += '<a class="btn main" href="' + esc(chatLink()) + '" target="_blank" rel="noopener">Участвовать: вступить в чат челленджа</a>';
+    h += '<p class="note center">Бесплатно. Задания открываются здесь в 8:00 по Алматы, в чате поддержка и разборы.</p>';
+    h += '<a class="more" href="../../karta/?src=god"><b>Пока ждёте старта: тест «Куда Вы идёте», 3 минуты</b><span>→</span></a>';
+  }
+  if (started) h += '<a class="btn ghost" href="' + esc(chatLink()) + '" target="_blank" rel="noopener">Чат челленджа в Telegram</a>';
+  if (any) h += '<button class="btn ghost" data-plan>Посмотреть мой план</button>';
+  h += '<div class="card"><p class="q">Как это устроено</p><ul><li>Каждый день одно задание здесь, на странице. Ответы сохраняются у Вас в браузере, никуда не отправляются.</li><li>В чат Вы пишете короткий отчёт одной строкой, текст подскажем.</li><li>' + esc(CFG.live) + ' эфир: разбираем планы участников вживую.</li><li>31 декабря у Вас готовая карточка «Мой выдающийся 2027».</li></ul></div>';
+  h += '</section>';
+  app.innerHTML = h;
+}
+
+function pendingBanner() {
+  return '<div class="banner noprint"><b>Открыть план из ссылки?</b><p class="note" style="margin-top:4px">Ответы, которые уже есть в этом браузере, заменятся ответами из ссылки.</p><div class="row"><button class="small" data-import>Да, открыть</button><button class="small" data-skip>Нет</button></div></div>';
+}
+
+function tabs(cur) {
+  var h = '<div class="tabs noprint" aria-label="Дни челленджа">';
+  DAYS.forEach(function (d) {
+    h += '<button ' + (isOpen(d.n) ? '' : 'disabled ') + 'class="' + (d.n === cur ? 'on ' : '') + (S.done[d.n] ? 'ok' : '') + '" data-day="' + d.n + '" aria-label="День ' + d.n + '">' + (S.done[d.n] ? '✓ ' : '') + d.n + '</button>';
+  });
+  h += '<button class="' + (cur === 'plan' ? 'on' : '') + '" data-plan>План</button></div>';
+  return h;
+}
+
+function fld(id, label, hint, kind, ph) {
+  var v = esc(g(id));
+  var inp = kind === 'area' ? '<textarea id="' + id + '" data-k="' + id + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : '') + '>' + v + '</textarea>' : '<input id="' + id + '" data-k="' + id + '" value="' + v + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : '') + '>';
+  return '<div class="f">' + (label ? '<label for="' + id + '">' + esc(label) + '</label>' : '') + (hint ? '<span class="h">' + esc(hint) + '</span>' : '') + inp + '</div>';
+}
+
+function renderField(x) {
+  if (x.t === 'text' || x.t === 'area') return fld(x.id, x.l, x.h, x.t, x.ph).replace('<textarea', x.big ? '<textarea style="min-height:150px"' : '<textarea');
+  if (x.t === 'h') return '<h3>' + esc(x.l) + '</h3>' + (x.sub ? '<p class="note" style="margin-top:0">' + esc(x.sub) + '</p>' : '');
+  if (x.t === 'multi') {
+    var h = '<div class="f"><label>' + esc(x.l) + '</label>' + (x.h ? '<span class="h">' + esc(x.h) + '</span>' : '') + '<div class="multi">';
+    for (var i = 1; i <= x.n; i++) h += '<input aria-label="' + esc(x.l) + ', ' + i + '" data-k="' + x.id + '_' + i + '" value="' + esc(g(x.id + '_' + i)) + '" placeholder="' + i + '.">';
+    return h + '</div></div>';
+  }
+  if (x.t === 'sph') return SPH.map(function (s) { return fld(s[0], s[1], '', 'area'); }).join('').replace(/<textarea/g, '<textarea style="min-height:70px"');
+  if (x.t === 'grid4') {
+    var q = [['d3_drop', 'Упразднить', 'что перестаю делать совсем'], ['d3_less', 'Снизить', 'чего станет меньше'], ['d3_more', 'Повысить', 'чего станет больше'], ['d3_new', 'Создать', 'что появится впервые']];
+    return '<div class="grid4">' + q.map(function (r) { return fld(r[0], r[1], r[2], 'area'); }).join('') + '</div>';
+  }
+  if (x.t === 'goals') {
+    var h2 = '';
+    for (var j = 1; j <= 3; j++) {
+      h2 += '<div class="goal"><h3>Цель ' + j + '</h3>';
+      h2 += fld('g' + j + '_name', 'Цель одной строкой', '', 'text', j === 1 ? 'Например: выйти из операционки на 2 дня в неделю' : '');
+      h2 += fld('g' + j + '_how', 'Как я пойму, что достиг(ла)?', '', 'text');
+      h2 += fld('g' + j + '_base', 'Как задумано: что делаю', '', 'area');
+      h2 += fld('g' + j + '_min', 'Если всё пойдёт не так: минимум, который я всё равно сделаю', 'Это и есть план с запасом. Он держит цель живой в трудный месяц.', 'area');
+      h2 += '</div>';
+    }
+    return h2;
+  }
+  if (x.t === 'g12') {
+    var h3 = '';
+    for (var k = 1; k <= 3; k++) {
+      if (k > 1 && !g('g' + k + '_name')) continue;
+      h3 += '<div class="goal"><h3>' + esc(goalName(k)) + '</h3>';
+      h3 += fld('g' + k + '_w12', 'Где я буду через 12 недель, к началу апреля?', '', 'area');
+      h3 += fld('g' + k + '_step', 'Первый шаг на этой неделе', '', 'text');
+      h3 += '</div>';
+    }
+    if (!g('g1_name')) h3 = '<p class="tip">Сначала запишите цели в задании дня 3, тогда здесь появятся их названия.</p>' + h3;
+    return h3;
+  }
+  if (x.t === 'type') {
+    var cur = g('d4_type'), t = TYPES.filter(function (y) { return y.id === cur; })[0];
+    var h4 = '<div class="f"><label>Мой тип срыва</label><div class="choices">';
+    TYPES.forEach(function (y) { h4 += '<button class="' + (y.id === cur ? 'sel' : '') + '" data-type="' + y.id + '" aria-pressed="' + (y.id === cur) + '"><b>' + esc(y.name) + '</b><span>' + esc(y.ph) + '</span></button>'; });
+    h4 += '</div></div>';
+    if (t) h4 += '<div class="tip"><b>Защита для типа «' + esc(t.name) + '».</b> ' + esc(t.fix) + '</div>';
+    return h4;
+  }
+  return '';
+}
+
+function day(n) {
+  var d = DAYS[n - 1];
+  if (!isOpen(n)) { view = 'home'; return home(); }
+  var h = '<section class="scr">' + tabs(n);
+  h += '<p class="kicker">День ' + n + ' · ' + dayWd(n) + ', ' + dayDate(n) + '</p><h2>' + esc(d.title) + '</h2>';
+  h += '<div class="meta"><span>' + d.min + '</span>' + (S.done[n] ? '<span>готово ✓</span>' : '') + '</div>';
+  h += '<p class="lead">' + esc(d.intro) + '</p>';
+  var vid = LINKS.videos[n - 1];
+  if (vid) h += '<div class="video"><iframe src="' + esc(vid) + '" title="Видео дня ' + n + '" allowfullscreen loading="lazy"></iframe></div>';
+  if (d.test) h += '<a class="more noprint" href="' + esc(d.test.href) + '" target="_blank" rel="noopener"><b>' + esc(d.test.text) + '</b><span>→</span></a>';
+  d.f.forEach(function (x) { h += renderField(x); });
+  if (d.live) h += '<div class="card key"><p class="q">Эфир сегодня</p><p><b>' + esc(CFG.live) + '.</b> Разбор планов участников вживую, около часа.</p>' + (LINKS.live ? '<a class="btn main" href="' + esc(LINKS.live) + '" target="_blank" rel="noopener">Ссылка на эфир</a>' : '<p class="note">Ссылку пришлём в чат.</p>') + '</div>';
+  h += '<div class="card noprint"><p class="q">Отчёт в чат</p><div class="line" id="rep">' + esc(d.report()) + '</div><div class="row"><button class="small" data-copy>Скопировать</button><a class="small" href="' + esc(chatLink()) + '" target="_blank" rel="noopener">Открыть чат</a></div></div>';
+  if (!S.done[n]) h += '<button class="btn main noprint" data-done="' + n + '">' + (n < 5 ? 'Готово, отметить день ' + n : 'Готово, собрать мой план') + '</button>';
+  else if (n < 5) h += (isOpen(n + 1) ? '<button class="btn main noprint" data-day="' + (n + 1) + '">Дальше: день ' + (n + 1) + '</button>' : '<p class="note center">День ' + (n + 1) + ' откроется ' + dayDate(n + 1) + ' в 8:00.</p>');
+  else h += '<button class="btn main noprint" data-plan>Мой план на 2027</button>';
+  h += '<button class="btn ghost noprint" data-home>Все дни</button></section>';
+  app.innerHTML = h;
+}
+
+function li(t) { return t ? '<li>' + esc(t) + '</li>' : ''; }
+function para(label, t) { return t ? '<p><b>' + esc(label) + '</b> ' + esc(t) + '</p>' : ''; }
+
+function plan() {
+  var a = S.a, h = '<section class="scr">' + tabs('plan');
+  h += '<p class="kicker">Мой выдающийся 2027</p><h2>' + esc(a.d2_phrase || 'Мой план на 2027') + '</h2>';
+  if (pending) h += pendingBanner();
+  var goals = [1, 2, 3].filter(function (i) { return a['g' + i + '_name']; });
+  if (goals.length) {
+    goals.forEach(function (i) {
+      h += '<div class="card key"><p class="q">Цель ' + i + '</p><p style="font:800 19px/1.3 Manrope,sans-serif">' + esc(a['g' + i + '_name']) + '</p>';
+      h += '<div class="pg">' + para('Как пойму:', a['g' + i + '_how']) + para('Через 12 недель:', a['g' + i + '_w12']) + para('Как задумано:', a['g' + i + '_base']) + para('Если всё пойдёт не так:', a['g' + i + '_min']) + para('Первый шаг:', a['g' + i + '_step']) + '</div></div>';
+    });
+  } else h += '<p class="tip">Цели появятся здесь после задания дня 3.</p>';
+  var ch = [['Упразднить', a.d3_drop], ['Снизить', a.d3_less], ['Повысить', a.d3_more], ['Создать', a.d3_new]].filter(function (r) { return r[1]; });
+  if (ch.length) h += '<div class="card"><p class="q">Что меняю</p>' + ch.map(function (r) { return para(r[0] + ':', r[1]); }).join('') + '</div>';
+  var t = TYPES.filter(function (x) { return x.id === a.d4_type; })[0];
+  if (t || a.d4_shield) h += '<div class="card"><p class="q">Защита от февраля</p>' + para('Мой тип срыва:', t && t.name) + para('Моя защита:', a.d4_shield || (t && t.fix)) + '</div>';
+  if (a.d5_week || a.d5_hour || a.d5_who) h += '<div class="card"><p class="q">Ритм</p>' + para('Первые 7 дней:', a.d5_week) + para('Час на себя:', a.d5_hour) + para('Поддержит:', a.d5_who) + '</div>';
+  var wins = [a.d1_win_1, a.d1_win_2, a.d1_win_3].filter(Boolean);
+  if (wins.length || a.d1_take) h += '<div class="card"><p class="q">Беру из 2026</p><ul>' + wins.map(li).join('') + '</ul>' + para('Забираю с собой:', a.d1_take) + '</div>';
+  h += '<div class="card noprint"><p class="q">Сохраните план, чтобы он не потерялся</p><p class="note" style="margin-top:0">План хранится в этом браузере. Если почистить браузер или открыть страницу с другого телефона, его там не будет. Поэтому сохраните его одним из способов:</p>';
+  h += '<button class="btn main" data-link>Моя личная ссылка на план</button><div id="linkbox"></div>';
+  h += '<button class="btn ghost" data-png>Скачать карточку для сторис</button>';
+  h += '<button class="btn ghost" data-print>Сохранить в PDF или распечатать</button></div>';
+  h += '<div class="card key noprint"><p class="q">Что дальше</p><p><b>План есть. Первые 12 недель решают, доживёт ли он до весны.</b></p><p>' + esc(CFG.meeting) + ' открытая встреча клуба Kaizen Track: как прожить первые 12 недель по плану, а не в операционке. Это настоящая встреча клуба, Вы придёте со своим планом.</p>' + (LINKS.meeting ? '<a class="btn main" href="' + esc(LINKS.meeting) + '" target="_blank" rel="noopener">Записаться на встречу</a>' : '<p class="note">Ссылку пришлём в чат челленджа.</p>') + '</div>';
+  h += '<button class="btn ghost noprint" data-home>Все дни</button></section>';
+  app.innerHTML = h;
+}
+
+/* ---------- карточка ---------- */
+function wrap(ctx, text, maxW) {
+  var words = String(text).split(/\s+/), lines = [], cur = '';
+  words.forEach(function (w) { var t = cur ? cur + ' ' + w : w; if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; });
+  if (cur) lines.push(cur);
+  return lines;
+}
+function layout(x, a, L, MW) {
+  var h = 34 + 170;
+  if (a.d2_phrase) { x.font = '600 44px Manrope, sans-serif'; h += 40 + 60 * Math.min(3, wrap(x, '«' + a.d2_phrase + '»', MW).length); }
+  h += 80;
+  x.font = '700 48px Manrope, sans-serif';
+  [1, 2, 3].forEach(function (i) { var n = a['g' + i + '_name']; if (n) h += 52 + Math.min(3, wrap(x, n, MW - 90).length) * 62 + 36; });
+  if (a.d5_hour) { x.font = '600 38px Inter, sans-serif'; h += 52 * Math.min(2, wrap(x, 'Час на себя: ' + a.d5_hour, MW).length); }
+  return h;
+}
+function card() {
+  var fontsReady = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('800 60px Manrope'), document.fonts.load('600 40px Manrope')]) : Promise.resolve();
+  return fontsReady.then(function () {
+    var c = document.createElement('canvas'); c.width = 1080; c.height = 1920;
+    var x = c.getContext('2d'), a = S.a, W = 1080, L = 96, MW = W - 2 * L;
+    x.fillStyle = '#0B1E33'; x.fillRect(0, 0, W, 1920);
+    x.strokeStyle = 'rgba(214,162,94,.35)'; x.lineWidth = 3; x.strokeRect(48, 48, W - 96, 1920 - 96);
+    var blk = layout(x, a, L, MW); var y = Math.max(190, Math.round((1640 - blk) / 2));
+    x.fillStyle = '#D6A25E'; x.font = '700 34px Manrope, sans-serif'; x.fillText('МОЙ ВЫДАЮЩИЙСЯ', L, y);
+    x.fillStyle = '#F6F2E8'; x.font = '800 170px Manrope, sans-serif'; y += 170; x.fillText('2027', L - 8, y);
+    if (a.d2_phrase) { x.font = '600 44px Manrope, sans-serif'; x.fillStyle = '#E7BE85'; y += 40; wrap(x, '«' + a.d2_phrase + '»', MW).slice(0, 3).forEach(function (ln) { y += 60; x.fillText(ln, L, y); }); }
+    y += 80;
+    [1, 2, 3].forEach(function (i) {
+      var gname = a['g' + i + '_name']; if (!gname) return;
+      x.fillStyle = '#D6A25E'; x.font = '800 64px Manrope, sans-serif'; x.fillText(String(i), L, y + 56);
+      x.fillStyle = '#F6F2E8'; x.font = '700 48px Manrope, sans-serif';
+      var ls = wrap(x, gname, MW - 90).slice(0, 3); ls.forEach(function (ln, k) { x.fillText(ln, L + 90, y + 52 + k * 62); });
+      y += 52 + ls.length * 62 + 36;
+    });
+    if (a.d5_hour) { x.fillStyle = 'rgba(246,242,232,.66)'; x.font = '600 38px Inter, sans-serif'; wrap(x, 'Час на себя: ' + a.d5_hour, MW).slice(0, 2).forEach(function (ln) { x.fillText(ln, L, y); y += 52; }); }
+    x.fillStyle = '#D6A25E'; x.fillRect(L, 1690, 120, 5);
+    x.fillStyle = '#F6F2E8'; x.font = '700 38px Manrope, sans-serif'; x.fillText('Челлендж «Выдающийся год»', L, 1760);
+    x.fillStyle = 'rgba(246,242,232,.66)'; x.font = '500 34px Inter, sans-serif'; x.fillText('kaizen-track.pro/god · @atsyrulnikov', L, 1812);
+    return c;
+  });
+}
+
+/* ---------- события ---------- */
+function go(v) { view = v; if (v === 'home') home(); else if (v === 'plan') plan(); else day(v); window.scrollTo(0, 0); }
+app.addEventListener('input', function (e) {
+  var k = e.target.getAttribute('data-k'); if (!k) return;
+  S.a[k] = e.target.value; save();
+  var rep = document.getElementById('rep'); if (rep && typeof view === 'number') rep.textContent = DAYS[view - 1].report();
+});
+app.addEventListener('click', function (e) {
+  var b = e.target.closest('button,a'); if (!b) return;
+  if (b.hasAttribute('data-day')) { e.preventDefault(); return go(+b.getAttribute('data-day')); }
+  if (b.hasAttribute('data-plan')) return go('plan');
+  if (b.hasAttribute('data-home')) return go('home');
+  if (b.hasAttribute('data-type')) { S.a.d4_type = b.getAttribute('data-type'); save(); day(4); app.querySelector('.scr').style.animation = 'none'; return; }
+  if (b.hasAttribute('data-done')) { var n = +b.getAttribute('data-done'); S.done[n] = Date.now(); save(); return go(n === 5 ? 'plan' : n); }
+  if (b.hasAttribute('data-copy')) { var t = document.getElementById('rep').textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = 'Скопировано ✓'; }, function () { b.textContent = 'Выделите текст и скопируйте'; }); return; }
+  if (b.hasAttribute('data-print')) return window.print();
+  if (b.hasAttribute('data-link')) {
+    packLink().then(function (url) {
+      var box = document.getElementById('linkbox');
+      box.innerHTML = '<p class="note">Откройте эту ссылку на любом устройстве, и план загрузится. Отправьте её себе в «Избранное» в Telegram.</p><div class="line" style="font-size:12px;max-height:84px;overflow:auto">' + esc(url) + '</div><div class="row"><button class="small" id="cp">Скопировать ссылку</button><a class="small" target="_blank" rel="noopener" href="https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent('Мой план на 2027') + '">Отправить в Telegram</a></div>';
+      document.getElementById('cp').onclick = function () { var me = this; navigator.clipboard.writeText(url).then(function () { me.textContent = 'Скопировано ✓'; }); };
+    });
+    return;
+  }
+  if (b.hasAttribute('data-png')) {
+    card().then(function (c) { c.toBlob(function (blob) {
+      var file = new File([blob], 'moy-2027.png', {type: 'image/png'});
+      if (navigator.canShare && navigator.canShare({files: [file]})) { navigator.share({files: [file]}).catch(function () {}); return; }
+      var u = URL.createObjectURL(blob), a2 = document.createElement('a'); a2.href = u; a2.download = 'moy-2027.png'; document.body.appendChild(a2); a2.click(); a2.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+    }, 'image/png'); });
+    return;
+  }
+  if (b.hasAttribute('data-import')) { S.a = pending.a || {}; S.done = pending.done || {}; pending = null; save(); history.replaceState(null, '', location.pathname + location.search); return go('plan'); }
+  if (b.hasAttribute('data-skip')) { pending = null; history.replaceState(null, '', location.pathname + location.search); return go(view); }
+});
+
+unpackHash().then(function (data) {
+  if (data && data.a) {
+    var empty = !Object.keys(S.a).some(function (k) { return S.a[k]; });
+    if (empty) { S.a = data.a; S.done = data.done || {}; save(true); history.replaceState(null, '', location.pathname + location.search); return go('plan'); }
+    pending = data; return go('plan');
+  }
+  var m = location.hash.match(/^#day([1-5])$/);
+  go(m ? +m[1] : 'home');
+});
+</script>
+</body>
+</html>
