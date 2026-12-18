@@ -1,0 +1,80 @@
+<!-- Блок про человека из ЦА («Узнаёте себя?»). Пока только на тестовой странице kaizen/vkus/. -->
+<style>
+.person{background:var(--light);color:var(--ink)}
+.person .kicker{color:#9A6A2E}
+.person h2{max-width:20ch}
+.person .lead{color:rgba(11,30,51,.7);margin-bottom:30px}
+.pday{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.pday{grid-template-columns:minmax(0,1fr)}}
+.pday .card{background:#fff;border:1px solid rgba(11,30,51,.08)}
+.ptime{list-style:none}
+.ptime li{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(11,30,51,.08);font-size:15.5px;line-height:1.45}
+.ptime li:first-child{border-top:0}
+.ptime b{font:800 15px Manrope,sans-serif;color:#9A6A2E}
+.pthinks{display:flex;flex-direction:column;gap:10px}
+.pthinks p.h{font-size:14px;color:rgba(11,30,51,.6);margin-bottom:2px}
+.pthinks button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:#F6F2E8;border:1.5px solid rgba(11,30,51,.1);border-radius:14px;padding:13px 16px;font:600 16px/1.35 Manrope,sans-serif;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
+.pthinks button i{font-style:normal;flex:none;width:24px;height:24px;border-radius:7px;border:1.5px solid rgba(11,30,51,.25);display:flex;align-items:center;justify-content:center;font-size:14px;color:transparent}
+.pthinks button.on{border-color:#D6A25E;background:rgba(214,162,94,.14)}
+.pthinks button.on i{background:#D6A25E;border-color:#D6A25E;color:#0B1E33}
+.pwant{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+@media(max-width:760px){.pwant{grid-template-columns:minmax(0,1fr)}}
+.pwant div{background:var(--navy);color:var(--light);border-radius:20px;padding:22px}
+.pwant b{display:block;font:800 19px Manrope,sans-serif;color:#D6A25E;margin-bottom:6px}
+.pwant span{color:rgba(246,242,232,.78);font-size:15px}
+.pres{margin-top:18px;padding:20px 22px;border-radius:20px;border:1.5px dashed rgba(154,106,46,.55);display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.pres p{font:700 17px/1.4 Manrope,sans-serif;max-width:52ch}
+.pres.hot{border-style:solid;border-color:#D6A25E;background:rgba(214,162,94,.1)}
+.v-dark .person{background:#0F2640;color:#F6F2E8}
+.v-dark .person .lead,.v-dark .pthinks p.h{color:rgba(246,242,232,.66)}
+.v-dark .person .kicker{color:#D6A25E}
+.v-dark .pday .card{background:#10283F;border-color:rgba(246,242,232,.08)}
+.v-dark .ptime li{border-color:rgba(246,242,232,.1)}.v-dark .ptime b{color:#D6A25E}
+.v-dark .pthinks button{background:#0B1E33;color:#F6F2E8;border-color:rgba(246,242,232,.14)}
+.v-dark .pthinks button i{border-color:rgba(246,242,232,.3)}
+.v-dark .pwant div{background:#173351}
+.v-dark .pres{border-color:rgba(214,162,94,.5)}
+body:not(.v-person) .person{display:none}
+</style>
+<section class="person" id="you">
+  <div class="wrap">
+    <div class="kicker">Узнаёте себя?</div>
+    <h2>Внешне всё в порядке. Но если честно…</h2>
+    <p class="lead">Своё дело или серьёзная должность, семья, доход. И при этом ощущение, что год снова прошёл мимо Ваших целей.</p>
+    <div class="pday">
+      <div class="card">
+        <div class="q" style="color:#9A6A2E">Обычный понедельник</div>
+        <ul class="ptime">
+          <li><b>7:30</b><span>Ещё не встали, а в телефоне уже десятки сообщений. День начинается с чужих вопросов.</span></li>
+          <li><b>10:00</b><span>«На минутку» заходит сотрудник. Потом ещё один. Без Вас ничего не решается.</span></li>
+          <li><b>15:00</b><span>Главная задача недели, та самая, что двигает дело, снова не начата.</span></li>
+          <li><b>21:00</b><span>Сил нет ни на семью, ни на себя. Спорт и книги снова «потом».</span></li>
+          <li><b>23:30</b><span>«С понедельника точно возьмусь». Только сегодня и был понедельник.</span></li>
+        </ul>
+      </div>
+      <div class="card pthinks" id="pthinks">
+        <p class="h">Отметьте, что Вы думали хотя бы раз за последний месяц:</p>
+      </div>
+    </div>
+    <h3 style="margin-top:34px">Чего Вы на самом деле хотите</h3>
+    <div class="pwant">
+      <div><b>Ясность</b><span>Понимать, куда Вы идёте в 2027 году и зачем. Цели свои, а не «так надо».</span></div>
+      <div><b>Ритм</b><span>15 минут утром вместо рывков. Главное делается каждую неделю, а не в выходные.</span></div>
+      <div><b>Опора</b><span>Люди рядом, которые подхватят, если Вы выпали. Одному держать ритм тяжело.</span></div>
+    </div>
+    <div class="pres" id="pres"><p id="presT">Если узнали себя хотя бы в трёх пунктах, Вы как раз тот человек, для которого мы сделали клуб.</p><a class="btn main" href="#tests">Проверить себя за 3 минуты</a></div>
+  </div>
+</section>
+<script>
+(function(){
+  var T=['«Без меня всё встанет»','«Я знаю, что делать. Просто не делаю»','«Работаю всё больше, а ради чего?»','«Начну с нового года»','«Цели ставил, к февралю забыл»','«Я самый дорогой сотрудник своей компании»'];
+  var box=document.getElementById('pthinks'), n=0;
+  box.insertAdjacentHTML('beforeend',T.map(function(t){ return '<button type="button">'+t+'<i>✓</i></button>'; }).join(''));
+  box.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){
+    b.classList.toggle('on'); n=box.querySelectorAll('button.on').length;
+    var r=document.getElementById('pres'), t=document.getElementById('presT');
+    r.classList.toggle('hot',n>=3);
+    t.textContent = n>=3 ? 'Вы отметили '+n+' из '+T.length+'. Это не про лень и не про силу воли. Это про систему и людей рядом. Начните с точки А.' : 'Если узнали себя хотя бы в трёх пунктах, Вы как раз тот человек, для которого мы сделали клуб.';
+  }); });
+})();
+</script>

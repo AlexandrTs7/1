@@ -1,0 +1,209 @@
+<!-- ===== Тестовая страница вкуса (только kaizen/vkus/). Вставляется build_pages.py перед </body>. ===== -->
+<style>
+/* панель */
+.vk-bar{position:sticky;top:0;z-index:40;background:#D6A25E;color:#0B1E33;font:700 13px Manrope,sans-serif;text-align:center;padding:7px 12px}
+body.vk header.top{top:31px}
+.vk-panel{position:fixed;left:14px;bottom:14px;z-index:70;background:rgba(10,24,40,.96);border:1px solid rgba(214,162,94,.45);border-radius:18px;padding:14px 16px;width:250px;box-shadow:0 18px 50px rgba(0,0,0,.45);font-family:Manrope,sans-serif;color:#F6F2E8;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.vk-panel h4{font:800 12px Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#D6A25E;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.vk-panel label{display:flex;align-items:center;gap:10px;padding:6px 0;font:600 14px Manrope,sans-serif;cursor:pointer}
+.vk-panel input{appearance:none;-webkit-appearance:none;width:36px;height:20px;border-radius:99px;background:rgba(246,242,232,.2);position:relative;flex:none;cursor:pointer;transition:background .2s}
+.vk-panel input:after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#F6F2E8;transition:left .2s}
+.vk-panel input:checked{background:#D6A25E}.vk-panel input:checked:after{left:19px}
+.vk-panel .pre{display:flex;gap:6px;margin-top:10px}
+.vk-panel .pre button{flex:1;border:1px solid rgba(246,242,232,.3);background:none;color:#F6F2E8;border-radius:10px;padding:8px 4px;font:700 12px Manrope,sans-serif;cursor:pointer}
+.vk-panel.min label,.vk-panel.min .pre{display:none}
+.vk-panel.min h4{margin:0}
+@media(max-width:600px){.vk-panel{left:8px;right:8px;width:auto;bottom:8px;padding:10px 14px}.vk-panel label{display:inline-flex;width:49%;font-size:13px;padding:4px 0}.vk-panel input{width:30px;height:18px}.vk-panel input:after{width:12px;height:12px}.vk-panel input:checked:after{left:15px}.vk-panel .pre{margin-top:6px}}
+
+/* 1. Тёмная тема */
+.v-dark section.light{background:#0F2640;color:#F6F2E8}
+.v-dark section.light:nth-of-type(even){background:#0D2239}
+.v-dark .light .muted,.v-dark .light p.muted{color:rgba(246,242,232,.66)}
+.v-dark .light .kicker{color:#D6A25E!important}
+.v-dark .light .card{background:#10283F;border-color:rgba(246,242,232,.08)}
+.v-dark .light .card .q{color:#D6A25E}
+.v-dark .phrase em{color:#D6A25E}
+.v-dark .ladder div{background:#10283F;color:#F6F2E8}
+.v-dark .ladder div span{color:rgba(246,242,232,.6)}
+.v-dark .ladder div i{background:#D6A25E;color:#0B1E33}
+.v-dark .weeks i{background:rgba(246,242,232,.12)}.v-dark .weeks i.c{background:#D6A25E}.v-dark .weeks i.q{background:#F6F2E8}
+.v-dark .wlab{color:rgba(246,242,232,.55)}
+.v-dark .rhythm,.v-dark .rhythm div,.v-dark details{border-color:rgba(246,242,232,.12)}
+.v-dark details p{color:rgba(246,242,232,.72)}
+.v-dark details summary:after{color:#D6A25E}
+.v-dark .light .quote+.who{color:rgba(246,242,232,.6)}
+.v-dark .whochips span{border-color:rgba(246,242,232,.22)}
+.v-dark .ba{color:rgba(246,242,232,.7)}.v-dark .ba b{color:rgba(246,242,232,.45)}.v-dark .ba.now b{color:#D6A25E}.v-dark .ba.now span{color:#F6F2E8}
+.v-dark .case .quote{border-color:rgba(246,242,232,.1)}
+.v-dark .case .avatar{background:#173351}
+.v-dark .case-you{color:#F6F2E8;border-color:rgba(214,162,94,.5)}
+.v-dark .light .btn.ghost{color:#F6F2E8;border-color:rgba(246,242,232,.4)}
+
+/* 2. Золотые акценты */
+.v-gold .hero h1 .gold,.v-gold .tcard .num,.v-gold .tcard .done b,.v-gold .prog .mon{background:linear-gradient(100deg,#F6D9A8 0%,#D6A25E 45%,#A8763A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.v-gold .kicker{display:flex;align-items:center;gap:10px}
+.v-gold .kicker:before{content:"";width:28px;height:1.5px;background:linear-gradient(90deg,#D6A25E,rgba(214,162,94,0))}
+.v-gold .card{box-shadow:inset 0 1px 0 rgba(214,162,94,.45)}
+.v-gold .btn.main{background:linear-gradient(100deg,#E9C287,#D6A25E 50%,#B98443);position:relative;overflow:hidden}
+.v-gold .btn.main:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.45),rgba(255,255,255,0));transform:skewX(-20deg);transition:left .6s}
+.v-gold .btn.main:hover:after{left:120%}
+.v-gold .hero .tag{background:rgba(214,162,94,.1);box-shadow:0 0 24px rgba(214,162,94,.25)}
+.v-gold section+section{border-top:1px solid transparent;border-image:linear-gradient(90deg,rgba(214,162,94,0),rgba(214,162,94,.5),rgba(214,162,94,0)) 1}
+.v-gold .avatar{background:linear-gradient(140deg,#173351,#0B1E33);box-shadow:inset 0 0 0 1.5px rgba(214,162,94,.6)}
+.v-gold .pointa .dots i.on{background:linear-gradient(140deg,#F6D9A8,#B98443)}
+
+/* 3. Микроанимации */
+.v-anim .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.v-anim .rv.in{opacity:1;transform:none}
+.v-anim .card,.v-anim .btn,.v-anim .next-test,.v-anim .case-you{transition:transform .25s ease,box-shadow .25s ease,border-color .2s,opacity .7s ease}
+.v-anim .card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.22)}
+.v-anim .btn:hover{transform:translateY(-2px)}
+.v-anim .hero .mount{animation:vkRise 1.6s cubic-bezier(.2,.7,.2,1) both}
+.v-anim .hero .mount circle{transform-origin:520px 120px;animation:vkSun 2.4s ease both}
+.v-anim .hero h1,.v-anim .hero .lead,.v-anim .hero .row,.v-anim .hero .facts,.v-anim .hero .tag{animation:vkUp .9s cubic-bezier(.2,.7,.2,1) both}
+.v-anim .hero .lead{animation-delay:.12s}.v-anim .hero .row{animation-delay:.24s}.v-anim .hero .facts{animation-delay:.36s}
+.v-anim .weeks i{transition:background .25s}
+.v-anim .weeks:not(.in) i.c,.v-anim .weeks:not(.in) i.q{background:rgba(11,30,51,.12)}
+.v-anim.v-dark .weeks:not(.in) i.c,.v-anim.v-dark .weeks:not(.in) i.q{background:rgba(246,242,232,.12)}
+@keyframes vkRise{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:.9}}
+@keyframes vkSun{from{transform:translateY(40px) scale(.8);opacity:0}to{transform:none;opacity:1}}
+@keyframes vkUp{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.v-anim .rv{opacity:1;transform:none}.v-anim *{animation:none!important}}
+
+/* 4. Горный путь вместо полосы прокрутки */
+.vk-path{display:none;position:fixed;z-index:30;pointer-events:none}
+.v-path .vk-path{display:block}
+.vk-path svg{width:100%;height:100%;overflow:visible}
+.vk-path .trail{fill:none;stroke:rgba(246,242,232,.18);stroke-width:2.5;stroke-dasharray:2 7;stroke-linecap:round}
+.vk-path .done{fill:none;stroke:#D6A25E;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.vk-path .cp{pointer-events:auto;cursor:pointer}
+.vk-path .cp circle{fill:#0B1E33;stroke:rgba(246,242,232,.4);stroke-width:2;transition:fill .3s,stroke .3s}
+.vk-path .cp.on circle{fill:#D6A25E;stroke:#D6A25E}
+.vk-path .cp text{font:700 11px Manrope,sans-serif;fill:rgba(246,242,232,.55);transition:fill .3s}
+.vk-path .cp.on text{fill:#F6F2E8}
+.vk-path .me{fill:#F6F2E8;stroke:#D6A25E;stroke-width:3}
+.vk-path .flag{fill:#D6A25E}
+.vk-path .ridge{fill:rgba(11,30,51,.88);stroke:rgba(214,162,94,.35);stroke-width:1}
+@media(min-width:901px){.vk-path{right:10px;top:120px;bottom:40px;width:120px}.vk-path .h{display:none}}
+@media(max-width:900px){.vk-path{left:0;right:0;bottom:0;height:58px}.vk-path .v{display:none}.v-path .vk-panel{bottom:66px}.v-path footer{padding-bottom:90px}}
+
+/* 5. Видео-герой */
+.vk-vhero{display:none}
+.v-video .vk-vhero{display:block}
+.v-video .hero .mount{display:none}
+.v-video .hero{min-height:min(88vh,760px);display:flex;align-items:center}
+.vk-vhero{position:absolute;right:max(20px,calc(50% - 520px));top:40px;bottom:40px;aspect-ratio:9/16;border-radius:26px;overflow:hidden;border:1.5px solid rgba(214,162,94,.55);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.vk-vhero video{width:100%;height:100%;object-fit:cover;display:block}
+.vk-vhero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,30,51,0) 45%,rgba(11,30,51,.85))}
+.vk-vhero .sub{position:absolute;left:16px;right:16px;bottom:22px;text-align:center;font:800 22px/1.2 Manrope,sans-serif;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6);min-height:2.4em}
+.vk-vhero .sub b{color:#D6A25E}
+.vk-vhero .sub span{display:inline-block;animation:vkUp .35s ease both}
+.vk-vhero .live{position:absolute;left:14px;top:14px;font:700 11px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:rgba(11,30,51,.7);border-radius:99px;padding:6px 10px;color:#F6F2E8}
+.v-video .hero .wrap{width:100%}
+.v-video .hero h1,.v-video .hero p.lead{max-width:min(560px,52%)}
+@media(max-width:900px){
+  .vk-vhero{inset:0;right:0;top:0;bottom:0;aspect-ratio:auto;border-radius:0;border:0;box-shadow:none}
+  .vk-vhero .shade{background:linear-gradient(180deg,rgba(11,30,51,.55),rgba(11,30,51,.78) 55%,rgba(11,30,51,.96))}
+  .vk-vhero .sub{top:auto;bottom:auto;top:18px;font-size:19px;display:none}
+  .v-video .hero h1,.v-video .hero p.lead{max-width:none}
+  .v-video .hero p.lead{color:rgba(246,242,232,.85)}
+}
+</style>
+
+<div class="vk-panel" id="vkPanel">
+  <h4 id="vkHead">Вкус сайта <span id="vkMin">свернуть</span></h4>
+  <label><input type="checkbox" data-v="person">Блок «Узнаёте себя?»</label>
+  <label><input type="checkbox" data-v="dark">Тёмная тема</label>
+  <label><input type="checkbox" data-v="gold">Золотые акценты</label>
+  <label><input type="checkbox" data-v="anim">Микроанимации</label>
+  <label><input type="checkbox" data-v="path">Горный путь</label>
+  <label><input type="checkbox" data-v="video">Видео-герой</label>
+  <div class="pre"><button type="button" data-p="">Как сейчас</button><button type="button" data-p="person,dark,gold,anim,path,video">Всё вместе</button></div>
+</div>
+
+<div class="vk-path" id="vkPath" aria-hidden="true"></div>
+
+<script>
+(function(){
+  var ALL=['person','dark','gold','anim','path','video'];
+  document.body.classList.add('vk');
+  var bar=document.createElement('div'); bar.className='vk-bar'; bar.textContent='Тестовая страница: варианты оформления. Клиенты её не видят, основной сайт не меняется.';
+  document.getElementById('site').insertBefore(bar,document.getElementById('site').firstChild);
+
+  /* --- выбор вариантов: ?v=dark,gold или сохранённое --- */
+  var q=new URLSearchParams(location.search).get('v'), on;
+  if(q!==null) on=q.split(',').filter(function(x){return ALL.indexOf(x)>=0;});
+  else { try{ on=JSON.parse(localStorage.getItem('kt_vkus')||'null'); }catch(e){} if(!on) on=ALL.slice(); if(on.indexOf('person')<0) on.unshift('person'); }
+  var boxes=document.querySelectorAll('#vkPanel input');
+  function apply(){
+    ALL.forEach(function(v){ document.body.classList.toggle('v-'+v,on.indexOf(v)>=0); });
+    boxes.forEach(function(b){ b.checked=on.indexOf(b.dataset.v)>=0; });
+    try{ localStorage.setItem('kt_vkus',JSON.stringify(on)); }catch(e){}
+    var u=new URL(location.href); u.searchParams.set('v',on.join(',')); history.replaceState(null,'',u.pathname+u.search+u.hash);
+    if(on.indexOf('anim')>=0) reveal(); if(on.indexOf('path')>=0) drawPath(); vid();
+  }
+  boxes.forEach(function(b){ b.onchange=function(){ on=ALL.filter(function(v){ return v===b.dataset.v ? b.checked : on.indexOf(v)>=0; }); apply(); }; });
+  document.querySelectorAll('#vkPanel .pre button').forEach(function(b){ b.onclick=function(){ on=b.dataset.p?b.dataset.p.split(','):[]; apply(); }; });
+  document.getElementById('vkHead').onclick=function(){ var p=document.getElementById('vkPanel'); p.classList.toggle('min'); document.getElementById('vkMin').textContent=p.classList.contains('min')?'открыть':'свернуть'; };
+
+  /* --- микроанимации: появление при прокрутке --- */
+  var io=null;
+  function reveal(){
+    if(io) return;
+    var sel='#site section h2, #site section .lead, #site .card, #site .ladder div, #site .rhythm div, #site details, #site .phrase, #site .next-test, #site .pointa, #site .case-you, #site .whochips, #site .ptime li, #site .pthinks button, #site .pwant div';
+    var els=document.querySelectorAll(sel);
+    io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(el){ if(el.closest('.hero')) return; el.classList.add('rv');
+      var sib=el.parentElement?Array.prototype.indexOf.call(el.parentElement.children,el):0; el.style.transitionDelay=Math.min(sib,5)*70+'ms'; io.observe(el); });
+    var w=document.getElementById('weeks');
+    if(w){ var wi=w.querySelectorAll('i'); wi.forEach(function(i,k){ i.style.transitionDelay=(k*25)+'ms'; });
+      new IntersectionObserver(function(es,o){ es.forEach(function(e){ if(e.isIntersecting){ w.classList.add('in'); o.disconnect(); } }); },{threshold:.5}).observe(w); }
+  }
+
+  /* --- горный путь --- */
+  var CP=[['you','Это Вы'],['tests','Точка А'],['system','Система'],['program','Программа'],['how','Клуб'],['club-people','Люди'],['price','Вступить']];
+  var built=false, pv, ph;
+  function buildPath(){
+    if(built) return; built=true;
+    // вертикальный (компьютер): тропа зигзагом снизу вверх к вершине
+    var V='M60 980 C 20 930, 100 890, 70 840 S 20 740, 62 690 S 110 590, 58 540 S 14 440, 60 390 S 104 290, 58 240 S 30 120, 60 40';
+    var H='M0 54 L60 40 L95 46 L150 28 L190 36 L250 18 L300 30 L360 12 L400 22 L460 8';
+    document.getElementById('vkPath').innerHTML=
+      '<svg class="v" viewBox="0 0 120 1020" preserveAspectRatio="none"><path class="trail" d="'+V+'"/><path class="done" d="'+V+'"/><g class="cps"></g><path class="flag" d="M60 40 L60 10 L84 18 L60 26Z"/><circle class="me" r="7"/></svg>'+
+      '<svg class="h" viewBox="0 0 460 58" preserveAspectRatio="none"><path class="ridge" d="'+H+' L460 58 L0 58Z"/><path class="trail" d="'+H+'"/><path class="done" d="'+H+'"/><circle class="me" r="5"/></svg>';
+    pv=prep(document.querySelector('#vkPath svg.v')); ph=prep(document.querySelector('#vkPath svg.h'));
+    var g=document.querySelector('#vkPath svg.v .cps'), h='';
+    CP.forEach(function(c,i){ var p=pv.path.getPointAtLength(pv.len*(i+1)/(CP.length+1)); h+='<g class="cp" data-id="'+c[0]+'"><circle cx="'+p.x+'" cy="'+p.y+'" r="6.5"/><text x="'+(p.x<60?p.x+12:p.x-12)+'" y="'+(p.y+4)+'" text-anchor="'+(p.x<60?'start':'end')+'">'+c[1]+'</text></g>'; });
+    g.innerHTML=h;
+    g.querySelectorAll('.cp').forEach(function(el){ el.onclick=function(){ var s=document.getElementById(el.dataset.id); if(s) s.scrollIntoView({behavior:'smooth'}); }; });
+    window.addEventListener('scroll',drawPath,{passive:true}); window.addEventListener('resize',drawPath);
+  }
+  function prep(svg){ var p=svg.querySelectorAll('path.done')[0], len=p.getTotalLength(); p.style.strokeDasharray=len; p.style.strokeDashoffset=len; return {svg:svg,path:p,len:len,me:svg.querySelector('.me')}; }
+  function setP(o,f,vert){ var L=o.len*f; o.path.style.strokeDashoffset=o.len-L; var pt=o.path.getPointAtLength(vert?o.len-L:L);
+    // вертикальную тропу рисуем снизу вверх: путь задан снизу, длина от начала
+    if(vert){ pt=o.path.getPointAtLength(L); } o.me.setAttribute('cx',pt.x); o.me.setAttribute('cy',pt.y); }
+  function drawPath(){
+    buildPath();
+    var max=document.documentElement.scrollHeight-innerHeight, f=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+    setP(pv,f,true); setP(ph,f,false);
+    var mid=innerHeight*.45;
+    document.querySelectorAll('#vkPath .cp').forEach(function(el){ var s=document.getElementById(el.dataset.id); el.classList.toggle('on',!!s && s.getBoundingClientRect().top<mid); });
+  }
+
+  /* --- видео-герой --- */
+  var vb=null, subT=null;
+  var SUBS=['Можно очень <b>эффективно</b>','идти <b>не туда</b>','Поэтому начинаем','с <b>точки А</b>','3 минуты, <b>бесплатно</b>'];
+  function vid(){
+    var hero=document.getElementById('top');
+    if(!vb){ vb=document.createElement('div'); vb.className='vk-vhero';
+      vb.innerHTML='<video src="hero.mp4" poster="hero.jpg" muted loop playsinline autoplay preload="metadata"></video><div class="shade"></div><span class="live">Клуб · будни</span><div class="sub" id="vkSub"></div>';
+      hero.insertBefore(vb,hero.firstChild); }
+    var v=vb.querySelector('video');
+    if(on.indexOf('video')>=0){ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){});
+      if(!subT){ var i=0, s=document.getElementById('vkSub'); var tick=function(){ s.innerHTML='<span>'+SUBS[i%SUBS.length]+'</span>'; i++; }; tick(); subT=setInterval(tick,1600); } }
+    else { v.pause(); if(subT){ clearInterval(subT); subT=null; } }
+  }
+  if(innerWidth<=600){ document.getElementById('vkPanel').classList.add('min'); document.getElementById('vkMin').textContent='открыть'; }
+  apply();
+})();
+</script>

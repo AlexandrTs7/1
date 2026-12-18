@@ -93,6 +93,15 @@ footer{margin-top:auto;padding-top:36px;font-size:12px;color:var(--muted);text-a
 footer a{color:var(--muted)}
 @media (prefers-reduced-motion:no-preference){.scr{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}
 @media (max-width:420px){h1{font-size:29px}.qtext{font-size:21px}.m{grid-template-columns:96px 1fr 30px}.rnum{font-size:54px}.rhead h2{font-size:24px}}
+
+.savebox{display:flex;gap:8px;margin-top:10px}
+.savebox input{flex:1;min-width:0;background:var(--navy);border:1px solid var(--line);border-radius:12px;color:var(--light);padding:12px;font:500 13px Inter,sans-serif}
+.savebox button,.cardov .row2 button,.cardov .row2 a{border:0;border-radius:12px;padding:12px 16px;font:700 14px Manrope,sans-serif;cursor:pointer;background:var(--gold);color:var(--navy);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.cardov{position:fixed;inset:0;z-index:60;background:rgba(6,16,28,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
+.cardov img{max-height:72vh;max-width:100%;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.cardov .row2{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.cardov .row2 .gh{background:transparent;color:var(--light);border:1.5px solid rgba(246,242,232,.4)}
+.cardov p{color:var(--muted);font-size:13px;text-align:center;max-width:36ch}
 </style>
 </head>
 <body>
@@ -181,7 +190,7 @@ function typeOf(o){ var hi={S:o.S>=7,G:o.G>=7,I:o.I>=7}, n=hi.S+hi.G+hi.I;
 
 function botLink(k,o){
   if(LINKS.whatsapp){
-    var wt='Здравствуйте! Прошёл(а) тест «Кто у руля Вашей жизни» на kaizen-track.pro.\nМой тип: '+T[k].name+'\nСобственник '+o.S+', Гендиректор '+o.G+', Исполнитель '+o.I+' (из 10)\nСтраница: '+location.host+location.pathname+'\nМетка: '+SRC+'\nХочу получить разбор.';
+    var wt='Здравствуйте! Прошёл(а) тест «Кто у руля Вашей жизни» на kaizen-track.pro.\nМой тип: '+T[k].name+'\nСобственник '+o.S+', Гендиректор '+o.G+', Исполнитель '+o.I+' (из 10)\nМой результат: '+location.origin+location.pathname+'#r='+(window.KT_WHEN||Date.now()).toString(36)+'-'+ans.join('')+'\nМетка: '+SRC+'\nХочу получить разбор.';
     return 'https://wa.me/'+LINKS.whatsapp+'?text='+encodeURIComponent(wt);
   }
   if(!LINKS.tgBot) return LINKS.join;
@@ -189,10 +198,12 @@ function botLink(k,o){
 }
 
 function result(fromHistory){
-  var o=scores(), k=typeOf(o), t=T[k], hist=load(), prev=null;
+  var o=scores(), k=typeOf(o), t=T[k], hist=load(), prev=null, when=(typeof fromHistory==='number')?fromHistory:Date.now();
+  if(fromHistory===true){ var lh=hist[hist.length-1]; if(lh) when=lh.t; }
+  window.KT_WHEN=when;
   if(!fromHistory){
     prev=hist[hist.length-1]||null;
-    hist.push({t:Date.now(),a:ans.slice(),type:k,s:o,src:SRC});
+    hist.push({t:when,a:ans.slice(),type:k,s:o,src:SRC});
     try{ localStorage.setItem(KEY,JSON.stringify(hist.slice(-10))); }catch(e){}
   }
   var line=t.name+' · С'+o.S+' Г'+o.G+' И'+o.I;
@@ -204,7 +215,9 @@ function result(fromHistory){
   if(prev){ h+='<p class="prev">Прошлый замер '+esc(fmtDate(prev.t))+': <b>С'+prev.s.S+' Г'+prev.s.G+' И'+prev.s.I+'</b></p>'; }
   h+='</div>';
   h+='<div class="card key"><div class="q">Одно действие на эту неделю</div><p>'+esc(t.a)+'</p></div>';
+  h+='<div class="card"><div class="q">Личная ссылка на результат</div><p>Результат хранится только в этом браузере. Сохраните ссылку, и он откроется на любом устройстве, даже если очистить историю.</p><div class="savebox"><input id="rlink" readonly aria-label="Ссылка на Ваш результат"><button id="rcopy" type="button">Сохранить ссылку</button></div></div>';
   h+='<a class="btn main" id="cta" href="'+esc(botLink(k,o))+'" target="_blank" rel="noopener">'+(LINKS.whatsapp?'Отправить результат и получить разбор в WhatsApp':'Разобрать результат в Telegram')+'</a>';
+  h+='<button class="btn ghost" id="card" type="button">Сохранить карточку для сторис</button>';
   h+='<a class="btn ghost" href="../">Как клуб помогает включить все три роли</a>';
   h+='<div class="card"><div class="q">Ваш результат одной строкой</div><div class="line" id="line">'+esc(line)+'</div><div class="row"><button class="small" id="cp" type="button">Скопировать</button><button class="small" id="sh" type="button">Отправить другу</button></div></div>';
   h+='<div class="card"><div class="q">Все 6 типов</div><div class="all">';
@@ -213,6 +226,12 @@ function result(fromHistory){
   h+='<div class="card"><div class="q">Ещё тесты Kaizen Track</div><a class="more" href="../karta/">Куда Вы идёте <span>→</span></a><a class="more" href="../fevral/">Почему цели умирают в феврале <span>→</span></a><a class="more" href="../energiya/">Куда уходит Ваша энергия <span>→</span></a></div>';
   h+='<button class="link" id="again" type="button">Пройти заново</button></section>';
   app.innerHTML=h; window.scrollTo(0,0);
+  var code='r='+when.toString(36)+'-'+ans.join(''), link=location.origin+location.pathname+'#'+code, li=document.getElementById('rlink'); li.value=link;
+  if(history.replaceState) history.replaceState(null,'',location.pathname+location.search+'#'+code);
+  document.getElementById('rcopy').onclick=function(){ var b=this;
+    if(navigator.share && /Mobi|Android|iPhone/i.test(navigator.userAgent)){ navigator.share({title:'Мой результат: Кто у руля Вашей жизни',text:'Мой результат теста «Кто у руля Вашей жизни» (Kaizen Track):',url:link}).catch(function(){}); return; }
+    try{ navigator.clipboard.writeText(link).then(function(){ b.textContent='Скопировано'; setTimeout(function(){ b.textContent='Сохранить ссылку'; },2200); },function(){ li.select(); }); }catch(e){ li.select(); } };
+  document.getElementById('card').onclick=function(){ rulCard(t,o,when); };
   document.getElementById('again').onclick=function(){ ans=new Array(Q.length); q=0; ask(); };
   document.getElementById('cp').onclick=function(){ var b=this;
     function ok(){ b.textContent='Скопировано'; }
@@ -224,7 +243,60 @@ function result(fromHistory){
     else { window.open('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text),'_blank','noopener'); }
   };
 }
-start();
+/* ===== Карточка для сторис 1080×1920 ===== */
+function drawLogo(x,X,Y,k){
+  x.save(); x.translate(X,Y); x.scale(k,k); x.lineCap='round'; x.lineJoin='round';
+  x.strokeStyle='#D6A25E'; x.lineWidth=3.2; x.beginPath(); x.arc(36,31.2,20,Math.PI*1.12,Math.PI*1.93); x.stroke();
+  var g=x.createLinearGradient(4,0,58,0); g.addColorStop(0,'#F6F2E8'); g.addColorStop(1,'#D6A25E');
+  x.strokeStyle=g; x.lineWidth=3.6; x.beginPath(); x.moveTo(4,52); x.lineTo(22,34); x.lineTo(28,40); x.lineTo(38,22); x.lineTo(58,52); x.stroke();
+  x.restore();
+}
+function roundRect(x,X,Y,W,H,R){ x.beginPath(); x.moveTo(X+R,Y); x.arcTo(X+W,Y,X+W,Y+H,R); x.arcTo(X+W,Y+H,X,Y+H,R); x.arcTo(X,Y+H,X,Y,R); x.arcTo(X,Y,X+W,Y,R); x.closePath(); }
+function fitFont(x,t,W,size,weight,fam){ var f=size; do{ x.font=weight+' '+f+'px '+fam; f-=4; }while(x.measureText(t).width>W && f>30); }
+function wrapLines(x,t,X,Y,W,L){ var w=t.split(' '),line=''; for(var i=0;i<w.length;i++){ var tt=line?line+' '+w[i]:w[i]; if(x.measureText(tt).width>W&&line){ x.fillText(line,X,Y); line=w[i]; Y+=L; } else line=tt; } x.fillText(line,X,Y); return Y; }
+function rulCard(t,o,when){
+  var ready=(document.fonts&&document.fonts.load)?Promise.all([document.fonts.load('800 80px Manrope'),document.fonts.load('700 40px Manrope'),document.fonts.load('500 38px Inter')]).catch(function(){}):Promise.resolve();
+  ready.then(function(){
+  var c=document.createElement('canvas'); c.width=1080; c.height=1920; var x=c.getContext('2d');
+  var g=x.createLinearGradient(0,0,0,1920); g.addColorStop(0,'#0B1E33'); g.addColorStop(1,'#173351'); x.fillStyle=g; x.fillRect(0,0,1080,1920);
+  var gm=x.createLinearGradient(0,1380,0,1920); gm.addColorStop(0,'rgba(214,162,94,.30)'); gm.addColorStop(1,'rgba(214,162,94,.04)');
+  x.fillStyle=gm; x.beginPath(); x.moveTo(0,1920); x.lineTo(240,1640); x.lineTo(390,1740); x.lineTo(620,1500); x.lineTo(800,1680); x.lineTo(1080,1460); x.lineTo(1080,1920); x.fill();
+  drawLogo(x,86,150,1.5);
+  x.textAlign='left'; x.fillStyle='#F6F2E8'; x.font='800 38px Manrope, sans-serif'; x.fillText('KAIZEN',196,216); var w=x.measureText('KAIZEN ').width; x.fillStyle='#D6A25E'; x.fillText('TRACK',196+w,216);
+  x.fillStyle='#D6A25E'; x.font='700 32px Manrope, sans-serif'; x.fillText('ТЕСТ · '+fmtDate(when).toUpperCase(),90,330);
+  x.fillStyle='#F6F2E8'; x.font='800 64px Manrope, sans-serif'; x.fillText('Кто у руля моей жизни',90,410);
+  x.fillStyle='rgba(214,162,94,.16)'; x.font='800 300px Manrope, sans-serif'; x.fillText(String(t.n),70,800);
+  x.fillStyle='#D6A25E'; x.font='700 34px Manrope, sans-serif'; x.fillText('МОЙ ТИП',300,560);
+  x.fillStyle='#F6F2E8'; fitFont(x,t.name,700,84,'800','Manrope, sans-serif'); var y=wrapLines(x,t.name,300,650,690,92);
+  x.fillStyle='rgba(246,242,232,.75)'; x.font='500 38px Inter, sans-serif'; wrapLines(x,t.tag,300,y+70,690,50);
+  x.fillStyle='rgba(246,242,232,.13)'; x.fillRect(90,900,900,2);
+  x.fillStyle='#D6A25E'; x.font='700 32px Manrope, sans-serif'; x.fillText('ТРИ РОЛИ, ИЗ 10',90,980);
+  ['S','G','I'].forEach(function(r,i){ var yy=1090+i*150, hi=o[r]>=7;
+    x.textAlign='left'; x.fillStyle=hi?'#D6A25E':'#F6F2E8'; x.font='700 44px Manrope, sans-serif'; x.fillText(ROLE[r],110,yy);
+    x.textAlign='right'; x.fillText(o[r],970,yy);
+    x.fillStyle='rgba(246,242,232,.13)'; roundRect(x,110,yy+26,860,20,10); x.fill();
+    x.fillStyle=hi?'#D6A25E':'#F6F2E8'; roundRect(x,110,yy+26,Math.max(20,86*o[r]),20,10); x.fill(); });
+  x.textAlign='center'; x.fillStyle='rgba(246,242,232,.78)'; x.font='500 38px Inter, sans-serif'; x.fillText('А кто у руля Вашей жизни? 2 минуты',540,1680);
+  x.fillStyle='#D6A25E'; x.font='800 46px Manrope, sans-serif'; x.fillText('kaizen-track.pro/rul',540,1750);
+  c.toBlob(function(b){
+    var url=URL.createObjectURL(b), f=null; try{ f=new File([b],'kaizen-rul.png',{type:'image/png'}); }catch(e){}
+    var ov=document.createElement('div'); ov.className='cardov';
+    var canShare=f && navigator.canShare && navigator.canShare({files:[f]});
+    ov.innerHTML='<img alt="Карточка результата"><div class="row2">'+(canShare?'<button type="button" id="cvShare">Поделиться в сторис</button>':'')+'<a id="cvDl" download="kaizen-rul.png">Скачать картинку</a><button type="button" class="gh" id="cvX">Закрыть</button></div><p>Если кнопка не сработала, нажмите на картинку и удерживайте, затем «Сохранить в Фото».</p>';
+    ov.querySelector('img').src=url; ov.querySelector('#cvDl').href=url; document.body.appendChild(ov);
+    ov.querySelector('#cvX').onclick=function(){ ov.remove(); URL.revokeObjectURL(url); };
+    if(canShare) ov.querySelector('#cvShare').onclick=function(){ navigator.share({files:[f],title:'Кто у руля моей жизни'}).catch(function(){}); };
+  },'image/png');
+  });
+}
+/* ===== Открыть результат по личной ссылке ===== */
+function fromLink(){
+  var m=location.hash.match(/^#r=([0-9a-z]+)-([1-5]{12})$/); if(!m) return false;
+  var when=parseInt(m[1],36); ans=m[2].split('').map(Number);
+  var hist=load(); if(!hist.some(function(x){return x.t===when;})){ var o=scores(); hist.push({t:when,a:ans.slice(),type:typeOf(o),s:o,src:'link'}); hist.sort(function(a,b){return a.t-b.t;}); try{ localStorage.setItem(KEY,JSON.stringify(hist.slice(-10))); }catch(e){} }
+  result(when); return true;
+}
+if(!fromLink()) start();
 </script>
 </body>
 </html>
