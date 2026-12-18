@@ -112,7 +112,7 @@ footer a{color:var(--muted)}
 var LINKS = {
   tgBot: '',                              // бот, например https://t.me/kaizentrack_bot — пока пусто, ведём в канал
   join: 'https://t.me/atsyrulnikov'       // главная кнопка после результата
-  ,whatsapp: ''                          // номер WhatsApp для заявок, только цифры (77001234567). Если задан — кнопка отправляет результат в WhatsApp
+  ,whatsapp: '77071916789'                          // номер WhatsApp для заявок, только цифры (77001234567). Если задан — кнопка отправляет результат в WhatsApp
 };
 var KEY = 'kt_rul';
 
@@ -181,7 +181,7 @@ function typeOf(o){ var hi={S:o.S>=7,G:o.G>=7,I:o.I>=7}, n=hi.S+hi.G+hi.I;
 
 function botLink(k,o){
   if(LINKS.whatsapp){
-    var wt='Здравствуйте! Прошёл(а) тест «Кто у руля Вашей жизни» на kaizen-track.pro.\nМой тип: '+T[k].name+'\nСобственник '+o.S+', Гендиректор '+o.G+', Исполнитель '+o.I+' (из 10)\nМетка: '+SRC+'\nХочу получить разбор.';
+    var wt='Здравствуйте! Прошёл(а) тест «Кто у руля Вашей жизни» на kaizen-track.pro.\nМой тип: '+T[k].name+'\nСобственник '+o.S+', Гендиректор '+o.G+', Исполнитель '+o.I+' (из 10)\nСтраница: '+location.host+location.pathname+'\nМетка: '+SRC+'\nХочу получить разбор.';
     return 'https://wa.me/'+LINKS.whatsapp+'?text='+encodeURIComponent(wt);
   }
   if(!LINKS.tgBot) return LINKS.join;

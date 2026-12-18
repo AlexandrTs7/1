@@ -441,7 +441,7 @@ var LINKS = {
   tgBot: '',                                   // бот, например https://t.me/kaizentrack_bot — пока пусто, ведём в канал
   channel: 'https://t.me/atsyrulnikov',        // Telegram-канал
   join: 'https://t.me/atsyrulnikov'            // заявка в клуб (страница оплаты или личка)
-  ,whatsapp: ''                                // номер WhatsApp для заявок, только цифры (77001234567). Если задан — главная кнопка после теста отправляет результат в WhatsApp
+  ,whatsapp: '77071916789'                                // номер WhatsApp для заявок, только цифры (77001234567). Если задан — главная кнопка после теста отправляет результат в WhatsApp
 };
 
 /* ===== Тесты ===== */
@@ -724,7 +724,7 @@ function renderResult(){
   var payload='kt_'+T.slug.slice(0,2)+'_'+String(r.src||'site').replace(/[^a-zA-Z0-9]/g,'').slice(0,20)+'_'+r.index+'_'+r.weak;
   var tgb=document.getElementById('tgb');
   if(LINKS.whatsapp){
-    var wt='Здравствуйте! Прошёл(а) тест «'+T.title+'» на kaizen-track.pro.\nИндекс: '+r.index+' из 100\nГлавное место: '+weak.type+'\nМетка: '+(r.src||'site')+'\nХочу получить разбор.';
+    var wt='Здравствуйте! Прошёл(а) тест «'+T.title+'» на kaizen-track.pro.\nИндекс: '+r.index+' из 100\nГлавное место: '+weak.type+'\nСтраница: '+location.host+location.pathname+'\nМетка: '+(r.src||'site')+'\nХочу получить разбор.';
     tgb.href='https://wa.me/'+LINKS.whatsapp+'?text='+encodeURIComponent(wt);
     tgb.textContent='Отправить результат и получить разбор в WhatsApp';
   } else {
