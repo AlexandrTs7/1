@@ -1,41 +1,14 @@
-# Как подключить домен kaizen-track.pro к сайту
+# Где живёт сайт kaizen-track.pro
 
-Домен зарегистрирован 18.12.2026 через hoster.kz, DNS-серверы ns1–ns3.hoster.kz.
-На 18.12 зона домена на этих серверах ещё не создана (они отвечают REFUSED),
-поэтому сайт по адресу пока не открывается.
+Сайт клуба (папка `kaizen/` этого репозитория) лежит на хостинге hoster.kz
+(Plesk pkz25.hoster.kz, подписка bonmio-food.kz, тариф «Эконом-1»).
+Домен kaizen-track.pro добавлен в ту же подписку, файлы приходят из GitHub
+через Plesk → kaizen-track.pro → Git (репозиторий `1.git`).
 
-Сайт лежит в папке `kaizen/` и публикуется через GitHub Pages
-(workflow `.github/workflows/kaizen-pages.yml`): главная клуба открывается
-с корня домена, тесты — по адресам `/karta/`, `/fevral/`, `/energiya/`, `/rul/`.
-Хостинг бесплатный, HTTPS выдаётся автоматически.
+- Корень сайта: `/kaizen-track.pro/kaizen` (главная клуба), тесты — `/karta/`, `/fevral/`, `/energiya/`, `/rul/`.
+- Обновить сайт: Plesk → kaizen-track.pro → Git → «Получить сейчас»
+  (после правок и пересборки `python3 kaizen/build_pages.py`).
+- DNS: домен на ns1–ns3.hoster.kz, A-записи kaizen-track.pro и www → IP сервера Plesk.
+- HTTPS: Plesk → kaizen-track.pro → SSL/TLS → Let's Encrypt.
 
-## 1. Включить публикацию (один раз)
-GitHub → репозиторий → **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-После следующего изменения в `kaizen/` (или кнопкой Actions → «Сайт Kaizen Track» → Run workflow)
-сайт откроется по адресу `https://alexandrts7.github.io/1/`.
-
-## 2. DNS в панели hoster.kz
-В личном кабинете hoster.kz → домены / DNS-управление → kaizen-track.pro
-(если зоны нет, сначала «Добавить домен в DNS»). Корневой домен — четыре записи **A**:
-
-| Тип | Имя | Значение |
-|---|---|---|
-| A | @ | 185.199.108.153 |
-| A | @ | 185.199.109.153 |
-| A | @ | 185.199.110.153 |
-| A | @ | 185.199.111.153 |
-
-И для `www` — запись **CNAME**: имя `www`, значение `alexandrts7.github.io`.
-Старые A-записи на парковку регистратора удалить.
-
-## 3. Указать домен в GitHub
-**Settings → Pages → Custom domain** → вписать `kaizen-track.pro` → Save.
-Когда проверка DNS пройдёт (от 10 минут до суток), поставить галочку **Enforce HTTPS**.
-
-## 4. Защитить домен (рекомендуется)
-GitHub → аватар → **Settings → Pages → Add a domain** → подтвердить домен TXT-записью.
-Так никто другой не сможет привязать его к своему репозиторию.
-
-## Ссылки для роликов
-`https://kaizen-track.pro/rul/?src=КОДОВОЕ_СЛОВО` — метка src сохраняется и уйдёт в бота,
-когда он появится (`LINKS.tgBot` в странице теста).
+Ссылки для роликов: `https://kaizen-track.pro/rul/?src=КОДОВОЕ_СЛОВО`.
