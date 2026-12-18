@@ -86,6 +86,8 @@ header.top .btn{padding:10px 16px;font-size:14px;border-radius:10px}
 
 /* tests cards */
 .tcard{display:flex;flex-direction:column;gap:12px;position:relative}
+.next-test{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px;padding:20px 22px;border-radius:20px;background:var(--navy3);border:1px solid var(--line2);text-decoration:none;transition:border-color .15s}
+.next-test:hover{border-color:var(--gold)}
 .tcard .num{font:800 54px/1 Manrope,sans-serif;color:rgba(214,162,94,.22)}
 .tcard h3{font-size:22px}
 .tcard .meta{font-size:13px;color:var(--muted)}
@@ -287,6 +289,10 @@ ol.steps li small{display:block;color:var(--muted);font-size:13px;margin-bottom:
       <div class="dots" id="pdots"><i></i><i></i><i></i></div>
       <div style="flex:1;min-width:220px"><b class="m" id="ptitle">Пройдите все три теста</b><div class="muted" style="font-size:14px" id="ptext">Результаты сохранятся на этом устройстве как Ваша точка А с датой.</div></div>
     </div>
+    <a class="next-test" id="rulcard" href="rul/">
+      <span><span class="kicker" style="margin-bottom:6px;display:block">Ещё тест · 2 минуты</span><b class="m" style="font-size:19px">Кто у руля Вашей жизни?</b><span class="muted" style="display:block;font-size:14px">Собственник, гендиректор или исполнитель: какая роль ведёт, а какая молчит.</span></span>
+      <span class="gold m" style="font-size:22px">→</span>
+    </a>
   </div>
 </section>
 
@@ -576,6 +582,7 @@ function renderCards(){
 (function(){ var w=document.getElementById('weeks'),h=''; for(var i=1;i<=52;i++){ h+='<i class="'+(i%13===0?'q':(i<=12?'c':''))+'"></i>'; } w.innerHTML=h; })();
 document.querySelectorAll('.js-join').forEach(function(a){ if(a.getAttribute('href')==='#'||a.classList.contains('btn')&&a.closest('#price')) { a.href=LINKS.join; } });
 document.querySelectorAll('.js-tg').forEach(function(a){ a.href=LINKS.channel; });
+(function(){ var r=document.getElementById('rulcard'); if(r) r.href=BASE+'rul/'+(SRC&&SRC!=='site'?'?src='+encodeURIComponent(SRC):''); })();
 
 /* ===== Приложение теста ===== */
 var st=null, scr=document.getElementById('ascreen');
