@@ -112,6 +112,7 @@ footer a{color:var(--muted)}
 var LINKS = {
   tgBot: '',                              // бот, например https://t.me/kaizentrack_bot — пока пусто, ведём в канал
   join: 'https://t.me/atsyrulnikov'       // главная кнопка после результата
+  ,whatsapp: ''                          // номер WhatsApp для заявок, только цифры (77001234567). Если задан — кнопка отправляет результат в WhatsApp
 };
 var KEY = 'kt_rul';
 
@@ -179,6 +180,10 @@ function typeOf(o){ var hi={S:o.S>=7,G:o.G>=7,I:o.I>=7}, n=hi.S+hi.G+hi.I;
   return 'dream'; }
 
 function botLink(k,o){
+  if(LINKS.whatsapp){
+    var wt='Здравствуйте! Прошёл(а) тест «Кто у руля Вашей жизни» на kaizen-track.pro.\nМой тип: '+T[k].name+'\nСобственник '+o.S+', Гендиректор '+o.G+', Исполнитель '+o.I+' (из 10)\nМетка: '+SRC+'\nХочу получить разбор.';
+    return 'https://wa.me/'+LINKS.whatsapp+'?text='+encodeURIComponent(wt);
+  }
   if(!LINKS.tgBot) return LINKS.join;
   return LINKS.tgBot+'?start='+encodeURIComponent(('rul_'+SRC+'_'+T[k].n+o.S+o.G+o.I).replace(/[^a-zA-Z0-9_\-]/g,'').slice(0,64));
 }
@@ -199,7 +204,7 @@ function result(fromHistory){
   if(prev){ h+='<p class="prev">Прошлый замер '+esc(fmtDate(prev.t))+': <b>С'+prev.s.S+' Г'+prev.s.G+' И'+prev.s.I+'</b></p>'; }
   h+='</div>';
   h+='<div class="card key"><div class="q">Одно действие на эту неделю</div><p>'+esc(t.a)+'</p></div>';
-  h+='<a class="btn main" id="cta" href="'+esc(botLink(k,o))+'" target="_blank" rel="noopener">Разобрать результат в Telegram</a>';
+  h+='<a class="btn main" id="cta" href="'+esc(botLink(k,o))+'" target="_blank" rel="noopener">'+(LINKS.whatsapp?'Отправить результат и получить разбор в WhatsApp':'Разобрать результат в Telegram')+'</a>';
   h+='<a class="btn ghost" href="../">Как клуб помогает включить все три роли</a>';
   h+='<div class="card"><div class="q">Ваш результат одной строкой</div><div class="line" id="line">'+esc(line)+'</div><div class="row"><button class="small" id="cp" type="button">Скопировать</button><button class="small" id="sh" type="button">Отправить другу</button></div></div>';
   h+='<div class="card"><div class="q">Все 6 типов</div><div class="all">';
