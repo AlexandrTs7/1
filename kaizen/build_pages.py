@@ -1,4 +1,4 @@
-"""Собирает отдельные страницы тестов из kaizen/index.html.
+"""Собирает отдельные страницы тестов и тестовую страницу вкуса (kaizen/vkus/) из kaizen/index.html.
 
 Запуск после любой правки index.html:  python3 kaizen/build_pages.py
 Каждая страница — копия сайта, которая сразу открывает свой тест
@@ -28,3 +28,14 @@ for slug, (title, desc) in PAGES.items():
     os.makedirs(os.path.join(HERE, slug), exist_ok=True)
     open(os.path.join(HERE, slug, 'index.html'), 'w', encoding='utf-8').write(s)
     print('kaizen/%s/index.html' % slug)
+
+# Тестовая страница вкуса: копия главной + панель вариантов оформления (kaizen/vkus_addon.html).
+# Не для клиентов: закрыта от поисковиков, ссылок на неё с сайта нет.
+s = src
+s = re.sub(r'<title>.*?</title>', '<title>Тестовая страница вкуса · Kaizen Track</title>', s, count=1)
+s = s.replace('</head>', '<meta name="robots" content="noindex,nofollow">\n<script>window.KT_BASE=\'../\';</script>\n</head>', 1)
+addon = open(os.path.join(HERE, 'vkus_addon.html'), encoding='utf-8').read()
+s = s.replace('</body>', addon + '\n</body>', 1)
+os.makedirs(os.path.join(HERE, 'vkus'), exist_ok=True)
+open(os.path.join(HERE, 'vkus', 'index.html'), 'w', encoding='utf-8').write(s)
+print('kaizen/vkus/index.html')

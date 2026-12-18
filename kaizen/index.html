@@ -221,6 +221,31 @@ ol.steps li small{display:block;color:var(--muted);font-size:13px;margin-bottom:
 .next{display:grid;gap:10px;margin-top:8px}
 .next a{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;background:var(--navy3);border-radius:14px;padding:14px 16px;font:700 15px Manrope,sans-serif}
 .next a span{font:500 13px Inter,sans-serif;color:var(--muted)}
+
+/* кто в клубе */
+.whochips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.whochips span{border:1px solid rgba(11,30,51,.18);border-radius:99px;padding:7px 14px;font:600 14px Manrope,sans-serif}
+.case{display:flex;flex-direction:column;gap:12px}
+.case .avatar{margin-bottom:0;background:var(--navy)}
+.case h3{margin:0}
+.ba{display:grid;grid-template-columns:58px 1fr;gap:10px;font-size:15px;line-height:1.45;color:rgba(11,30,51,.75)}
+.ba b{font:800 11px/1.9 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(11,30,51,.45)}
+.ba.now b{color:#9A6A2E}
+.ba.now span{color:var(--ink);font-weight:500}
+.case .quote{margin-top:auto;padding-top:12px;border-top:1px solid rgba(11,30,51,.1);font-size:16px}
+.case-you{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:16px;padding:20px 22px;border-radius:20px;border:1.5px dashed rgba(154,106,46,.55);text-decoration:none;color:var(--ink)}
+.case-you .muted{display:block;font-size:14px}
+.case-you:hover{border-color:#9A6A2E}
+
+/* ссылка на результат и карточка */
+.savebox{display:flex;gap:8px;margin-top:12px}
+.savebox input{flex:1;min-width:0;background:var(--navy);border:1px solid var(--line);border-radius:12px;color:var(--light);padding:12px;font:500 13px Inter,sans-serif}
+.savebox button,.cardov .row2 button,.cardov .row2 a{border:0;border-radius:12px;padding:12px 16px;font:700 14px Manrope,sans-serif;cursor:pointer;background:var(--gold);color:var(--navy);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.cardov{position:fixed;inset:0;z-index:60;background:rgba(6,16,28,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
+.cardov img{max-height:72vh;max-width:100%;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.cardov .row2{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.cardov .row2 .gh{background:transparent;color:var(--light);border:1.5px solid rgba(246,242,232,.4)}
+.cardov p{color:var(--muted);font-size:13px;text-align:center;max-width:36ch}
 </style>
 </head>
 <body>
@@ -373,15 +398,47 @@ ol.steps li small{display:block;color:var(--muted);font-size:13px;margin-bottom:
   </div>
 </section>
 
-<section class="light">
+<section class="light" id="club-people">
   <div class="wrap">
-    <div class="kicker" style="color:#9A6A2E">Результаты участников</div>
-    <h2>Что меняется</h2>
-    <div class="grid g3" style="margin-top:24px">
-      <div class="card"><p class="quote">«Смотрю назад и не понимаю, как я в той обстановке выжила».</p><p class="who"><b>Юлия.</b> Пришла на грани выгорания. Выписала всё из головы, описала жизнь, которую хочет, сменила работу и съездила в Лондон, как было записано.</p></div>
-      <div class="card"><p class="quote">Сделал больше половины выписанного и через год каждое утро открывает свою доску.</p><p class="who"><b>Ерлан.</b> Запустил приложение и свою доставку.</p></div>
-      <div class="card"><p class="quote">«Сейчас я чётко понимаю, чего хочу в жизни. До этого понимала где-то на уровне облака, а теперь приземлённо».</p><p class="who"><b>Ансаганым</b></p></div>
+    <div class="kicker" style="color:#9A6A2E">Кто в клубе</div>
+    <h2>Люди с делом, семьёй и плотным графиком</h2>
+    <p class="lead muted" style="margin-bottom:20px">Собственники, руководители, эксперты и специалисты в найме. Приходят, когда внешне всё в порядке, а внутри хаос или ощущение, что живут не своей жизнью.</p>
+    <div class="whochips"><span>Собственники бизнеса</span><span>Руководители</span><span>Психологи и эксперты</span><span>IT и найм</span></div>
+    <div class="grid g3 cases">
+      <div class="card case">
+        <div class="avatar">Ю</div><h3>Юлия</h3>
+        <div class="ba"><b>Было</b><span>На грани выгорания, работа, к которой готовила себя годами, перестала радовать.</span></div>
+        <div class="ba now"><b>Стало</b><span>Описала жизнь, которую хочет, сменила работу и съездила в Лондон, как было записано в видении.</span></div>
+        <p class="quote">«Смотрю назад и не понимаю, как я в той обстановке выжила».</p>
+      </div>
+      <div class="card case">
+        <div class="avatar">Е</div><h3>Ерлан</h3>
+        <div class="ba"><b>Было</b><span>«Погряз в операционке»: по 5–6 задач одновременно, бардак, большие цели стоят на месте.</span></div>
+        <div class="ba now"><b>Стало</b><span>Сделал больше половины выписанного, запустил приложение и свою доставку. Через год каждое утро открывает свою доску.</span></div>
+        <p class="quote">«Это как с терапевтом поговорить».</p>
+      </div>
+      <div class="card case">
+        <div class="avatar">А</div><h3>Ансаганым</h3>
+        <div class="ba"><b>Было</b><span>Понимала, чего хочет, только «на уровне облака».</span></div>
+        <div class="ba now"><b>Стало</b><span>Ясные цели, приземлённые в план.</span></div>
+        <p class="quote">«Сейчас я чётко понимаю, чего хочу в жизни. До этого понимала где-то на уровне облака, а теперь приземлённо».</p>
+      </div>
+      <!-- Ждут согласия участников. Чтобы показать, перенесите карточку выше этой строки.
+      <div class="card case">
+        <div class="avatar">Г</div><h3>Гадылбек</h3>
+        <div class="ba"><b>Было</b><span>Увидел, что 95% мыслей в голове это страхи, которые съедают энергию.</span></div>
+        <div class="ba now"><b>Стало</b><span>Навёл порядок, минус 6 кг, готовится к марафону. Использует инструменты в своей практике психолога.</span></div>
+        <p class="quote">«Ушёл в отрыв».</p>
+      </div>
+      <div class="card case">
+        <div class="avatar">Д</div><h3>Демьян</h3>
+        <div class="ba"><b>Было</b><span>После первого прохождения внедрил около 30% системы.</span></div>
+        <div class="ba now"><b>Стало</b><span>Со второго захода 70%. Задачи раскладывает по алгоритму, а не «куда распихнуть».</span></div>
+        <p class="quote">«Знаю, куда идти, есть уверенность».</p>
+      </div>
+      -->
     </div>
+    <a class="case-you" href="#tests"><span><b class="m">Через 12 недель здесь может быть Ваше «было → стало»</b><span class="muted">Начните с точки А: она и станет Вашим «было».</span></span><span class="m" style="color:#9A6A2E;font-size:22px">→</span></a>
   </div>
 </section>
 
@@ -435,7 +492,7 @@ ol.steps li small{display:block;color:var(--muted);font-size:13px;margin-bottom:
 
 <script>
 /* ===== Настройки: ссылки (заполнить, когда будут) ===== */
-var PAGE = window.KT_PAGE || null, BASE = PAGE ? '../' : './';
+var PAGE = window.KT_PAGE || null, BASE = window.KT_BASE || (PAGE ? '../' : './');
 function testUrl(k){ return BASE + k + '/'; }
 var LINKS = {
   tgBot: '',                                   // бот, например https://t.me/kaizentrack_bot — пока пусто, ведём в канал
@@ -648,20 +705,40 @@ function renderQ(){
     setTimeout(function(){ if(st.i<T.q.length-1){ st.i++; renderQ(); } else finish(); },170);
   }; });
 }
-function finish(){
-  var T=st.T, sums={}, cnt={}, all=0;
+function compute(T,ans,t,role,self,src){
+  var sums={}, cnt={}, all=0;
   T.groups.forEach(function(g){ sums[g.id]=0; cnt[g.id]=0; });
-  T.q.forEach(function(q,i){ var s=scoreOf(T,st.ans[i]); sums[q[0]]+=s; cnt[q[0]]++; all+=s; });
+  T.q.forEach(function(q,i){ var s=scoreOf(T,ans[i]); sums[q[0]]+=s; cnt[q[0]]++; all+=s; });
   var groups={}; T.groups.forEach(function(g){ groups[g.id]=Math.round(sums[g.id]/cnt[g.id]*100); });
   var index=Math.round(all/T.q.length*100);
   var weak=T.groups.slice().sort(function(a,b){ return groups[a.id]-groups[b.id]; })[0];
   // главные «узкие места»: вопросы с худшим баллом
-  var idx=T.q.map(function(_,i){return i;}).sort(function(a,b){ return scoreOf(T,st.ans[a])-scoreOf(T,st.ans[b]); });
-  var worst=idx.filter(function(i){ return scoreOf(T,st.ans[i])<=0.34; }).slice(0,3);
-  var rec={t:Date.now(),index:index,groups:groups,weak:weak.id,type:weak.type,worst:worst,ans:st.ans.slice(),src:SRC};
-  if(st.self) rec.self=st.self; if(st.role!==null) rec.role=st.role;
-  var d=load(); (d[T.slug]=d[T.slug]||[]).push(rec); if(d[T.slug].length>10) d[T.slug].shift(); save(d);
+  var idx=T.q.map(function(_,i){return i;}).sort(function(a,b){ return scoreOf(T,ans[a])-scoreOf(T,ans[b]); });
+  var worst=idx.filter(function(i){ return scoreOf(T,ans[i])<=0.34; }).slice(0,3);
+  var rec={t:t,index:index,groups:groups,weak:weak.id,type:weak.type,worst:worst,ans:ans.slice(),src:src||'site'};
+  if(self) rec.self=self; if(role!==null && role!==undefined) rec.role=role;
+  return rec;
+}
+function finish(){
+  var rec=compute(st.T,st.ans,Date.now(),st.role,st.self,SRC);
+  var d=load(); (d[st.T.slug]=d[st.T.slug]||[]).push(rec); if(d[st.T.slug].length>10) d[st.T.slug].shift(); save(d);
   st.result=rec; renderResult();
+}
+/* ===== Личная ссылка на результат: ответы зашиты в адрес после # (на сервер не уходят) ===== */
+function resCode(r){ return 'r='+r.t.toString(36)+'-'+r.ans.join('')+'-'+(r.role!==undefined?r.role:'x')+(r.self?r.self.toString(36):'x'); }
+function resUrl(T,r){ return new URL(testUrl(T.slug),location.href).href.split('#')[0]+'#'+resCode(r); }
+function fromCode(T,h){
+  var m=String(h||'').match(/^#?r=([0-9a-z]+)-(\d+)-([0-9x])([0-9a-z]+)$/); if(!m) return null;
+  var t=parseInt(m[1],36), a=m[2].split('').map(Number); if(a.length!==T.q.length||!t) return null;
+  var lo=T.up?1:0, hi=T.up?T.scale.length:T.scale.length-1; for(var i=0;i<a.length;i++){ if(a[i]<lo||a[i]>hi) return null; }
+  var role=m[3]==='x'?null:+m[3], self=m[4]==='x'?null:parseInt(m[4],36);
+  return compute(T,a,t,role,self,'link');
+}
+function openFromLink(k){
+  var T=TESTS[k], rec=fromCode(T,location.hash); if(!rec) return false;
+  var d=load(), list=d[k]=d[k]||[];
+  if(!list.some(function(x){ return x.t===rec.t; })){ list.push(rec); list.sort(function(a,b){return a.t-b.t;}); if(list.length>10) list.shift(); save(d); }
+  open(k,false); st.result=rec; renderResult(); return true;
 }
 function levelOf(T,idx){ for(var i=0;i<T.levels.length;i++){ if(idx>=T.levels[i][0]) return T.levels[i]; } return T.levels[T.levels.length-1]; }
 function ring(v){ var r=56,c=2*Math.PI*r,col=v>=70?'#8FB59A':(v>=45?'#D6A25E':'#D07A5E');
@@ -710,7 +787,9 @@ function renderResult(){
   }
   // точка А и следующий тест
   var d=load(), rest=ORDER.filter(function(k){ return k!==T.slug && !(d[k]&&d[k].length); });
-  h+='<div class="rcard"><div class="q">Точка отсчёта сохранена</div><p class="muted">Результат записан на этом устройстве с датой. Пройдите тест снова через 12 недель, примерно '+fmtDate(r.t+84*864e5)+', и увидите рост в цифрах.</p>';
+  h+='<div class="rcard"><div class="q">Точка отсчёта сохранена</div><p class="muted">Пройдите тест снова через 12 недель, примерно '+fmtDate(r.t+84*864e5)+', и увидите рост в цифрах.</p>'+
+     '<p class="muted" style="margin-top:10px">Результат хранится в этом браузере. Если очистить историю или открыть сайт с другого телефона, он пропадёт. Сохраните личную ссылку: по ней результат откроется где угодно.</p>'+
+     '<div class="savebox"><input id="rlink" readonly aria-label="Ссылка на Ваш результат"><button id="rcopy" type="button">Сохранить ссылку</button></div>';
   if(rest.length){ h+='<div class="next" style="margin-top:14px">'; rest.forEach(function(k){ h+='<a href="'+testUrl(k)+'">'+esc(TESTS[k].title)+'<span>'+TESTS[k].meta+' →</span></a>'; }); h+='</div>'; }
   else { h+='<p style="margin-top:10px"><b class="gold">Все три теста пройдены: Ваша точка А собрана.</b></p>'; }
   h+='</div>';
@@ -724,7 +803,7 @@ function renderResult(){
   var payload='kt_'+T.slug.slice(0,2)+'_'+String(r.src||'site').replace(/[^a-zA-Z0-9]/g,'').slice(0,20)+'_'+r.index+'_'+r.weak;
   var tgb=document.getElementById('tgb');
   if(LINKS.whatsapp){
-    var wt='Здравствуйте! Прошёл(а) тест «'+T.title+'» на kaizen-track.pro.\nИндекс: '+r.index+' из 100\nГлавное место: '+weak.type+'\nСтраница: '+location.host+location.pathname+'\nМетка: '+(r.src||'site')+'\nХочу получить разбор.';
+    var wt='Здравствуйте! Прошёл(а) тест «'+T.title+'» на kaizen-track.pro.\nИндекс: '+r.index+' из 100\nГлавное место: '+weak.type+'\nМой результат: '+resUrl(T,r)+'\nМетка: '+(r.src||'site')+'\nХочу получить разбор.';
     tgb.href='https://wa.me/'+LINKS.whatsapp+'?text='+encodeURIComponent(wt);
     tgb.textContent='Отправить результат и получить разбор в WhatsApp';
   } else {
@@ -737,37 +816,85 @@ function renderResult(){
     else { try{ navigator.clipboard.writeText(text+' '+url); this.textContent='Ссылка скопирована'; }catch(e){ prompt('Скопируйте ссылку',url); } }
   };
   document.getElementById('card').onclick=function(){ storyCard(T,r,weak,lv); };
+  var link=resUrl(T,r), li=document.getElementById('rlink'); li.value=link;
+  if(PAGE && history.replaceState) history.replaceState(null,'',location.pathname+location.search+'#'+resCode(r));
+  document.getElementById('rcopy').onclick=function(){ var b=this;
+    function ok(){ b.textContent='Скопировано'; setTimeout(function(){ b.textContent='Сохранить ссылку'; },2200); }
+    if(navigator.share && /Mobi|Android|iPhone/i.test(navigator.userAgent)){ navigator.share({title:'Мой результат: '+T.title,text:'Мой результат теста «'+T.title+'» (Kaizen Track):',url:link}).catch(function(){}); return; }
+    try{ navigator.clipboard.writeText(link).then(ok,function(){ li.select(); }); }catch(e){ li.select(); }
+  };
 }
 
 /* ===== Карточка для сторис 1080×1920 ===== */
-function storyCard(T,r,weak,lv){
-  var c=document.createElement('canvas'); c.width=1080; c.height=1920; var x=c.getContext('2d');
+function drawLogo(x,X,Y,k){
+  x.save(); x.translate(X,Y); x.scale(k,k); x.lineCap='round'; x.lineJoin='round';
+  x.strokeStyle='#D6A25E'; x.lineWidth=3.2; x.beginPath(); x.arc(36,31.2,20,Math.PI*1.12,Math.PI*1.93); x.stroke();
+  var g=x.createLinearGradient(4,0,58,0); g.addColorStop(0,'#F6F2E8'); g.addColorStop(1,'#D6A25E');
+  x.strokeStyle=g; x.lineWidth=3.6; x.beginPath(); x.moveTo(4,52); x.lineTo(22,34); x.lineTo(28,40); x.lineTo(38,22); x.lineTo(58,52); x.stroke();
+  x.restore();
+}
+function fitFont(x,t,W,size,weight,fam){ var f=size; do{ x.font=weight+' '+f+'px '+fam; f-=4; }while(x.measureText(t).width>W && f>30); }
+function cardBase(x){
   var g=x.createLinearGradient(0,0,0,1920); g.addColorStop(0,'#0B1E33'); g.addColorStop(1,'#173351'); x.fillStyle=g; x.fillRect(0,0,1080,1920);
-  x.fillStyle='rgba(214,162,94,.35)'; x.beginPath(); x.moveTo(0,1920); x.lineTo(260,1560); x.lineTo(420,1690); x.lineTo(640,1420); x.lineTo(820,1600); x.lineTo(1080,1380); x.lineTo(1080,1920); x.fill();
-  x.fillStyle='#D6A25E'; x.font='700 40px Manrope, sans-serif'; x.fillText('KAIZEN TRACK · ТОЧКА А',90,170);
-  x.fillStyle='#F6F2E8'; x.font='800 76px Manrope, sans-serif'; wrapText(x,T.title,90,300,900,88);
-  var cx=540, cy=820, R=230; x.lineWidth=36; x.strokeStyle='rgba(246,242,232,.12)'; x.beginPath(); x.arc(cx,cy,R,0,Math.PI*2); x.stroke();
-  x.strokeStyle=r.index>=70?'#8FB59A':(r.index>=45?'#D6A25E':'#D07A5E'); x.lineCap='round'; x.beginPath(); x.arc(cx,cy,R,-Math.PI/2,-Math.PI/2+Math.PI*2*r.index/100); x.stroke();
-  x.fillStyle='#F6F2E8'; x.textAlign='center'; x.font='800 200px Manrope, sans-serif'; x.fillText(r.index,cx,cy+60); x.font='500 40px Inter, sans-serif'; x.fillStyle='rgba(246,242,232,.6)'; x.fillText('из 100',cx,cy+130);
-  x.fillStyle='#D6A25E'; x.font='700 44px Manrope, sans-serif'; x.fillText(lv[1],cx,1150);
-  x.fillStyle='#F6F2E8'; x.font='800 84px Manrope, sans-serif'; x.fillText('«'+weak.type+'»',cx,1270);
-  x.fillStyle='rgba(246,242,232,.7)'; x.font='500 40px Inter, sans-serif'; x.fillText('Узнайте свой результат за 3 минуты',cx,1780); x.fillStyle='#D6A25E'; x.font='700 44px Manrope, sans-serif'; x.fillText('@atsyrulnikov',cx,1845);
+  var gm=x.createLinearGradient(0,1380,0,1920); gm.addColorStop(0,'rgba(214,162,94,.30)'); gm.addColorStop(1,'rgba(214,162,94,.04)');
+  x.fillStyle=gm; x.beginPath(); x.moveTo(0,1920); x.lineTo(240,1640); x.lineTo(390,1740); x.lineTo(620,1500); x.lineTo(800,1680); x.lineTo(1080,1460); x.lineTo(1080,1920); x.fill();
+  drawLogo(x,86,150,1.5);
+  x.textAlign='left'; x.fillStyle='#F6F2E8'; x.font='800 38px Manrope, sans-serif'; x.fillText('KAIZEN',196,216); var w=x.measureText('KAIZEN ').width; x.fillStyle='#D6A25E'; x.fillText('TRACK',196+w,216);
+}
+function cardFooter(x,path){
+  x.textAlign='center'; x.fillStyle='rgba(246,242,232,.78)'; x.font='500 38px Inter, sans-serif'; x.fillText('Узнайте свой результат за 3 минуты',540,1680);
+  x.fillStyle='#D6A25E'; x.font='800 46px Manrope, sans-serif'; x.fillText(path,540,1750);
+}
+function cardBars(x,list,Y,H){ // list: [{n,v,hi,max}]
+  list.forEach(function(it,i){ var y=Y+i*H, max=it.max||100;
+    x.textAlign='left'; x.fillStyle=it.hi?'#D6A25E':'#F6F2E8'; x.font='700 38px Manrope, sans-serif'; x.fillText(it.n,110,y);
+    x.textAlign='right'; x.fillText(it.v+(it.suf||''),970,y);
+    x.fillStyle='rgba(246,242,232,.13)'; roundRect(x,110,y+20,860,16,8); x.fill();
+    x.fillStyle=it.hi?'#D6A25E':'#F6F2E8'; roundRect(x,110,y+20,Math.max(16,860*it.v/max),16,8); x.fill();
+  });
+}
+function roundRect(x,X,Y,W,H,R){ x.beginPath(); x.moveTo(X+R,Y); x.arcTo(X+W,Y,X+W,Y+H,R); x.arcTo(X+W,Y+H,X,Y+H,R); x.arcTo(X,Y+H,X,Y,R); x.arcTo(X,Y,X+W,Y,R); x.closePath(); }
+function showCard(c,name,title){
   c.toBlob(function(b){
-    var f=new File([b],'kaizen-'+T.slug+'.png',{type:'image/png'});
-    if(navigator.canShare && navigator.canShare({files:[f]})){ navigator.share({files:[f]}).catch(function(){}); }
-    else { var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=f.name; document.body.appendChild(a); a.click(); a.remove(); }
+    var url=URL.createObjectURL(b), f=null; try{ f=new File([b],name,{type:'image/png'}); }catch(e){}
+    var ov=document.createElement('div'); ov.className='cardov';
+    var canShare=f && navigator.canShare && navigator.canShare({files:[f]});
+    ov.innerHTML='<img alt="Карточка результата">'+'<div class="row2">'+(canShare?'<button type="button" id="cvShare">Поделиться в сторис</button>':'')+'<a id="cvDl" download="'+name+'">Скачать картинку</a><button type="button" class="gh" id="cvX">Закрыть</button></div><p>Если кнопка не сработала, нажмите на картинку и удерживайте, затем «Сохранить в Фото».</p>';
+    ov.querySelector('img').src=url; ov.querySelector('#cvDl').href=url; document.body.appendChild(ov);
+    ov.querySelector('#cvX').onclick=function(){ ov.remove(); URL.revokeObjectURL(url); };
+    if(canShare) ov.querySelector('#cvShare').onclick=function(){ navigator.share({files:[f],title:title}).catch(function(){}); };
   },'image/png');
 }
-function wrapText(x,t,X,Y,W,L){ var w=t.split(' '),line=''; for(var i=0;i<w.length;i++){ var tt=line+w[i]+' '; if(x.measureText(tt).width>W&&line){ x.fillText(line,X,Y); line=w[i]+' '; Y+=L; } else line=tt; } x.fillText(line,X,Y); }
-
+function storyCard(T,r,weak,lv){
+  var ready=(document.fonts&&document.fonts.load)?Promise.all([document.fonts.load('800 80px Manrope'),document.fonts.load('700 40px Manrope'),document.fonts.load('500 38px Inter')]).catch(function(){}):Promise.resolve();
+  ready.then(function(){
+  var c=document.createElement('canvas'); c.width=1080; c.height=1920; var x=c.getContext('2d');
+  cardBase(x);
+  x.textAlign='left'; x.fillStyle='#D6A25E'; x.font='700 32px Manrope, sans-serif'; x.fillText('ТЕСТ · '+fmtDate(r.t).toUpperCase(),90,330);
+  x.fillStyle='#F6F2E8'; fitFont(x,T.title,900,72,'800','Manrope, sans-serif'); x.fillText(T.title,90,410);
+  var cx=300, cy=640, R=170; x.lineWidth=30; x.strokeStyle='rgba(246,242,232,.12)'; x.beginPath(); x.arc(cx,cy,R,0,Math.PI*2); x.stroke();
+  x.strokeStyle=r.index>=70?'#8FB59A':(r.index>=45?'#D6A25E':'#D07A5E'); x.lineCap='round'; x.beginPath(); x.arc(cx,cy,R,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(r.index,1)/100); x.stroke(); x.lineCap='butt';
+  x.textAlign='center'; x.fillStyle='#F6F2E8'; x.font='800 150px Manrope, sans-serif'; x.fillText(r.index,cx,cy+48); x.font='500 34px Inter, sans-serif'; x.fillStyle='rgba(246,242,232,.6)'; x.fillText('из 100',cx,cy+100);
+  x.textAlign='left'; x.fillStyle='#D6A25E'; x.font='700 34px Manrope, sans-serif'; x.fillText((T.up?'Слабая сфера':'Главное место'),540,580);
+  x.fillStyle='#F6F2E8'; var ty='«'+weak.type+'»'; fitFont(x,ty,470,58,'800','Manrope, sans-serif');
+  var words=ty.split(' '), line='', yy=650; for(var i=0;i<words.length;i++){ var tt=line?line+' '+words[i]:words[i]; if(x.measureText(tt).width>470 && line){ x.fillText(line,540,yy); yy+=66; line=words[i]; } else line=tt; } x.fillText(line,540,yy);
+  x.fillStyle='rgba(246,242,232,.7)'; x.font='500 32px Inter, sans-serif'; x.fillText(lv[1],540,yy+60);
+  x.fillStyle='rgba(246,242,232,.13)'; x.fillRect(90,900,900,2);
+  x.textAlign='left'; x.fillStyle='#D6A25E'; x.font='700 32px Manrope, sans-serif'; x.fillText(T.up?'ПО СФЕРАМ, ИЗ 100':'ПО ЗОНАМ, ИЗ 100',90,970);
+  var list=T.groups.slice().sort(function(a,b){return r.groups[a.id]-r.groups[b.id];}).map(function(g){ return {n:g.name,v:r.groups[g.id],hi:g.id===r.weak}; });
+  var H=Math.min(96,500/list.length); cardBars(x,list,1060,H);
+  cardFooter(x,'kaizen-track.pro/'+T.slug);
+  showCard(c,'kaizen-'+T.slug+'.png',T.title);
+  });
+}
 /* ===== Маршрутизация ===== */
 function route(){
-  if(PAGE){ return open(PAGE, true); }
+  if(PAGE){ if(location.hash.indexOf('#r=')===0 && openFromLink(PAGE)) return; return open(PAGE, true); }
   var m=location.hash.match(/^#test-(\w+)/);
   if(m && TESTS[m[1]]){ return location.replace(testUrl(m[1])+location.search); }
   else if(document.body.classList.contains('testing')){ document.body.classList.remove('testing'); st=null; renderCards(); }
 }
-window.addEventListener('hashchange',route);
+window.addEventListener('hashchange',function(){ if(PAGE && location.hash.indexOf('#r=')===0 && st && st.result && location.hash==='#'+resCode(st.result)) return; route(); });
 renderCards(); route();
 </script>
 </body>
