@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Кто у руля Вашей жизни · тест Kaizen Track</title>
+<meta name="description" content="12 утверждений, 2 минуты. Покажет, какая из трёх ролей ведёт Вашу жизнь: собственник, гендиректор или исполнитель, и какая молчит.">
+<meta property="og:title" content="Кто у руля Вашей жизни · тест Kaizen Track">
+<meta property="og:description" content="12 утверждений, 2 минуты. Какая из трёх ролей ведёт Вашу жизнь, а какая молчит.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0B1E33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Тест «Кто у руля Вашей жизни». Автор методики — Ерик Чокпаров. Оформление по бренд-киту Kaizen Track. */
+:root{
+  --navy:#0B1E33; --navy2:#10283F; --navy3:#173351; --gold:#D6A25E; --gold2:#E7BE85;
+  --light:#F6F2E8; --steel:#7A8A9A;
+  --muted:rgba(246,242,232,.66); --line:rgba(246,242,232,.16); --line2:rgba(246,242,232,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--navy);color:var(--light);min-height:100%}
+body{font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.12;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:600px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px)) 48px max(20px,env(safe-area-inset-right,0px));min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line2)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{width:34px;height:34px}
+.brand b{font:800 15px Manrope,sans-serif;letter-spacing:.12em}
+.brand b span{color:var(--gold)}
+header small{font:600 12px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.kicker{font:700 12px/1 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:34px 0 14px}
+h1{font-size:34px}
+h1 em{font-style:normal;color:var(--gold)}
+.lead{color:var(--muted);margin-top:16px;font-size:17px}
+.roles{list-style:none;display:grid;gap:10px;margin-top:26px}
+.roles li{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;background:var(--navy2);border:1px solid var(--line2);border-radius:16px;padding:14px 16px;font-size:15px;color:var(--muted)}
+.roles li b{font:700 11px Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.roles strong{display:block;font:800 16px Manrope,sans-serif;color:var(--light)}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;font:800 16px Manrope,sans-serif;border:0;border-radius:14px;padding:17px 20px;cursor:pointer;margin-top:26px;transition:background .15s,border-color .15s}
+.btn.main{background:var(--gold);color:var(--navy)}
+.btn.main:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;color:var(--light);border:1.5px solid var(--line);margin-top:12px}
+.btn.ghost:hover{border-color:var(--gold)}
+.link{background:none;border:0;color:var(--muted);font:500 14px Inter,sans-serif;text-decoration:underline;cursor:pointer;padding:12px 0;margin-top:6px}
+.note{font-size:13px;color:var(--muted);text-align:center;margin-top:12px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* вопрос */
+.prog{display:flex;align-items:center;gap:12px;margin-top:28px;font:600 13px Manrope,sans-serif;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{flex:1;height:6px;border-radius:6px;background:var(--line2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.zone{font:700 12px Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-top:34px}
+.qtext{font:800 23px/1.25 Manrope,sans-serif;margin:10px 0 6px;text-wrap:balance}
+.hint{color:var(--muted);font-size:15px;margin-bottom:20px}
+.answers{display:grid;gap:10px}
+.answers button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--navy2);color:var(--light);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;font:600 16px Manrope,sans-serif;cursor:pointer;transition:border-color .15s,background .15s}
+.answers button i{font-style:normal;width:30px;height:30px;border-radius:9px;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+.answers button:hover{border-color:var(--gold)}
+.answers button.sel{border-color:var(--gold);background:rgba(214,162,94,.12)}
+.answers button.sel i{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+/* результат */
+.rhead{display:flex;gap:18px;align-items:center;margin-top:8px}
+.rnum{font:800 64px/.9 Manrope,sans-serif;color:var(--gold);flex:none}
+.rhead h2{font-size:28px}
+.rtag{color:var(--gold2);font:600 18px Manrope,sans-serif;margin-top:12px}
+.card{background:var(--navy2);border:1px solid var(--line2);border-radius:20px;padding:20px;margin-top:16px}
+.card .q{font:700 12px Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.card.key{background:rgba(214,162,94,.1);border:1.5px solid var(--gold)}
+.meters{display:grid;gap:14px}
+.m{display:grid;grid-template-columns:112px 1fr 34px;gap:12px;align-items:center}
+.m b{font:700 13px Manrope,sans-serif}
+.m .t{height:10px;border-radius:6px;background:var(--line2);overflow:hidden}
+.m .t i{display:block;height:100%;background:var(--steel)}
+.m.hi .t i{background:var(--gold)}
+.m em{font:800 18px Manrope,sans-serif;font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.m.hi em{color:var(--gold)}
+.legend{font-size:13px;color:var(--muted);margin-top:12px}
+.line{font:600 15px Manrope,sans-serif;background:var(--navy);border:1.5px dashed var(--line);border-radius:12px;padding:12px 14px;word-break:break-word}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.small{font:700 14px Manrope,sans-serif;background:var(--navy3);color:var(--light);border:0;border-radius:10px;padding:10px 14px;cursor:pointer}
+.small:hover{background:#1f4166}
+.all{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.all div{background:var(--navy);border:1.5px solid var(--line2);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.35;color:var(--muted)}
+.all div.me{border-color:var(--gold);background:rgba(214,162,94,.1);color:var(--light)}
+.all b{display:block;font:800 12px Manrope,sans-serif;color:var(--light);margin-bottom:3px}
+.prev{font-size:14px;color:var(--muted);margin-top:10px}
+.prev b{color:var(--light)}
+.more{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;background:var(--navy3);border-radius:14px;padding:14px 16px;font:700 15px Manrope,sans-serif;margin-top:10px}
+.more span{color:var(--gold)}
+footer{margin-top:auto;padding-top:36px;font-size:12px;color:var(--muted);text-align:center;line-height:1.6}
+footer a{color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.scr{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}
+@media (max-width:420px){h1{font-size:29px}.qtext{font-size:21px}.m{grid-template-columns:96px 1fr 30px}.rnum{font-size:54px}.rhead h2{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="../" aria-label="Kaizen Track, на главную">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#F6F2E8"/><stop offset="1" stop-color="#D6A25E"/></linearGradient></defs><path d="M18 22a20 20 0 0 1 36 6" fill="none" stroke="#D6A25E" stroke-width="3.2" stroke-linecap="round"/><path d="M4 52 L22 34 L28 40 L38 22 L58 52" fill="none" stroke="url(#lg)" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 52c6-4 2-8 8-11" fill="none" stroke="#D6A25E" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <b>KAIZEN <span>TRACK</span></b>
+  </a>
+  <small>Тест · 2 минуты</small>
+</header>
+<main id="app"></main>
+<footer>Kaizen Track · клуб планирования жизни и энергии<br>Методика теста: Ерик Чокпаров · <a href="../">на главную</a></footer>
+</div>
+<script>
+/* ===== Настройки ===== */
+var LINKS = {
+  tgBot: '',                              // бот, например https://t.me/kaizentrack_bot — пока пусто, ведём в канал
+  join: 'https://t.me/atsyrulnikov'       // главная кнопка после результата
+  ,whatsapp: '77071916789'                          // номер WhatsApp для заявок, только цифры (77001234567). Если задан — кнопка отправляет результат в WhatsApp
+};
+var KEY = 'kt_rul';
+
+/* ===== Вход по ссылке ?src=<кодовое слово> ===== */
+var SRC = (function(){ try{ var s=new URLSearchParams(location.search).get('src'); if(s){ s=s.replace(/[^a-zA-Z0-9_\-а-яА-ЯёЁ]/g,'').slice(0,32); try{sessionStorage.setItem('kt_src',s);}catch(e){} return s;} return sessionStorage.getItem('kt_src')||'site'; }catch(e){ return 'site'; } })();
+
+/* ===== Вопросы и типы ===== */
+var Q=[
+{r:'S',t:'Я могу одной фразой сказать, ради чего живу и работаю.'},
+{r:'G',t:'У меня записаны цели на год, и я помню их без подсказки.'},
+{r:'I',t:'Если запланировал, обычно делаю, даже без настроения.'},
+{r:'S',t:'Я знаю, чем не пожертвую ради денег и успеха.'},
+{r:'G',t:'Раз в неделю я сажусь и решаю, что главное на эту неделю.'},
+{r:'I',t:'У меня есть ежедневный ритм: сон, движение, блоки работы.'},
+{r:'S',t:'Я ясно представляю, где хочу быть через 3–5 лет.'},
+{r:'G',t:'Я спокойно говорю «нет» делам, которые не ведут к моим целям.'},
+{r:'I',t:'Я довожу начатое до конца.'},
+{r:'S',t:'Даже когда дел много, я чувствую в них смысл, а не только усталость.'},
+{r:'G',t:'Я осознанно распределяю время, силы и деньги между целями.'},
+{r:'I',t:'Мне хватает энергии и на работу, и на семью.'}];
+var SC=['Совсем не про меня','Скорее нет','Иногда','Скорее да','Точно про меня'];
+var ROLE={S:'Собственник',G:'Гендиректор',I:'Исполнитель'};
+var ZONE={S:'Собственник · зачем',G:'Гендиректор · что главное',I:'Исполнитель · делать'};
+var T={
+pilot:{n:1,name:'Автопилот',tag:'Жизнь ведут обстоятельства',d:'Все три роли пока тихие. День складывается из чужих просьб и срочных дел, а свои планы откладываются «на потом». Это частое состояние, и оно лечится маленькими шагами.',a:'Одна запись в неделю: что для меня главное на этой неделе и одно дело под это. Больше ничего.',short:'роли молчат, день ведут обстоятельства'},
+exec:{n:2,name:'Вечный исполнитель',tag:'Белка в колесе',d:'Вы много делаете и держите ритм. Но живёте в операционке: гендиректор и собственник не приходят на совещания. Дела идут, а куда, непонятно.',a:'Поставьте в календарь кайдзен-час на 30 минут в неделю и сверяйте задачи с целями.',short:'много делает, но без курса'},
+dream:{n:3,name:'Вечный стратег',tag:'Красивые планы, мало движения',d:'Вы хорошо видите, куда и зачем идти, умеете мечтать и планировать. А исполнитель не включается: планы остаются на бумаге.',a:'Один блок без отвлечений в день, 60–90 минут утром, на самое важное дело.',short:'мечты и планы без движения'},
+ceo:{n:4,name:'Гендиректор без собственника',tag:'Эффективно, но зачем?',d:'Цели, планы и дисциплина на месте, результаты хорошие. Но нет ответа «ради чего». Отсюда усталость и выгорание при хороших результатах.',a:'30 минут на письмо себе через 3 года: ради чего я всё это делаю?',short:'эффективно, но непонятно зачем'},
+fire:{n:5,name:'Энтузиаст без руля',tag:'Горит, но распыляется',d:'Есть смысл и есть энергия, Вы много делаете. Но нет гендиректора: приоритетов, «нет» лишнему и плана. Силы уходят на всё сразу.',a:'Выберите 3 цели на год и вычеркните или отложите всё, что к ним не ведёт.',short:'смысл и энергия без приоритетов'},
+cap:{n:6,name:'Гендиректор своей жизни',tag:'Все три роли в строю',d:'Собственник знает «зачем», гендиректор решает «что главное», исполнитель делает. Задача теперь удержать баланс, когда станет тяжело.',a:'Найдите самую низкую из трёх цифр и подтяните её на 1 балл за месяц.',short:'все три роли работают вместе'}};
+var ORDER=['pilot','exec','dream','ceo','fire','cap'];
+
+var ans=new Array(Q.length), q=0, app=document.getElementById('app');
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'[]')||[]; }catch(e){ return []; } }
+function fmtDate(t){ return new Date(t).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}); }
+
+function start(){
+  var hist=load(), last=hist[hist.length-1];
+  app.innerHTML='<section class="scr"><div class="kicker">Бесплатный тест</div><h1>Кто у руля <em>Вашей жизни</em>?</h1>'+
+  '<p class="lead">В каждом из нас живут три роли. 12 коротких утверждений покажут, какая ведёт, а какая молчит. Отвечайте честно, как есть сейчас, а не как хотелось бы.</p>'+
+  '<ul class="roles"><li><b>душа</b><div><strong>Собственник</strong>куда и зачем, ценности</div></li><li><b>ум</b><div><strong>Гендиректор</strong>цели, приоритеты, время, силы, деньги</div></li><li><b>тело</b><div><strong>Исполнитель</strong>делать и держать ритм</div></li></ul>'+
+  '<button class="btn main" id="go" type="button">Начать тест</button>'+
+  (last?'<button class="btn ghost" id="seeLast" type="button">Мой прошлый результат: '+esc(T[last.type].name)+'</button>':'')+
+  '<p class="note">Ответы остаются только на Вашем телефоне</p></section>';
+  document.getElementById('go').onclick=function(){ ans=new Array(Q.length); q=0; ask(); };
+  var sl=document.getElementById('seeLast'); if(sl) sl.onclick=function(){ ans=last.a.slice(); result(true); };
+}
+
+function ask(){
+  var it=Q[q], h='<section class="scr"><div class="prog"><span>'+(q+1)+' / '+Q.length+'</span><span class="bar"><i style="width:'+(q/Q.length*100)+'%"></i></span></div>'+
+  '<div class="zone">'+ZONE[it.r]+'</div><p class="qtext">'+esc(it.t)+'</p><p class="hint">Насколько это про Вас?</p><div class="answers">';
+  for(var k=0;k<5;k++) h+='<button type="button" class="'+(ans[q]===k+1?'sel':'')+'" data-v="'+(k+1)+'"><i>'+(k+1)+'</i>'+SC[k]+'</button>';
+  h+='</div>'+(q>0?'<button class="link" id="back" type="button">← назад</button>':'')+'</section>';
+  app.innerHTML=h;
+  app.querySelectorAll('.answers button').forEach(function(b){ b.onclick=function(){ ans[q]=+b.dataset.v; b.classList.add('sel'); setTimeout(function(){ if(q<Q.length-1){ q++; ask(); } else result(false); },180); }; });
+  var bk=document.getElementById('back'); if(bk) bk.onclick=function(){ q--; ask(); };
+  window.scrollTo(0,0);
+}
+
+function scores(){ var s={S:0,G:0,I:0}; Q.forEach(function(it,k){ s[it.r]+=ans[k]||0; }); var o={}; for(var r in s) o[r]=Math.round(1+(s[r]-4)/16*9); return o; }
+function typeOf(o){ var hi={S:o.S>=7,G:o.G>=7,I:o.I>=7}, n=hi.S+hi.G+hi.I;
+  if(n===3) return 'cap'; if(n===0) return 'pilot';
+  if(hi.I){ if(hi.S&&!hi.G) return 'fire'; if(hi.G&&!hi.S) return 'ceo'; return 'exec'; }
+  return 'dream'; }
+
+function botLink(k,o){
+  if(LINKS.whatsapp){
+    var wt='Здравствуйте! Прошёл(а) тест «Кто у руля Вашей жизни» на kaizen-track.pro.\nМой тип: '+T[k].name+'\nСобственник '+o.S+', Гендиректор '+o.G+', Исполнитель '+o.I+' (из 10)\nСтраница: '+location.host+location.pathname+'\nМетка: '+SRC+'\nХочу получить разбор.';
+    return 'https://wa.me/'+LINKS.whatsapp+'?text='+encodeURIComponent(wt);
+  }
+  if(!LINKS.tgBot) return LINKS.join;
+  return LINKS.tgBot+'?start='+encodeURIComponent(('rul_'+SRC+'_'+T[k].n+o.S+o.G+o.I).replace(/[^a-zA-Z0-9_\-]/g,'').slice(0,64));
+}
+
+function result(fromHistory){
+  var o=scores(), k=typeOf(o), t=T[k], hist=load(), prev=null;
+  if(!fromHistory){
+    prev=hist[hist.length-1]||null;
+    hist.push({t:Date.now(),a:ans.slice(),type:k,s:o,src:SRC});
+    try{ localStorage.setItem(KEY,JSON.stringify(hist.slice(-10))); }catch(e){}
+  }
+  var line=t.name+' · С'+o.S+' Г'+o.G+' И'+o.I;
+  var h='<section class="scr"><div class="kicker">Ваш тип</div><div class="rhead"><span class="rnum">'+t.n+'</span><h2>'+esc(t.name)+'</h2></div><p class="rtag">'+esc(t.tag)+'</p>';
+  h+='<div class="card"><div class="q">Как это выглядит</div><p>'+esc(t.d)+'</p></div>';
+  h+='<div class="card"><div class="q">Ваши три роли · от 1 до 10</div><div class="meters">';
+  ['S','G','I'].forEach(function(r){ h+='<div class="m'+(o[r]>=7?' hi':'')+'"><b>'+ROLE[r]+'</b><span class="t"><i style="width:'+(o[r]*10)+'%"></i></span><em>'+o[r]+'</em></div>'; });
+  h+='</div><p class="legend">7 и выше: роль работает. Ниже 7: роль пока молчит.</p>';
+  if(prev){ h+='<p class="prev">Прошлый замер '+esc(fmtDate(prev.t))+': <b>С'+prev.s.S+' Г'+prev.s.G+' И'+prev.s.I+'</b></p>'; }
+  h+='</div>';
+  h+='<div class="card key"><div class="q">Одно действие на эту неделю</div><p>'+esc(t.a)+'</p></div>';
+  h+='<a class="btn main" id="cta" href="'+esc(botLink(k,o))+'" target="_blank" rel="noopener">'+(LINKS.whatsapp?'Отправить результат и получить разбор в WhatsApp':'Разобрать результат в Telegram')+'</a>';
+  h+='<a class="btn ghost" href="../">Как клуб помогает включить все три роли</a>';
+  h+='<div class="card"><div class="q">Ваш результат одной строкой</div><div class="line" id="line">'+esc(line)+'</div><div class="row"><button class="small" id="cp" type="button">Скопировать</button><button class="small" id="sh" type="button">Отправить другу</button></div></div>';
+  h+='<div class="card"><div class="q">Все 6 типов</div><div class="all">';
+  ORDER.forEach(function(x){ var y=T[x]; h+='<div'+(x===k?' class="me"':'')+'><b>'+y.n+'. '+esc(y.name)+'</b>'+esc(y.short)+'</div>'; });
+  h+='</div></div>';
+  h+='<div class="card"><div class="q">Ещё тесты Kaizen Track</div><a class="more" href="../karta/">Куда Вы идёте <span>→</span></a><a class="more" href="../fevral/">Почему цели умирают в феврале <span>→</span></a><a class="more" href="../energiya/">Куда уходит Ваша энергия <span>→</span></a></div>';
+  h+='<button class="link" id="again" type="button">Пройти заново</button></section>';
+  app.innerHTML=h; window.scrollTo(0,0);
+  document.getElementById('again').onclick=function(){ ans=new Array(Q.length); q=0; ask(); };
+  document.getElementById('cp').onclick=function(){ var b=this;
+    function ok(){ b.textContent='Скопировано'; }
+    function sel(){ var r=document.createRange(); r.selectNodeContents(document.getElementById('line')); var s=getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent='Выделено, скопируйте'; }
+    try{ navigator.clipboard.writeText(line).then(ok,sel); }catch(e){ sel(); } };
+  document.getElementById('sh').onclick=function(){
+    var url=location.origin+location.pathname+'?src=friend', text='Мой тип: '+line+'. Пройдите тест «Кто у руля Вашей жизни», 2 минуты:';
+    if(navigator.share){ navigator.share({title:'Кто у руля Вашей жизни',text:text,url:url}).catch(function(){}); }
+    else { window.open('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text),'_blank','noopener'); }
+  };
+}
+start();
+</script>
+</body>
+</html>
