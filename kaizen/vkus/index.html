@@ -1,0 +1,1192 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тестовая страница вкуса · Kaizen Track</title>
+<meta name="description" content="Клуб Kaizen Track: за три месяца свой план на год и ритм, в котором он движется. Начните с бесплатной диагностики «Ваша точка А»: три теста по 3 минуты.">
+<meta property="og:title" content="Kaizen Track · Ваша точка А">
+<meta property="og:description" content="Три теста по 3 минуты: куда Вы идёте, почему цели умирают в феврале и куда уходит энергия.">
+<meta name="theme-color" content="#0B1E33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1E33; --navy2:#10283F; --navy3:#173351; --gold:#D6A25E; --gold2:#E7BE85;
+  --light:#F6F2E8; --steel:#7A8A9A; --ink:#0B1E33;
+  --muted:rgba(246,242,232,.66); --line:rgba(246,242,232,.16); --line2:rgba(246,242,232,.08);
+  --ok:#8FB59A; --warn:#D6A25E; --bad:#D07A5E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{background:var(--navy);color:var(--light)}
+body{font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.m{font-family:Manrope,system-ui,sans-serif}
+a{color:inherit}
+.gold{color:var(--gold)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.narrow{max-width:620px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+section.light{background:var(--light);color:var(--ink)}
+section.light .muted{color:rgba(11,30,51,.66)}
+section.alt{background:var(--navy2)}
+.muted{color:var(--muted)}
+.kicker{font:600 12px/1 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+h2{font-weight:800;font-size:clamp(28px,5.4vw,42px);line-height:1.1;letter-spacing:-.6px;margin-bottom:16px}
+h3{font-weight:700;font-size:20px;line-height:1.25;margin-bottom:8px}
+p.lead{font-size:18px;max-width:46ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:17px 24px;font:700 16px Manrope,sans-serif;cursor:pointer;text-decoration:none;transition:transform .08s,background .2s,border-color .2s}
+.btn:active{transform:scale(.98)}
+.btn.main{background:var(--gold);color:var(--navy)}
+.btn.main:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;color:var(--light);border:1.5px solid rgba(246,242,232,.4)}
+.btn.ghost:hover{border-color:var(--gold)}
+.light .btn.ghost{color:var(--ink);border-color:rgba(11,30,51,.35)}
+.btn.block{display:flex;width:100%}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:rgba(11,30,51,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line2)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{width:34px;height:34px;flex:none}
+.brand b{font:800 17px Manrope,sans-serif;letter-spacing:.06em}
+.brand b span{color:var(--gold)}
+header.top nav{display:flex;gap:22px;align-items:center}
+header.top nav a{text-decoration:none;font:600 14px Manrope,sans-serif;color:var(--muted)}
+header.top nav a:hover{color:var(--light)}
+header.top .btn{padding:10px 16px;font-size:14px;border-radius:10px}
+@media(max-width:760px){header.top nav a.hide-s{display:none}}
+
+/* hero */
+.hero{position:relative;padding:64px 0 80px;overflow:hidden;background:radial-gradient(120% 80% at 80% 110%,#2a3f57 0%,rgba(11,30,51,0) 60%),var(--navy)}
+.hero .mount{position:absolute;right:-40px;bottom:-6px;width:min(760px,110%);opacity:.9;pointer-events:none}
+.hero .wrap{position:relative}
+.hero h1{font-weight:800;font-size:clamp(38px,7.6vw,68px);line-height:1.02;letter-spacing:-1.4px;max-width:14ch;margin:10px 0 22px}
+.hero p.lead{color:var(--muted);margin-bottom:30px}
+.hero .tag{display:inline-block;border:1px solid rgba(214,162,94,.5);color:var(--gold);border-radius:99px;padding:6px 12px;font:600 12px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.hero .facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:44px;color:var(--muted);font-size:14px}
+.hero .facts b{display:block;font:800 22px Manrope,sans-serif;color:var(--light)}
+
+/* key phrase */
+.phrase{font:700 clamp(24px,4.4vw,36px)/1.25 Manrope,sans-serif;letter-spacing:-.4px;max-width:28ch}
+.phrase em{font-style:normal;color:#9A6A2E}
+
+/* cards grid */
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:860px){.g3{grid-template-columns:1fr}}
+@media(max-width:640px){.g2{grid-template-columns:1fr}}
+.card{background:var(--navy2);border:1px solid var(--line2);border-radius:20px;padding:24px}
+.light .card{background:#fff;border-color:rgba(11,30,51,.08)}
+.card .q{font:800 13px Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.light .card .q{color:#9A6A2E}
+
+/* tests cards */
+.tcard{display:flex;flex-direction:column;gap:12px;position:relative}
+.next-test{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px;padding:20px 22px;border-radius:20px;background:var(--navy3);border:1px solid var(--line2);text-decoration:none;transition:border-color .15s}
+.next-test:hover{border-color:var(--gold)}
+.tcard .num{font:800 54px/1 Manrope,sans-serif;color:rgba(214,162,94,.22)}
+.tcard h3{font-size:22px}
+.tcard .meta{font-size:13px;color:var(--muted)}
+.tcard .grow{flex:1}
+.tcard .done{display:none;align-items:baseline;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.tcard.has .done{display:flex}
+.tcard .done b{font:800 28px Manrope,sans-serif;color:var(--gold)}
+.pointa{margin-top:22px;border:1px dashed rgba(214,162,94,.45);border-radius:20px;padding:20px 22px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.pointa .dots{display:flex;gap:8px}
+.pointa .dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--gold)}
+.pointa .dots i.on{background:var(--gold)}
+
+/* system ladder */
+.ladder{display:grid;gap:8px;max-width:640px}
+.ladder div{display:flex;align-items:center;gap:14px;background:#fff;border-radius:14px;padding:14px 18px;font:700 16px Manrope,sans-serif}
+.ladder div span{font:500 14px Inter,sans-serif;color:rgba(11,30,51,.6);margin-left:auto;text-align:right}
+.ladder div i{font-style:normal;width:28px;height:28px;border-radius:8px;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+@media(max-width:560px){.ladder div{flex-wrap:wrap}.ladder div span{margin-left:42px;text-align:left;width:100%}}
+.weeks{display:grid;grid-template-columns:repeat(52,1fr);gap:2px;margin:28px 0 8px;max-width:640px}
+.weeks i{height:16px;border-radius:2px;background:rgba(11,30,51,.12)}
+.weeks i.c{background:#9A6A2E}
+.weeks i.q{background:var(--navy)}
+.wlab{display:flex;justify-content:space-between;max-width:640px;font-size:12px;color:rgba(11,30,51,.6)}
+
+/* program table */
+.prog{display:grid;gap:14px}
+.prog .card{display:grid;grid-template-columns:120px 1fr;gap:16px}
+.prog .mon{font:800 22px Manrope,sans-serif;color:var(--gold)}
+.prog .mon small{display:block;font:500 13px Inter,sans-serif;color:var(--muted);margin-top:4px}
+@media(max-width:560px){.prog .card{grid-template-columns:1fr;gap:6px}}
+.note{margin-top:18px;padding:18px 20px;border-left:3px solid var(--gold);background:rgba(214,162,94,.08);border-radius:0 14px 14px 0}
+
+/* rhythm */
+.rhythm{display:grid;gap:0;border-top:1px solid rgba(11,30,51,.12)}
+.rhythm div{display:grid;grid-template-columns:160px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid rgba(11,30,51,.12)}
+.rhythm b{font:800 16px Manrope,sans-serif}
+@media(max-width:560px){.rhythm div{grid-template-columns:1fr;gap:4px}}
+
+ul.clean{list-style:none}
+ul.clean li{position:relative;padding:8px 0 8px 26px}
+ul.clean li:before{content:"";position:absolute;left:2px;top:17px;width:10px;height:2px;background:var(--gold)}
+
+.people .card p+p{margin-top:10px}
+.avatar{width:56px;height:56px;border-radius:16px;background:var(--navy3);display:flex;align-items:center;justify-content:center;font:800 22px Manrope,sans-serif;color:var(--gold);margin-bottom:14px}
+.quote{font:600 18px/1.45 Manrope,sans-serif}
+.quote+.who{margin-top:14px;font-size:14px;color:var(--muted)}
+.light .quote+.who{color:rgba(11,30,51,.6)}
+
+.price{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px}
+@media(max-width:640px){.price{grid-template-columns:1fr}}
+.price .card .sum{font:800 40px Manrope,sans-serif;margin:8px 0 2px}
+.price .card.best{border:1.5px solid var(--gold)}
+
+details{border-bottom:1px solid rgba(11,30,51,.12);padding:18px 0}
+details summary{cursor:pointer;list-style:none;font:700 17px Manrope,sans-serif;display:flex;justify-content:space-between;gap:12px}
+details summary::-webkit-details-marker{display:none}
+details summary:after{content:"+";color:#9A6A2E;font-size:22px;line-height:1}
+details[open] summary:after{content:"−"}
+details p{margin-top:10px;color:rgba(11,30,51,.75)}
+
+footer{padding:40px 0 60px;border-top:1px solid var(--line2);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+
+/* ===== test app ===== */
+#app{display:none;min-height:100vh;min-height:100dvh}
+body.testing #site{display:none}
+body.testing #app{display:block}
+.app{max-width:600px;margin:0 auto;padding:18px 20px 48px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.apptop{display:flex;align-items:center;justify-content:space-between;gap:12px;height:44px}
+.apptop button{background:none;border:0;color:var(--muted);font:600 14px Manrope,sans-serif;cursor:pointer;padding:8px 0}
+.apptop button:disabled{visibility:hidden}
+.prog52{display:flex;gap:3px;margin:8px 0 0;align-items:flex-end}
+.prog52 i{flex:1;height:8px;border-radius:2px;background:var(--line)}
+.prog52 i.on{background:var(--light)}
+.prog52 i.now{background:var(--gold);height:12px}
+.screen{flex:1;display:flex;flex-direction:column}
+.screen h1{font-weight:800;font-size:clamp(32px,8.4vw,46px);line-height:1.06;letter-spacing:-.8px;margin:36px 0 16px}
+.screen .lead{font-size:17px;color:var(--muted);max-width:40ch}
+.screen .sp{flex:1;min-height:28px}
+.ifacts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:28px 0}
+.ifacts div{padding:14px 4px}
+.ifacts div+div{border-left:1px solid var(--line);padding-left:14px}
+.ifacts b{display:block;font:800 26px Manrope,sans-serif}
+.ifacts span{font-size:12px;color:var(--muted)}
+.zone{font:700 12px Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-top:34px}
+.stmt{font:700 clamp(22px,6vw,28px)/1.28 Manrope,sans-serif;letter-spacing:-.3px;margin:14px 0 8px;min-height:5.2em}
+.hint{font-size:14px;color:var(--muted);margin-bottom:20px}
+.answers{display:grid;gap:10px}
+.answers button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--navy2);color:var(--light);border:1.5px solid var(--line);border-radius:14px;padding:15px 16px;font:600 16px Manrope,sans-serif;cursor:pointer;transition:border-color .15s,background .15s}
+.answers button i{font-style:normal;width:28px;height:28px;border-radius:8px;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted);flex:none}
+.answers button:hover{border-color:rgba(214,162,94,.6)}
+.answers button.sel{border-color:var(--gold);background:rgba(214,162,94,.12)}
+.answers button.sel i{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:var(--navy2);color:var(--light);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:600 15px Manrope,sans-serif;cursor:pointer}
+.chips button.sel{border-color:var(--gold);background:rgba(214,162,94,.14)}
+.chips.n10 button{width:calc(20% - 7px);padding:12px 0;text-align:center}
+.fade{animation:fade .26s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* result */
+.res-head{display:flex;gap:20px;align-items:center;margin-top:28px}
+.ring{width:132px;height:132px;flex:none;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 40px/1 Manrope,sans-serif}
+.ring b small{font:500 12px Inter,sans-serif;color:var(--muted);margin-top:4px}
+.res-head .lvl{font:800 22px/1.2 Manrope,sans-serif}
+.res-head .lvl small{display:block;font:500 14px Inter,sans-serif;color:var(--muted);margin-top:6px}
+.rcard{background:var(--navy2);border:1px solid var(--line2);border-radius:20px;padding:22px 20px;margin-top:18px}
+.rcard .q{font:700 12px Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.rcard h2{font-size:28px;margin-bottom:8px}
+.bars .bar{display:grid;grid-template-columns:1fr auto;gap:6px 10px;margin-top:14px}
+.bars .bar .n{font:700 15px Manrope,sans-serif}
+.bars .bar .v{font:700 14px Manrope,sans-serif;color:var(--muted)}
+.bars .bar .t{grid-column:1/-1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bars .bar .t i{display:block;height:100%;border-radius:5px;background:var(--light)}
+.bars .bar.weak .n{color:var(--gold)}
+.bars .bar.weak .t i{background:var(--gold)}
+.bars .bar .d{font-size:12px;color:var(--muted);grid-column:1/-1;margin-top:-2px}
+ol.steps{list-style:none;counter-reset:s;margin-top:6px}
+ol.steps li{counter-increment:s;position:relative;padding:12px 0 12px 40px;border-top:1px solid var(--line)}
+ol.steps li:first-child{border-top:0}
+ol.steps li:before{content:counter(s);position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:8px;background:var(--gold);color:var(--navy);font:800 13px Manrope,sans-serif;display:flex;align-items:center;justify-content:center}
+ol.steps li small{display:block;color:var(--muted);font-size:13px;margin-bottom:3px}
+.radar{display:block;width:100%;max-width:400px;margin:8px auto 0}
+.cta{margin-top:22px;display:grid;gap:10px}
+.small{font-size:13px;color:var(--muted);text-align:center}
+.cmp{display:grid;grid-template-columns:1fr auto auto;gap:6px 14px;margin-top:10px;font-size:15px}
+.cmp b{font-family:Manrope,sans-serif}
+.cmp .up{color:var(--ok)} .cmp .dn{color:var(--bad)}
+.next{display:grid;gap:10px;margin-top:8px}
+.next a{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;background:var(--navy3);border-radius:14px;padding:14px 16px;font:700 15px Manrope,sans-serif}
+.next a span{font:500 13px Inter,sans-serif;color:var(--muted)}
+
+/* кто в клубе */
+.whochips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.whochips span{border:1px solid rgba(11,30,51,.18);border-radius:99px;padding:7px 14px;font:600 14px Manrope,sans-serif}
+.case{display:flex;flex-direction:column;gap:12px}
+.case .avatar{margin-bottom:0;background:var(--navy)}
+.case h3{margin:0}
+.ba{display:grid;grid-template-columns:58px 1fr;gap:10px;font-size:15px;line-height:1.45;color:rgba(11,30,51,.75)}
+.ba b{font:800 11px/1.9 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(11,30,51,.45)}
+.ba.now b{color:#9A6A2E}
+.ba.now span{color:var(--ink);font-weight:500}
+.case .quote{margin-top:auto;padding-top:12px;border-top:1px solid rgba(11,30,51,.1);font-size:16px}
+.case-you{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:16px;padding:20px 22px;border-radius:20px;border:1.5px dashed rgba(154,106,46,.55);text-decoration:none;color:var(--ink)}
+.case-you .muted{display:block;font-size:14px}
+.case-you:hover{border-color:#9A6A2E}
+
+/* ссылка на результат и карточка */
+.savebox{display:flex;gap:8px;margin-top:12px}
+.savebox input{flex:1;min-width:0;background:var(--navy);border:1px solid var(--line);border-radius:12px;color:var(--light);padding:12px;font:500 13px Inter,sans-serif}
+.savebox button,.cardov .row2 button,.cardov .row2 a{border:0;border-radius:12px;padding:12px 16px;font:700 14px Manrope,sans-serif;cursor:pointer;background:var(--gold);color:var(--navy);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.cardov{position:fixed;inset:0;z-index:60;background:rgba(6,16,28,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
+.cardov img{max-height:72vh;max-width:100%;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.cardov .row2{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.cardov .row2 .gh{background:transparent;color:var(--light);border:1.5px solid rgba(246,242,232,.4)}
+.cardov p{color:var(--muted);font-size:13px;text-align:center;max-width:36ch}
+</style>
+<meta name="robots" content="noindex,nofollow">
+<script>window.KT_BASE='../';</script>
+</head>
+<body>
+
+<!-- ===================== SITE ===================== -->
+<div id="site">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Kaizen Track">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#F6F2E8"/><stop offset="1" stop-color="#D6A25E"/></linearGradient></defs><path d="M18 22a20 20 0 0 1 36 6" fill="none" stroke="#D6A25E" stroke-width="3.2" stroke-linecap="round"/><path d="M4 52 L22 34 L28 40 L38 22 L58 52" fill="none" stroke="url(#lg)" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 52c6-4 2-8 8-11" fill="none" stroke="#D6A25E" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <b>KAIZEN <span>TRACK</span></b>
+    </a>
+    <nav>
+      <a class="hide-s" href="#tests">Диагностика</a>
+      <a class="hide-s" href="#program">Программа</a>
+      <a class="hide-s" href="#price">Стоимость</a>
+      <a class="btn main js-join" href="#price">Вступить</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <svg class="mount" viewBox="0 0 760 300" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6A25E" stop-opacity=".55"/><stop offset=".55" stop-color="#173351" stop-opacity=".9"/><stop offset="1" stop-color="#0B1E33"/></linearGradient></defs><circle cx="520" cy="120" r="86" fill="none" stroke="#D6A25E" stroke-opacity=".35" stroke-width="2"/><path d="M0 300 L140 190 L210 230 L330 120 L410 180 L520 70 L640 170 L700 140 L760 180 L760 300Z" fill="url(#mg)"/><path d="M520 70 L560 104 L540 100 L520 120 L506 98 L490 104Z" fill="#F6F2E8" fill-opacity=".55"/></svg>
+  <div class="wrap">
+    <span class="tag">Клуб личной эффективности</span>
+    <h1>Свой план на год <span class="gold">и ритм,</span> в котором он движется</h1>
+    <p class="lead">Kaizen Track для руководителей, предпринимателей и сильных специалистов. За три месяца у Вас появится свой план на год. За год своя система, которая работает уже без нас. Не наша система, а Ваша.</p>
+    <div class="row">
+      <a class="btn main" href="#tests">Начать с бесплатной диагностики</a>
+      <a class="btn ghost" href="#how">Как устроен клуб</a>
+    </div>
+    <div class="facts">
+      <div><b>15 минут</b>в день</div>
+      <div><b>1 встреча</b>в неделю, суббота</div>
+      <div><b>12 недель</b>до первого результата</div>
+    </div>
+  </div>
+</section>
+
+<!-- Блок про человека из ЦА («Узнаёте себя?»). Пока только на тестовой странице kaizen/vkus/. -->
+<style>
+.person{background:var(--light);color:var(--ink)}
+.person .kicker{color:#9A6A2E}
+.person h2{max-width:20ch}
+.person .lead{color:rgba(11,30,51,.7);margin-bottom:30px}
+.pday{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.pday{grid-template-columns:minmax(0,1fr)}}
+.pday .card{background:#fff;border:1px solid rgba(11,30,51,.08)}
+.ptime{list-style:none}
+.ptime li{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(11,30,51,.08);font-size:15.5px;line-height:1.45}
+.ptime li:first-child{border-top:0}
+.ptime b{font:800 15px Manrope,sans-serif;color:#9A6A2E}
+.pthinks{display:flex;flex-direction:column;gap:10px}
+.pthinks p.h{font-size:14px;color:rgba(11,30,51,.6);margin-bottom:2px}
+.pthinks button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:#F6F2E8;border:1.5px solid rgba(11,30,51,.1);border-radius:14px;padding:13px 16px;font:600 16px/1.35 Manrope,sans-serif;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
+.pthinks button i{font-style:normal;flex:none;width:24px;height:24px;border-radius:7px;border:1.5px solid rgba(11,30,51,.25);display:flex;align-items:center;justify-content:center;font-size:14px;color:transparent}
+.pthinks button.on{border-color:#D6A25E;background:rgba(214,162,94,.14)}
+.pthinks button.on i{background:#D6A25E;border-color:#D6A25E;color:#0B1E33}
+.pwant{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+@media(max-width:760px){.pwant{grid-template-columns:minmax(0,1fr)}}
+.pwant div{background:var(--navy);color:var(--light);border-radius:20px;padding:22px}
+.pwant b{display:block;font:800 19px Manrope,sans-serif;color:#D6A25E;margin-bottom:6px}
+.pwant span{color:rgba(246,242,232,.78);font-size:15px}
+.pres{margin-top:18px;padding:20px 22px;border-radius:20px;border:1.5px dashed rgba(154,106,46,.55);display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.pres p{font:700 17px/1.4 Manrope,sans-serif;max-width:52ch}
+.pres.hot{border-style:solid;border-color:#D6A25E;background:rgba(214,162,94,.1)}
+.v-dark .person{background:#0F2640;color:#F6F2E8}
+.v-dark .person .lead,.v-dark .pthinks p.h{color:rgba(246,242,232,.66)}
+.v-dark .person .kicker{color:#D6A25E}
+.v-dark .pday .card{background:#10283F;border-color:rgba(246,242,232,.08)}
+.v-dark .ptime li{border-color:rgba(246,242,232,.1)}.v-dark .ptime b{color:#D6A25E}
+.v-dark .pthinks button{background:#0B1E33;color:#F6F2E8;border-color:rgba(246,242,232,.14)}
+.v-dark .pthinks button i{border-color:rgba(246,242,232,.3)}
+.v-dark .pwant div{background:#173351}
+.v-dark .pres{border-color:rgba(214,162,94,.5)}
+body:not(.v-person) .person{display:none}
+</style>
+<section class="person" id="you">
+  <div class="wrap">
+    <div class="kicker">Узнаёте себя?</div>
+    <h2>Внешне всё в порядке. Но если честно…</h2>
+    <p class="lead">Своё дело или серьёзная должность, семья, доход. И при этом ощущение, что год снова прошёл мимо Ваших целей.</p>
+    <div class="pday">
+      <div class="card">
+        <div class="q" style="color:#9A6A2E">Обычный понедельник</div>
+        <ul class="ptime">
+          <li><b>7:30</b><span>Ещё не встали, а в телефоне уже десятки сообщений. День начинается с чужих вопросов.</span></li>
+          <li><b>10:00</b><span>«На минутку» заходит сотрудник. Потом ещё один. Без Вас ничего не решается.</span></li>
+          <li><b>15:00</b><span>Главная задача недели, та самая, что двигает дело, снова не начата.</span></li>
+          <li><b>21:00</b><span>Сил нет ни на семью, ни на себя. Спорт и книги снова «потом».</span></li>
+          <li><b>23:30</b><span>«С понедельника точно возьмусь». Только сегодня и был понедельник.</span></li>
+        </ul>
+      </div>
+      <div class="card pthinks" id="pthinks">
+        <p class="h">Отметьте, что Вы думали хотя бы раз за последний месяц:</p>
+      </div>
+    </div>
+    <h3 style="margin-top:34px">Чего Вы на самом деле хотите</h3>
+    <div class="pwant">
+      <div><b>Ясность</b><span>Понимать, куда Вы идёте в 2027 году и зачем. Цели свои, а не «так надо».</span></div>
+      <div><b>Ритм</b><span>15 минут утром вместо рывков. Главное делается каждую неделю, а не в выходные.</span></div>
+      <div><b>Опора</b><span>Люди рядом, которые подхватят, если Вы выпали. Одному держать ритм тяжело.</span></div>
+    </div>
+    <div class="pres" id="pres"><p id="presT">Если узнали себя хотя бы в трёх пунктах, Вы как раз тот человек, для которого мы сделали клуб.</p><a class="btn main" href="#tests">Проверить себя за 3 минуты</a></div>
+  </div>
+</section>
+<script>
+(function(){
+  var T=['«Без меня всё встанет»','«Я знаю, что делать. Просто не делаю»','«Работаю всё больше, а ради чего?»','«Начну с нового года»','«Цели ставил, к февралю забыл»','«Я самый дорогой сотрудник своей компании»'];
+  var box=document.getElementById('pthinks'), n=0;
+  box.insertAdjacentHTML('beforeend',T.map(function(t){ return '<button type="button">'+t+'<i>✓</i></button>'; }).join(''));
+  box.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){
+    b.classList.toggle('on'); n=box.querySelectorAll('button.on').length;
+    var r=document.getElementById('pres'), t=document.getElementById('presT');
+    r.classList.toggle('hot',n>=3);
+    t.textContent = n>=3 ? 'Вы отметили '+n+' из '+T.length+'. Это не про лень и не про силу воли. Это про систему и людей рядом. Начните с точки А.' : 'Если узнали себя хотя бы в трёх пунктах, Вы как раз тот человек, для которого мы сделали клуб.';
+  }); });
+})();
+</script>
+
+<section class="light">
+  <div class="wrap">
+    <p class="phrase">Можно очень эффективно идти не туда. Поэтому мы начинаем <em>не с планирования,</em> а с того, куда Вы вообще идёте.</p>
+  </div>
+</section>
+
+<section id="who">
+  <div class="wrap">
+    <div class="kicker">Для кого</div>
+    <h2>Внешне всё в порядке:<br>доход, семья, статус</h2>
+    <p class="lead muted" style="margin-bottom:28px">Но внутри одна из двух ситуаций. С ними к нам и приходят.</p>
+    <div class="grid g2">
+      <div class="card"><div class="q">Ситуация 1</div><h3>«Живу не своей жизнью»</h3><p class="muted">Умею планировать, но не знаю, куда идти. Цели вроде есть, но они не радуют. Нет ощущения своего дела.</p></div>
+      <div class="card"><div class="q">Ситуация 2</div><h3>«Хаос и перегруз»</h3><p class="muted">Знаю, куда хочу, но не дохожу. Дела наваливаются, на главное не хватает сил и ритма.</p></div>
+    </div>
+    <p class="muted" style="margin-top:22px;font-size:14px">Клуб не подойдёт, если Вы сейчас в режиме выживания, ждёте, что всё сделают за Вас, или Вам нужен врач.</p>
+  </div>
+</section>
+
+<section class="alt" id="tests">
+  <div class="wrap">
+    <div class="kicker">Бесплатная диагностика</div>
+    <h2>Ваша точка А за 10 минут</h2>
+    <p class="lead muted" style="margin-bottom:28px">Три теста по 3 минуты. С них же начинают участники клуба и проходят их снова через 12 недель, чтобы увидеть рост в цифрах.</p>
+    <div class="grid g3" id="tcards"></div>
+    <div class="pointa" id="pointa">
+      <div class="dots" id="pdots"><i></i><i></i><i></i></div>
+      <div style="flex:1;min-width:220px"><b class="m" id="ptitle">Пройдите все три теста</b><div class="muted" style="font-size:14px" id="ptext">Результаты сохранятся на этом устройстве как Ваша точка А с датой.</div></div>
+    </div>
+    <a class="next-test" id="rulcard" href="rul/">
+      <span><span class="kicker" style="margin-bottom:6px;display:block">Ещё тест · 2 минуты</span><b class="m" style="font-size:19px">Кто у руля Вашей жизни?</b><span class="muted" style="display:block;font-size:14px">Собственник, гендиректор или исполнитель: какая роль ведёт, а какая молчит.</span></span>
+      <span class="gold m" style="font-size:22px">→</span>
+    </a>
+  </div>
+</section>
+
+<section class="light" id="system">
+  <div class="wrap">
+    <div class="kicker" style="color:#9A6A2E">Как устроена система</div>
+    <h2>Сверху вниз: от миссии до одного дня</h2>
+    <p class="lead muted" style="margin-bottom:28px">Люди бросают планирование не из-за лени. Они берут систему, которую надо обслуживать каждый день в пяти местах. У нас ежедневный инструмент один.</p>
+    <div class="ladder">
+      <div><i>1</i>Миссия и личная стратегия<span>куда Вы идёте</span></div>
+      <div><i>2</i>Итоги года<span>честная карта: где провал, а где только кажется</span></div>
+      <div><i>3</i>Цели на год<span>из миссии, а не из «так надо»</span></div>
+      <div><i>4</i>Конвейер целей<span>из хотелки в конкретную цель, с помощью ИИ</span></div>
+      <div><i>5</i>12 недель и цели месяца<span>год не заканчивается в феврале</span></div>
+      <div><i>6</i>Каждый день<span>15 минут утром</span></div>
+    </div>
+    <div class="weeks" id="weeks"></div>
+    <div class="wlab"><span>неделя 1</span><span>год = 52 недели, 4 цикла по 12 недель + разборы</span><span>52</span></div>
+  </div>
+</section>
+
+<section id="program">
+  <div class="wrap">
+    <div class="kicker">Программа</div>
+    <h2>Первые три месяца</h2>
+    <p class="lead muted" style="margin-bottom:28px">Сначала направление, потом итоги, потом цели.</p>
+    <div class="prog">
+      <div class="card"><div class="mon">Ноябрь<small>направление</small></div><div><h3>Миссия, личная стратегия, икигай, видение</h3><p class="muted">Понимание, куда Вы идёте: своя миссия хотя бы примерно, личная стратегия, своё любимое дело, прописанное видение.</p></div></div>
+      <div class="card"><div class="mon">Декабрь<small>итоги</small></div><div><h3>Челлендж «Выдающийся год»</h3><p class="muted">Честная карта жизни. Итоги года подведены не списком достижений и не самобичеванием. Ведёт Александр, старт около 10 декабря.</p></div></div>
+      <div class="card"><div class="mon">Январь<small>цели и ритм</small></div><div><h3>Цели на год и старт 12-недельного цикла</h3><p class="muted">Цели, поставленные из миссии и видения. Январь про то, как не дать году закончиться в феврале.</p></div></div>
+    </div>
+    <div class="note">«Начну с нового года»? Начнёте сейчас, и в январе у Вас будет готовый сценарий, а не чистый лист и обещание себе.</div>
+    <h3 style="margin-top:36px">Дальше в течение года</h3>
+    <ul class="clean muted" style="columns:2;column-gap:32px;max-width:720px">
+      <li>Музей жизни</li><li>Икигай: как найти своё дело</li><li>Миссия и личная стратегия</li><li>Ошибки, ведущие к успеху</li><li>Эффективные переговоры</li><li>12-недельный цикл</li><li>Lean для личных дел</li><li>ИИ в личной эффективности</li>
+    </ul>
+  </div>
+</section>
+
+<section class="light">
+  <div class="wrap">
+    <div class="kicker" style="color:#9A6A2E">Сколько времени это занимает</div>
+    <h2>15 минут в день</h2>
+    <p class="lead muted" style="margin-bottom:24px">Строить с нуля не надо: Вы получаете готовый шаблон и просто продолжаете его вести. С ИИ ещё проще.</p>
+    <div class="rhythm">
+      <div><b>Каждый день</b><span>15 минут утром: посмотрели на три цели месяца, выбрали одну главную задачу на сегодня и две второстепенные.</span></div>
+      <div><b>Каждую неделю</b><span>Короткий отчёт в клубе (что получилось, что помешало, что измените) и встреча в субботу.</span></div>
+      <div><b>Раз в месяц</b><span>Один час: итоги месяца, три цели на следующий, правка видения.</span></div>
+      <div><b>Раз в квартал</b><span>Один принцип: берёте одно правило и три месяца живёте с ним.</span></div>
+      <div><b>Раз в полгода</b><span>Выписать всё из головы на лист, если голова забилась.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="kicker">Как устроен клуб</div>
+    <h2>Курс даёт знание. Ритм дают люди рядом</h2>
+    <p class="lead muted" style="margin-bottom:28px">Одному держать ритм тяжело. Поэтому мы не отпускаем, а идём рядом, ступенька за ступенькой, пока это не станет привычкой.</p>
+    <div class="grid g2">
+      <div class="card"><div class="q">Встречи</div><h3>Каждую субботу в 10:00 по Астане</h3><p class="muted">8:00 по Москве, онлайн в Zoom. Разбираем тему и сразу работаем с ней. Запись в клубе в тот же или следующий день.</p></div>
+      <div class="card"><div class="q">Закрытая группа</div><h3>Telegram с четырьмя темами</h3><p class="muted">Объявления, база знаний с уроками и шаблонами, челлендж с заданием недели и отчётами, общение: вопросы, победы, «я буксую».</p></div>
+      <div class="card"><div class="q">ИИ-куратор</div><h3>Ответ в течение дня</h3><p class="muted">Знает все материалы клуба и единый шаблон планирования. Сложные вопросы передаёт ведущим.</p></div>
+      <div class="card"><div class="q">Точка А</div><h3>Рост в цифрах, а не в ощущениях</h3><p class="muted">В первый день Вы проходите три теста диагностики. Через 12 недель проходите заново и сравниваете. <a href="#tests" class="gold">Начать можно уже сейчас.</a></p></div>
+    </div>
+    <p class="muted" style="margin-top:20px;font-size:14px">Новичкам: главное челлендж, базу знаний смотрите, когда есть время. Никто не отстанет.</p>
+  </div>
+</section>
+
+<section class="alt people">
+  <div class="wrap">
+    <div class="kicker">Ведущие</div>
+    <h2>Кто идёт рядом</h2>
+    <div class="grid g2" style="margin-top:24px">
+      <div class="card"><div class="avatar">Е</div><h3>Ерик Чокпаров</h3><p class="muted">Соавтор Kaizen Track, Уральск. Работает в найме на полный день и ведёт проект параллельно: живой пример того, что система работает при плотном графике. Инженер по образованию, годами ведёт свою систему планирования. В клубе отвечает за карту года и ежедневный ритм.</p></div>
+      <div class="card"><div class="avatar">А</div><h3>Александр Цырульников</h3><p class="muted">Соавтор, ведёт челлендж «Выдающийся год». В январе 2024 провёл такой марафон: 7 встреч за месяц, около 95 участников. 12-недельный цикл дал ему около +50% к результативности и помог наконец вылечить спину. В клубе отвечает за личную стратегию, итоги года и 12 недель.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="club-people">
+  <div class="wrap">
+    <div class="kicker" style="color:#9A6A2E">Кто в клубе</div>
+    <h2>Люди с делом, семьёй и плотным графиком</h2>
+    <p class="lead muted" style="margin-bottom:20px">Собственники, руководители, эксперты и специалисты в найме. Приходят, когда внешне всё в порядке, а внутри хаос или ощущение, что живут не своей жизнью.</p>
+    <div class="whochips"><span>Собственники бизнеса</span><span>Руководители</span><span>Психологи и эксперты</span><span>IT и найм</span></div>
+    <div class="grid g3 cases">
+      <div class="card case">
+        <div class="avatar">Ю</div><h3>Юлия</h3>
+        <div class="ba"><b>Было</b><span>На грани выгорания, работа, к которой готовила себя годами, перестала радовать.</span></div>
+        <div class="ba now"><b>Стало</b><span>Описала жизнь, которую хочет, сменила работу и съездила в Лондон, как было записано в видении.</span></div>
+        <p class="quote">«Смотрю назад и не понимаю, как я в той обстановке выжила».</p>
+      </div>
+      <div class="card case">
+        <div class="avatar">Е</div><h3>Ерлан</h3>
+        <div class="ba"><b>Было</b><span>«Погряз в операционке»: по 5–6 задач одновременно, бардак, большие цели стоят на месте.</span></div>
+        <div class="ba now"><b>Стало</b><span>Сделал больше половины выписанного, запустил приложение и свою доставку. Через год каждое утро открывает свою доску.</span></div>
+        <p class="quote">«Это как с терапевтом поговорить».</p>
+      </div>
+      <div class="card case">
+        <div class="avatar">А</div><h3>Ансаганым</h3>
+        <div class="ba"><b>Было</b><span>Понимала, чего хочет, только «на уровне облака».</span></div>
+        <div class="ba now"><b>Стало</b><span>Ясные цели, приземлённые в план.</span></div>
+        <p class="quote">«Сейчас я чётко понимаю, чего хочу в жизни. До этого понимала где-то на уровне облака, а теперь приземлённо».</p>
+      </div>
+      <div class="card case">
+        <div class="avatar">Г</div><h3>Гадылбек</h3>
+        <div class="ba"><b>Было</b><span>Увидел, что 95% мыслей в голове это страхи, которые съедают энергию.</span></div>
+        <div class="ba now"><b>Стало</b><span>Навёл порядок, минус 6 кг, готовится к марафону. Использует инструменты в своей практике психолога.</span></div>
+        <p class="quote">«Ушёл в отрыв».</p>
+      </div>
+      <div class="card case">
+        <div class="avatar">Д</div><h3>Демьян</h3>
+        <div class="ba"><b>Было</b><span>После первого прохождения внедрил около 30% системы.</span></div>
+        <div class="ba now"><b>Стало</b><span>Со второго захода 70%. Задачи раскладывает по алгоритму, а не «куда распихнуть».</span></div>
+        <p class="quote">«Знаю, куда идти, есть уверенность».</p>
+      </div>
+    </div>
+    <a class="case-you" href="#tests"><span><b class="m">Через 12 недель здесь может быть Ваше «было → стало»</b><span class="muted">Начните с точки А: она и станет Вашим «было».</span></span><span class="m" style="color:#9A6A2E;font-size:22px">→</span></a>
+  </div>
+</section>
+
+<section id="price">
+  <div class="wrap">
+    <div class="kicker">Стоимость</div>
+    <h2>Подписка, а не курс на полгода</h2>
+    <p class="lead muted" style="margin-bottom:28px">Выйти можно в любой момент. О продлении напоминаем заранее.</p>
+    <div class="price">
+      <div class="card"><div class="q">Месяц</div><div class="sum m">15 000 ₸</div><p class="muted">для России 3 000 ₽</p></div>
+      <div class="card best"><div class="q">Три месяца по цене двух</div><div class="sum m">30 000 ₸</div><p class="muted">для России 6 000 ₽. Оплачиваете два месяца, третий в подарок</p></div>
+    </div>
+    <div class="row" style="margin-top:26px">
+      <a class="btn main js-join" href="#" target="_blank" rel="noopener">Вступить в клуб</a>
+      <a class="btn ghost" href="#tests">Сначала пройти диагностику</a>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="faq">
+  <div class="narrow" style="max-width:760px">
+    <div class="kicker" style="color:#9A6A2E">Вопросы</div>
+    <h2>Частые вопросы</h2>
+    <details><summary>Я уже проходил Ваш курс. Это повтор?</summary><p>Нет. Большая часть тем новая: итоги года, миссия, икигай, личная стратегия, ошибки, переговоры, 12 недель, ИИ. А главное, клуб даёт ритм возвращения к инструментам, которые у Вас уже есть.</p></details>
+    <details><summary>У меня нет на это времени</summary><p>15 минут утром, короткий отчёт раз в неделю и час раз в месяц. С ИИ ещё меньше.</p></details>
+    <details><summary>Я покупал курсы и ничего не внедрил</summary><p>Так и будет, если опять купить курс. Курс даёт знание, внедрение дают ритм и люди рядом. Поэтому это клуб, а не курс.</p></details>
+    <details><summary>Я и так держу всё в голове</summary><p>В целом да. Но «в целом» легко переубедить: чужая срочная задача просто займёт место Вашей, потому что сравнивать не с чем.</p></details>
+    <details><summary>Начну с нового года</summary><p>Начнёте сейчас, и в январе у Вас будет готовый сценарий, а не чистый лист.</p></details>
+    <details><summary>Сначала разберусь с текучкой</summary><p>Текучка не заканчивается. Она не спорит с Вашими целями, она их заслоняет.</p></details>
+    <details><summary>Справлюсь сам</summary><p>Сможете. Вопрос только в том, сколько попыток уйдёт.</p></details>
+  </div>
+</section>
+
+<section class="hero" style="padding:72px 0">
+  <div class="wrap">
+    <h2 style="max-width:18ch">От целей к устойчивым результатам</h2>
+    <p class="lead muted" style="margin-bottom:26px">Начните с точки А: 10 минут, и Вы увидите, куда идёте, почему цели не доживают до февраля и куда уходят силы.</p>
+    <div class="row"><a class="btn main" href="#tests">Пройти диагностику</a><a class="btn ghost js-tg" href="#" target="_blank" rel="noopener">Telegram-канал</a></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© Kaizen Track · системное развитие людей и бизнеса</span><span>Ведущие: Ерик Чокпаров, Александр Цырульников</span></div></footer>
+</div>
+
+<!-- ===================== TEST APP ===================== -->
+<div id="app"><div class="app">
+  <div class="apptop"><button id="aback">← Назад</button><span class="m muted" id="atitle" style="font-size:13px;letter-spacing:.14em;text-transform:uppercase"></span><button id="aclose">Закрыть ✕</button></div>
+  <div class="prog52" id="aprog"></div>
+  <div class="screen" id="ascreen"></div>
+</div></div>
+
+<script>
+/* ===== Настройки: ссылки (заполнить, когда будут) ===== */
+var PAGE = window.KT_PAGE || null, BASE = window.KT_BASE || (PAGE ? '../' : './');
+function testUrl(k){ return BASE + k + '/'; }
+var LINKS = {
+  tgBot: '',                                   // бот, например https://t.me/kaizentrack_bot — пока пусто, ведём в канал
+  channel: 'https://t.me/atsyrulnikov',        // Telegram-канал
+  join: 'https://t.me/atsyrulnikov'            // заявка в клуб (страница оплаты или личка)
+  ,whatsapp: '77071916789'                                // номер WhatsApp для заявок, только цифры (77001234567). Если задан — главная кнопка после теста отправляет результат в WhatsApp
+};
+
+/* ===== Тесты ===== */
+var S03 = ['Не про меня','Иногда','Часто','Почти всегда'];
+var S15 = ['Совсем нет','Скорее нет','Наполовину','Скорее да','Полностью'];
+
+var TESTS = {
+ karta: {
+  slug:'karta', code:'КАРТА', n:1, short:'Карта жизни',
+  title:'Куда Вы идёте', sub:'Карта жизни по 6 сферам: где правда провал, а где только кажется.',
+  meta:'18 вопросов · 3 минуты', scale:S15, up:true,
+  hint:'Оцените, насколько утверждение верно для Вас сейчас.',
+  levels:[[70,'Жизнь в балансе','Сферы держат друг друга. Задача года: не просесть и вырасти в главной.'],[45,'Есть перекосы','Одна-две сферы тянут на себе остальные. Это можно выровнять за 12 недель.'],[0,'Пора пересобрать','Сейчас жизнь держится на усилии. Начинать стоит с направления, а не с новых дел.']],
+  groups:[
+   {id:'h',name:'Здоровье',type:'Двигатель на износ',phrase:'Вы тянете жизнь на остатках здоровья: тело пока терпит, но счёт уже идёт.',steps:['Назначьте одно время отбоя и держите его 5 дней из 7.','Ходите 20 минут каждый день, можно совместить со звонками.','Запишите, что выбивает Вас из себя чаще всего. Это первый кандидат на изменение.']},
+   {id:'s',name:'Безопасность',type:'Без подушки',phrase:'Любая неожиданность бьёт по всему сразу, потому что опоры нет.',steps:['Посчитайте, на сколько месяцев жизни хватит того, что есть сейчас.','Откладывайте фиксированный процент с каждого поступления, даже 5%.','Выпишите 3 главных риска года и по одному шагу страховки.']},
+   {id:'f',name:'Свобода',type:'Чужой сценарий',phrase:'Внешне всё в порядке, но решения принимают обстоятельства и чужие ожидания.',steps:['Выпишите обязательства недели и отметьте, какие выбрали Вы сами.','Заблокируйте в календаре 2 часа на свою главную задачу.','Ответьте письменно: чего я хочу от следующего года, если никто не будет оценивать?']},
+   {id:'e',name:'Окружение',type:'Один в поле',phrase:'Вы многое несёте сами, и рядом мало людей, которые заряжают.',steps:['Назначьте одну встречу с человеком, после которого становится легче.','Один вечер недели проведите с семьёй без телефона.','Отметьте, с кем из коллег Вы теряете силы, и что можно поменять в договорённостях.']},
+   {id:'b',name:'Яркая жизнь',type:'Жизнь на потом',phrase:'Радость отложена до «когда всё наладится», а наладится не скоро.',steps:['Внесите в календарь одно дело только для радости на эту неделю.','Назначьте ближайшую поездку с датой, а не «когда-нибудь».','Вспомните, чем любили заниматься 10 лет назад, и верните это на 30 минут.']},
+   {id:'d',name:'Дело',type:'Дело без огня',phrase:'Работа идёт, но всё меньше даёт сил и смысла.',steps:['Выпишите задачи, которые Вас заряжают, и те, что гасят.','Отдайте или уберите одну гасящую задачу на этой неделе.','Спросите трёх клиентов, за что они Вас ценят, и запишите ответы.']}
+  ],
+  q:[
+   ['h','Меня устраивает моё самочувствие и физическая форма.'],
+   ['s','У меня есть финансовая подушка хотя бы на 3–6 месяцев жизни.'],
+   ['f','Моего дохода хватает на жизнь, и я не смотрю на каждый ценник.'],
+   ['e','Меня радуют отношения в моей семье.'],
+   ['b','У меня есть увлечение, на которое я регулярно нахожу время.'],
+   ['d','Мне нравится то, чем я занимаюсь.'],
+   ['h','Я спокойно переношу стресс и быстро восстанавливаюсь.'],
+   ['s','Мои близкие в безопасности, тревоги за них нет.'],
+   ['f','Своим временем я распоряжаюсь сам.'],
+   ['e','Рядом есть друзья, с которыми можно говорить по-настоящему.'],
+   ['b','Мои поездки и отпуска действительно восстанавливают.'],
+   ['d','Моё дело приносит людям пользу, и я это вижу.'],
+   ['h','Эмоции под моим управлением, а не я под их.'],
+   ['s','Даже когда всё меняется, у меня есть твёрдая почва под ногами.'],
+   ['f','Я понимаю свои настоящие желания, а не чужие ожидания.'],
+   ['e','Меня устраивают люди, с которыми я работаю.'],
+   ['b','Я регулярно двигаюсь и отдыхаю активно, а не только на диване.'],
+   ['d','Доход от моего дела растёт так, как я хочу.']
+  ]
+ },
+ fevral: {
+  slug:'fevral', code:'ФЕВРАЛЬ', n:2, short:'Цели и ритм',
+  title:'Почему цели умирают в феврале', sub:'Покажет, на чём именно Вы срываетесь: источник целей, формулировка, план или ритм.',
+  meta:'12 вопросов · 2 минуты', scale:S03, up:false,
+  hint:'Отвечайте по своим целям на этот год.',
+  levels:[[70,'Осознанный подход','Цели записаны, понятны и живут в ритме. Осталось держать его весь год.'],[45,'Наполовину по системе','Часть работает, но одно слабое звено тихо съедает год.'],[0,'Интуитивный подход','Цели появляются из желаний и обстоятельств и так же уходят. Это лечится системой, а не силой воли.']],
+  groups:[
+   {id:'o',name:'Источник целей',type:'Не свои цели',phrase:'Цели поставлены из «так надо», поэтому на них нет сил уже в феврале.',steps:['Пройдитесь по списку целей и у каждой спросите: «Хочу или надо?»','К главной цели допишите строку: «Это важно мне, потому что…»','Вычеркните одну цель, которая держится только на чужом мнении.']},
+   {id:'g',name:'Формулировка',type:'Цели в голове',phrase:'Цели, которых нет на бумаге, проигрывают любой срочной задаче.',steps:['Выпишите цели на один лист и держите его на виду.','К каждой цели добавьте цифру и дату: по чему Вы узнаете, что она достигнута.','Разбейте главную цель на шаги по 12 недель.']},
+   {id:'p',name:'План и приоритеты',type:'Всё и сразу',phrase:'Целей больше, чем сил, и ни одна не получает достаточно внимания.',steps:['Оставьте 3 главные цели на квартал, остальные в список «потом».','Решите, какая из трёх главная, если можно только одну.','Найдите первый шаг, который занимает не больше 30 минут.']},
+   {id:'r',name:'Ритм',type:'Рывок без ритма',phrase:'Старт сильный, но без еженедельной сверки цели тихо выпадают.',steps:['Назначьте 30 минут в пятницу или воскресенье на разбор недели.','Каждое утро выбирайте одну главную задачу дня по целям месяца.','Примите правило: пропущенная неделя значит вернуться в понедельник, а не с нового года.']}
+  ],
+  q:[
+   ['o','Часть моих целей появилась потому, что «так надо» или так делают другие.'],
+   ['g','Мои цели живут в голове, а не на бумаге.'],
+   ['p','В январе я ставлю больше целей, чем реально потяну.'],
+   ['r','О своих целях я вспоминаю, только когда год заканчивается.'],
+   ['o','Я достигаю цели и почти не чувствую радости.'],
+   ['g','Я не могу сказать, по какой цифре пойму, что цель достигнута.'],
+   ['p','Я не понимаю, какая из целей главная, и берусь за всё.'],
+   ['r','У меня нет дня в неделе, когда я сверяюсь с целями.'],
+   ['o','Мне трудно объяснить, зачем лично мне нужна моя главная цель.'],
+   ['g','У моих целей нет даты, только «в этом году» или «когда-нибудь».'],
+   ['p','Цель кажется такой большой, что непонятно, с чего начать.'],
+   ['r','После первого срыва я бросаю цель, а не возвращаюсь к ней.']
+  ]
+ },
+ energiya: {
+  slug:'energiya', code:'ЭНЕРГИЯ', n:3, short:'Энергия',
+  title:'Куда уходит Ваша энергия', sub:'Почему к вечеру нет сил и что прикрыть первым. 5 зон: тело, эмоции, внимание, дело, смысл.',
+  meta:'25 вопросов · 3 минуты', scale:S03, up:false, intro:true,
+  hint:'Отвечайте по прошлой неделе.',
+  levels:[[70,'Запас есть','Энергии хватает. Важно не растратить её на чужие задачи.'],[45,'Работаете в минус','Вы тратите больше, чем восстанавливаете. Пока держитесь, но запас тает.'],[0,'На резерве','Вы держитесь на усилии воли. Сначала закрыть утечки, потом ставить новые цели.']],
+  groups:[
+   {id:'t',name:'Тело',type:'Разряженная батарейка',phrase:'Вы тратите больше, чем заряжаетесь: сон, еда и движение идут по остаточному принципу.'},
+   {id:'m',name:'Эмоции',type:'Тихий котёл',phrase:'Силы уходят на то, чтобы сдерживаться и носить в себе нерешённое.'},
+   {id:'a',name:'Внимание',type:'Белка в колесе',phrase:'Вы заняты всё время, но главное стоит на месте.'},
+   {id:'w',name:'Дело',type:'Главный пожарный',phrase:'Бизнес держится на Вашей энергии, а не на системе.',phraseAlt:'Работа держится на Вашей энергии, а не на системе.'},
+   {id:'z',name:'Смысл',type:'Чужой маршрут',phrase:'Вы движетесь быстро, но не по своей карте.'}
+  ],
+  q:[
+   ['t','Утром мне нужно время на «раскачку», даже после нормального сна.','Первые 10 минут утра без телефона: вода, свет, движение.'],
+   ['a','Над важным делом я отвлекаюсь на уведомления и мессенджеры.','Выключите уведомления мессенджеров на первые 2 часа работы.'],
+   ['w','Я делаю задачи, которые можно отдать сотруднику или подрядчику.','Выберите одну задачу этой недели и передайте её целиком.','Я делаю задачи, которые можно было бы отдать коллеге или подрядчику.'],
+   ['m','Я срываюсь на сотрудников или близких из-за мелочей.','Когда накрывает, сделайте паузу в три вдоха до ответа и запишите повод.','Я срываюсь на коллег или близких из-за мелочей.'],
+   ['z','Жизнь чаще управляет мной, чем я ей.','Каждое утро записывайте одно решение, которое Вы принимаете сами.'],
+   ['t','Ложусь спать позже плана, потому что сижу в телефоне.','Телефон на зарядку в другой комнате за 30 минут до сна.'],
+   ['a','Я весь день занят, а главное так и не сделано.','Утром выберите одну главную задачу и сделайте её до обеда.'],
+   ['w','Одни и те же «пожары» повторяются, и тушу их я.','Выпишите пожар, который был больше двух раз, и найдите его причину.'],
+   ['m','Я откладываю неприятный разговор или решение, и оно неделями висит на мне.','Выберите один отложенный разговор и назначьте дату на этой неделе.'],
+   ['z','То, куда уходят моё время и силы, расходится с тем, что для меня важно.','Сравните, куда ушли часы недели, с тем, что для Вас важно. Найдите одно расхождение.'],
+   ['t','Я ем на бегу или вспоминаю о еде, когда уже сильно голоден.','Внесите обед в календарь как встречу на 20 минут.'],
+   ['a','После работы голова продолжает крутить задачи.','В конце дня выпишите на лист все незакрытые дела, чтобы голова отпустила.'],
+   ['w','Без меня дела останавливаются: ко мне идут с каждым вопросом.','Запишите ответы на 3 самых частых вопроса к Вам и отдайте их команде.'],
+   ['m','Я злюсь на себя, когда результат не приходит быстро.','Вечером записывайте один маленький шаг, сделанный за день.'],
+   ['z','Я не могу ясно сказать, чего хочу от следующего года.','Напишите 10 строк о том, каким Вы хотите видеть конец следующего года.'],
+   ['t','Днём я держусь на кофе, сладком или сигаретах.','Замените один кофе после обеда на 10 минут прогулки.'],
+   ['a','У меня нет плана на неделю: неделя случается сама.','30 минут в воскресенье: 3 главные задачи на неделю.'],
+   ['w','Я работаю или думаю о работе вечером и в выходные.','Назначьте время, после которого рабочий чат закрыт, хотя бы 3 вечера в неделю.'],
+   ['m','В моей неделе нет ни одного дела только для радости.','Поставьте в неделю одно дело только для радости, как встречу.'],
+   ['z','Работаю много, но всё чаще спрашиваю себя: ради чего?','Ответьте письменно: что изменится в моей жизни, если дело вырастет вдвое?'],
+   ['t','К вечеру у меня нет сил ни на семью, ни на себя.','Отметьте, в какой час силы заканчиваются, и перенесите туда лёгкие задачи.'],
+   ['a','Дела и договорённости я держу в голове и боюсь что-то забыть.','Заведите один список для всех дел и договорённостей и записывайте всё туда.'],
+   ['w','Рабочий день идёт без перерыва даже на 10 минут.','Поставьте два перерыва по 10 минут в календарь как встречи.'],
+   ['m','Рядом есть люди, после общения с которыми у меня нет сил.','Сократите на неделю время с одним человеком, после которого Вы опустошены.'],
+   ['z','В моём графике нет времени только для себя.','Заблокируйте один час в неделю только для себя и никому его не отдавайте.']
+  ]
+ }
+};
+var ORDER = ['karta','fevral','energiya'];
+var ROLES = ['Собственник бизнеса','Руководитель','Эксперт или фрилансер','Работаю в найме'];
+
+/* ===== Хранилище ===== */
+function load(){ try{ return JSON.parse(localStorage.getItem('kt_pointA')||'{}')||{}; }catch(e){ return {}; } }
+function save(d){ try{ localStorage.setItem('kt_pointA', JSON.stringify(d)); }catch(e){} }
+var SRC = (function(){ try{ var s=new URLSearchParams(location.search).get('src'); if(s){ try{sessionStorage.setItem('kt_src',s);}catch(e){} return s;} return sessionStorage.getItem('kt_src')||'site'; }catch(e){ return 'site'; } })();
+
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function fmtDate(t){ var d=new Date(t); return d.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}); }
+
+/* ===== Главная: карточки тестов и точка А ===== */
+function renderCards(){
+  var d=load(), html='', done=0;
+  ORDER.forEach(function(k){
+    var T=TESTS[k], last=(d[k]||[]).slice(-1)[0];
+    if(last) done++;
+    html+='<div class="card tcard'+(last?' has':'')+'"><div class="num">0'+T.n+'</div><h3>'+esc(T.title)+'</h3><p class="muted">'+esc(T.sub)+'</p><div class="meta">'+T.meta+'</div><div class="grow"></div>'+
+      (last?'<div class="done"><b>'+last.index+'</b><span class="muted">из 100 · '+esc(last.type)+'</span></div>':'')+
+      '<a class="btn '+(last?'ghost':'main')+' block" href="'+testUrl(k)+'">'+(last?'Смотреть результат':'Пройти тест')+'</a></div>';
+  });
+  document.getElementById('tcards').innerHTML=html;
+  var dots=document.querySelectorAll('#pdots i'); ORDER.forEach(function(k,i){ dots[i].className=(d[k]&&d[k].length)?'on':''; });
+  var pt=document.getElementById('ptitle'), px=document.getElementById('ptext');
+  if(done===3){ pt.textContent='Ваша точка А собрана'; px.textContent='Пройдите тесты снова через 12 недель, и мы покажем, что изменилось.'; }
+  else if(done>0){ pt.textContent='Пройдено '+done+' из 3'; px.textContent='Осталось '+(3-done)+'. Вместе они показывают направление, цели и силы.'; }
+}
+(function(){ var w=document.getElementById('weeks'),h=''; for(var i=1;i<=52;i++){ h+='<i class="'+(i%13===0?'q':(i<=12?'c':''))+'"></i>'; } w.innerHTML=h; })();
+document.querySelectorAll('.js-join').forEach(function(a){ if(a.getAttribute('href')==='#'||a.classList.contains('btn')&&a.closest('#price')) { a.href=LINKS.join; } });
+document.querySelectorAll('.js-tg').forEach(function(a){ a.href=LINKS.channel; });
+(function(){ var r=document.getElementById('rulcard'); if(r) r.href=BASE+'rul/'+(SRC&&SRC!=='site'?'?src='+encodeURIComponent(SRC):''); })();
+
+/* ===== Приложение теста ===== */
+var st=null, scr=document.getElementById('ascreen');
+function scoreOf(T,v){ return T.up ? (v-1)/(T.scale.length-1) : 1 - v/(T.scale.length-1); }
+function qText(T,qi){ var q=T.q[qi]; return (T.slug==='energiya' && st && st.role>=2 && q[3]) ? q[3] : q[1]; }
+
+function open(k, showLast){
+  var T=TESTS[k]; if(!T){ return closeApp(); }
+  document.body.classList.add('testing'); window.scrollTo(0,0);
+  document.getElementById('atitle').textContent=PAGE?'Kaizen Track':'Тест '+T.n+' из 3'; if(PAGE) document.getElementById('aclose').textContent='Сайт клуба →';
+  var last=(load()[k]||[]).slice(-1)[0];
+  st={k:k,T:T,i:-1,ans:[],role:null,self:null};
+  if(showLast && last){ st.result=last; return renderResult(); }
+  renderIntro();
+}
+function closeApp(){ if(PAGE){ location.href=BASE+'#tests'; return; } document.body.classList.remove('testing'); st=null; renderCards(); if(location.hash.indexOf('#test-')===0) history.replaceState(null,'',location.pathname+location.search+'#tests'); var el=document.getElementById('tests'); if(el) el.scrollIntoView(); }
+document.getElementById('aclose').onclick=closeApp;
+document.getElementById('aback').onclick=function(){
+  if(!st) return;
+  if(st.result){ return closeApp(); }
+  if(st.i>0){ st.i--; renderQ(); } else if(st.i===0){ st.T.intro?renderPre():renderIntro(); st.i=-1; } else { renderIntro(); }
+};
+function progress(){
+  var T=st.T, n=T.q.length, h='';
+  for(var i=0;i<n;i++){ h+='<i class="'+(i<st.i?'on':(i===st.i?'now':''))+'"></i>'; }
+  document.getElementById('aprog').innerHTML = st.i>=0 && !st.result ? h : '';
+}
+function renderIntro(){
+  var T=st.T; st.i=-1; st.result=null; progress();
+  document.getElementById('aback').disabled=true;
+  var last=(load()[T.slug]||[]).slice(-1)[0];
+  scr.innerHTML='<div class="fade" style="display:flex;flex-direction:column;flex:1"><div class="zone" style="margin-top:28px">Kaizen Track · точка А</div><h1>'+esc(T.title)+'</h1><p class="lead">'+esc(T.sub)+'</p>'+
+   '<div class="ifacts"><div><b>'+T.q.length+'</b><span>вопросов</span></div><div><b>'+(T.q.length>15?3:2)+'</b><span>минуты</span></div><div><b>0–100</b><span>индекс</span></div></div>'+
+   (last?'<p class="muted" style="font-size:14px">Последний замер '+fmtDate(last.t)+': <b class="gold">'+last.index+'</b>. Пройдите снова, чтобы сравнить.</p>':'<p class="muted" style="font-size:14px">Ответы остаются на Вашем устройстве. Результат сохранится как точка отсчёта с датой.</p>')+
+   '<div class="sp"></div><button class="btn main block" id="go">Начать</button>'+(last?'<button class="btn ghost block" style="margin-top:10px" id="see">Смотреть прошлый результат</button>':'')+'</div>';
+  document.getElementById('go').onclick=function(){ T.intro?renderPre():start(); };
+  if(last) document.getElementById('see').onclick=function(){ st.result=last; renderResult(); };
+}
+function renderPre(){
+  st.i=-1; progress(); document.getElementById('aback').disabled=false;
+  var h='<div class="fade"><div class="zone">Перед началом</div><div class="stmt" style="min-height:0">Как Вы оцениваете свою энергию на этой неделе?</div><p class="hint">1 — еле держусь, 10 — полон сил</p><div class="chips n10" id="selfc">';
+  for(var i=1;i<=10;i++) h+='<button data-v="'+i+'" class="'+(st.self===i?'sel':'')+'">'+i+'</button>';
+  h+='</div><div class="stmt" style="min-height:0;margin-top:28px;font-size:22px">Кто Вы сейчас?</div><div class="chips" id="rolec" style="margin-top:12px">';
+  ROLES.forEach(function(r,i){ h+='<button data-v="'+i+'" class="'+(st.role===i?'sel':'')+'">'+r+'</button>'; });
+  h+='</div><div class="sp" style="min-height:24px"></div><button class="btn main block" id="go" disabled style="opacity:.5">Дальше</button></div>';
+  scr.innerHTML=h;
+  function chk(){ var ok=st.self&&st.role!==null; var b=document.getElementById('go'); b.disabled=!ok; b.style.opacity=ok?1:.5; }
+  scr.querySelectorAll('#selfc button').forEach(function(b){ b.onclick=function(){ st.self=+b.dataset.v; scr.querySelectorAll('#selfc button').forEach(function(x){x.classList.toggle('sel',x===b);}); chk(); }; });
+  scr.querySelectorAll('#rolec button').forEach(function(b){ b.onclick=function(){ st.role=+b.dataset.v; scr.querySelectorAll('#rolec button').forEach(function(x){x.classList.toggle('sel',x===b);}); chk(); }; });
+  chk(); document.getElementById('go').onclick=start;
+}
+function start(){ st.i=0; renderQ(); }
+function renderQ(){
+  var T=st.T, q=T.q[st.i], g=T.groups.filter(function(x){return x.id===q[0];})[0];
+  progress(); document.getElementById('aback').disabled=false;
+  var vals=T.scale.map(function(_,i){ return T.up? i+1 : i; });
+  var h='<div class="fade"><div class="zone">'+(st.i+1)+' / '+T.q.length+'</div><div class="stmt">'+esc(qText(T,st.i))+'</div><p class="hint">'+esc(T.hint)+'</p><div class="answers">';
+  T.scale.forEach(function(lab,i){ var v=vals[i]; h+='<button data-v="'+v+'" class="'+(st.ans[st.i]===v?'sel':'')+'"><i>'+(T.up?v:v)+'</i>'+lab+'</button>'; });
+  scr.innerHTML=h+'</div></div>';
+  scr.querySelectorAll('.answers button').forEach(function(b){ b.onclick=function(){
+    st.ans[st.i]=+b.dataset.v; b.classList.add('sel');
+    setTimeout(function(){ if(st.i<T.q.length-1){ st.i++; renderQ(); } else finish(); },170);
+  }; });
+}
+function compute(T,ans,t,role,self,src){
+  var sums={}, cnt={}, all=0;
+  T.groups.forEach(function(g){ sums[g.id]=0; cnt[g.id]=0; });
+  T.q.forEach(function(q,i){ var s=scoreOf(T,ans[i]); sums[q[0]]+=s; cnt[q[0]]++; all+=s; });
+  var groups={}; T.groups.forEach(function(g){ groups[g.id]=Math.round(sums[g.id]/cnt[g.id]*100); });
+  var index=Math.round(all/T.q.length*100);
+  var weak=T.groups.slice().sort(function(a,b){ return groups[a.id]-groups[b.id]; })[0];
+  // главные «узкие места»: вопросы с худшим баллом
+  var idx=T.q.map(function(_,i){return i;}).sort(function(a,b){ return scoreOf(T,ans[a])-scoreOf(T,ans[b]); });
+  var worst=idx.filter(function(i){ return scoreOf(T,ans[i])<=0.34; }).slice(0,3);
+  var rec={t:t,index:index,groups:groups,weak:weak.id,type:weak.type,worst:worst,ans:ans.slice(),src:src||'site'};
+  if(self) rec.self=self; if(role!==null && role!==undefined) rec.role=role;
+  return rec;
+}
+function finish(){
+  var rec=compute(st.T,st.ans,Date.now(),st.role,st.self,SRC);
+  var d=load(); (d[st.T.slug]=d[st.T.slug]||[]).push(rec); if(d[st.T.slug].length>10) d[st.T.slug].shift(); save(d);
+  st.result=rec; renderResult();
+}
+/* ===== Личная ссылка на результат: ответы зашиты в адрес после # (на сервер не уходят) ===== */
+function resCode(r){ return 'r='+r.t.toString(36)+'-'+r.ans.join('')+'-'+(r.role!==undefined?r.role:'x')+(r.self?r.self.toString(36):'x'); }
+function resUrl(T,r){ return new URL(testUrl(T.slug),location.href).href.split('#')[0]+'#'+resCode(r); }
+function fromCode(T,h){
+  var m=String(h||'').match(/^#?r=([0-9a-z]+)-(\d+)-([0-9x])([0-9a-z]+)$/); if(!m) return null;
+  var t=parseInt(m[1],36), a=m[2].split('').map(Number); if(a.length!==T.q.length||!t) return null;
+  var lo=T.up?1:0, hi=T.up?T.scale.length:T.scale.length-1; for(var i=0;i<a.length;i++){ if(a[i]<lo||a[i]>hi) return null; }
+  var role=m[3]==='x'?null:+m[3], self=m[4]==='x'?null:parseInt(m[4],36);
+  return compute(T,a,t,role,self,'link');
+}
+function openFromLink(k){
+  var T=TESTS[k], rec=fromCode(T,location.hash); if(!rec) return false;
+  var d=load(), list=d[k]=d[k]||[];
+  if(!list.some(function(x){ return x.t===rec.t; })){ list.push(rec); list.sort(function(a,b){return a.t-b.t;}); if(list.length>10) list.shift(); save(d); }
+  open(k,false); st.result=rec; renderResult(); return true;
+}
+function levelOf(T,idx){ for(var i=0;i<T.levels.length;i++){ if(idx>=T.levels[i][0]) return T.levels[i]; } return T.levels[T.levels.length-1]; }
+function ring(v){ var r=56,c=2*Math.PI*r,col=v>=70?'#8FB59A':(v>=45?'#D6A25E':'#D07A5E');
+  return '<div class="ring"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="'+r+'" fill="none" stroke="rgba(246,242,232,.12)" stroke-width="10"/><circle cx="66" cy="66" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+(c*v/100)+' '+c+'"/></svg><b>'+v+'<small>из 100</small></b></div>'; }
+function radar(T,groups){
+  var n=T.groups.length, cx=170, cy=150, R=104, pts=[], grid='', lab='';
+  for(var k=1;k<=4;k++){ var p=[]; for(var i=0;i<n;i++){ var a=-Math.PI/2+i*2*Math.PI/n; p.push((cx+Math.cos(a)*R*k/4).toFixed(1)+','+(cy+Math.sin(a)*R*k/4).toFixed(1)); } grid+='<polygon points="'+p.join(' ')+'" fill="none" stroke="rgba(246,242,232,.12)"/>'; }
+  T.groups.forEach(function(g,i){ var a=-Math.PI/2+i*2*Math.PI/n, v=Math.max(groups[g.id],4)/100;
+    pts.push((cx+Math.cos(a)*R*v).toFixed(1)+','+(cy+Math.sin(a)*R*v).toFixed(1));
+    var lx=cx+Math.cos(a)*(R+22), ly=cy+Math.sin(a)*(R+18), anc=Math.abs(Math.cos(a))<.2?'middle':(Math.cos(a)>0?'start':'end');
+    lab+='<text x="'+lx.toFixed(1)+'" y="'+(ly+4).toFixed(1)+'" text-anchor="'+anc+'" font-family="Manrope" font-weight="700" font-size="12.5" fill="#F6F2E8">'+esc(g.name)+'</text><text x="'+lx.toFixed(1)+'" y="'+(ly+19).toFixed(1)+'" text-anchor="'+anc+'" font-family="Inter" font-size="11.5" fill="rgba(246,242,232,.6)">'+groups[g.id]+'</text>';
+  });
+  return '<svg class="radar" viewBox="-50 -4 440 318">'+grid+'<polygon points="'+pts.join(' ')+'" fill="rgba(214,162,94,.28)" stroke="#D6A25E" stroke-width="2"/>'+lab+'</svg>';
+}
+function renderResult(){
+  var T=st.T, r=st.result, lv=levelOf(T,r.index), weak=T.groups.filter(function(g){return g.id===r.weak;})[0];
+  progress(); document.getElementById('aback').disabled=false;
+  var hist=load()[T.slug]||[], prev=null;
+  for(var i=hist.length-1;i>=0;i--){ if(hist[i].t<r.t-60000){ prev=hist[i]; break; } }
+  var phrase=(weak.phraseAlt && r.role>=2)?weak.phraseAlt:weak.phrase;
+  var h='<div class="fade"><div class="zone" style="margin-top:24px">'+esc(T.title)+' · '+fmtDate(r.t)+'</div>'+
+   '<div class="res-head">'+ring(r.index)+'<div class="lvl">'+esc(lv[1])+'<small>'+esc(lv[2])+'</small></div></div>';
+  h+='<div class="rcard"><div class="q">'+(T.up?'Самая слабая сфера':'Главное слабое место')+' · '+esc(weak.name)+'</div><h2>«'+esc(weak.type)+'»</h2><p class="muted">'+esc(phrase)+'</p></div>';
+  // разбивка
+  h+='<div class="rcard"><div class="q">'+(T.up?'Карта по сферам':'По зонам')+'</div>';
+  if(T.slug==='karta') h+=radar(T,r.groups);
+  h+='<div class="bars">';
+  T.groups.slice().sort(function(a,b){return r.groups[a.id]-r.groups[b.id];}).forEach(function(g){
+    h+='<div class="bar'+(g.id===r.weak?' weak':'')+'"><span class="n">'+esc(g.name)+'</span><span class="v">'+r.groups[g.id]+'</span><div class="t"><i style="width:'+Math.max(r.groups[g.id],3)+'%"></i></div>'+(T.slug!=='karta'?'<span class="d">'+esc(g.type)+'</span>':'')+'</div>';
+  });
+  h+='</div><p class="small" style="text-align:left;margin-top:12px">'+(T.up?'100 значит сфера полностью Вас устраивает.':'100 значит утечек нет. Чем ниже балл, тем больше сил уходит через эту зону.')+'</p></div>';
+  // шаги
+  var steps=[];
+  if(T.slug==='energiya'){
+    (r.worst||[]).forEach(function(i){ steps.push({w:T.q[i][1],s:T.q[i][2]}); });
+    if(!steps.length){ T.q.forEach(function(q,i){ if(q[0]===r.weak && steps.length<3) steps.push({w:q[1],s:q[2]}); }); }
+  } else { weak.steps.forEach(function(s){ steps.push({s:s}); }); }
+  h+='<div class="rcard"><div class="q">'+(T.slug==='energiya'?'Три главные утечки и шаг на неделю':'Три шага на эту неделю')+'</div><ol class="steps">';
+  steps.forEach(function(x){ h+='<li>'+(x.w?'<small>'+esc(x.w)+'</small>':'')+esc(x.s)+'</li>'; });
+  h+='</ol></div>';
+  // сравнение
+  if(prev){
+    h+='<div class="rcard"><div class="q">Было → стало · с '+fmtDate(prev.t)+'</div><div class="cmp"><b>Индекс</b><span class="muted">'+prev.index+'</span><b class="'+(r.index>=prev.index?'up':'dn')+'">'+r.index+'</b>';
+    T.groups.forEach(function(g){ var a=prev.groups[g.id], b=r.groups[g.id]; h+='<span>'+esc(g.name)+'</span><span class="muted">'+a+'</span><span class="'+(b>=a?'up':'dn')+'">'+b+'</span>'; });
+    h+='</div></div>';
+  }
+  // точка А и следующий тест
+  var d=load(), rest=ORDER.filter(function(k){ return k!==T.slug && !(d[k]&&d[k].length); });
+  h+='<div class="rcard"><div class="q">Точка отсчёта сохранена</div><p class="muted">Пройдите тест снова через 12 недель, примерно '+fmtDate(r.t+84*864e5)+', и увидите рост в цифрах.</p>'+
+     '<p class="muted" style="margin-top:10px">Результат хранится в этом браузере. Если очистить историю или открыть сайт с другого телефона, он пропадёт. Сохраните личную ссылку: по ней результат откроется где угодно.</p>'+
+     '<div class="savebox"><input id="rlink" readonly aria-label="Ссылка на Ваш результат"><button id="rcopy" type="button">Сохранить ссылку</button></div>';
+  if(rest.length){ h+='<div class="next" style="margin-top:14px">'; rest.forEach(function(k){ h+='<a href="'+testUrl(k)+'">'+esc(TESTS[k].title)+'<span>'+TESTS[k].meta+' →</span></a>'; }); h+='</div>'; }
+  else { h+='<p style="margin-top:10px"><b class="gold">Все три теста пройдены: Ваша точка А собрана.</b></p>'; }
+  h+='</div>';
+  // CTA
+  h+='<div class="cta"><a class="btn main block" id="tgb" target="_blank" rel="noopener">Полный разбор и план на 7 дней в Telegram</a>'+
+     '<button class="btn ghost block" id="card">Сохранить карточку для сторис</button>'+
+     '<button class="btn ghost block" id="share">Отправить тест другу</button>'+
+     '<a class="btn ghost block" href="#price" id="club">Узнать про клуб Kaizen Track</a></div>'+
+     '<p class="small" style="margin-top:14px">В Telegram придёт полный разбор «'+esc(weak.type)+'» и 5 дней по 15 минут, чтобы закрыть это место. Плюс напоминание о повторном замере.</p></div>';
+  scr.innerHTML=h;
+  var payload='kt_'+T.slug.slice(0,2)+'_'+String(r.src||'site').replace(/[^a-zA-Z0-9]/g,'').slice(0,20)+'_'+r.index+'_'+r.weak;
+  var tgb=document.getElementById('tgb');
+  if(LINKS.whatsapp){
+    var wt='Здравствуйте! Прошёл(а) тест «'+T.title+'» на kaizen-track.pro.\nИндекс: '+r.index+' из 100\nГлавное место: '+weak.type+'\nМой результат: '+resUrl(T,r)+'\nМетка: '+(r.src||'site')+'\nХочу получить разбор.';
+    tgb.href='https://wa.me/'+LINKS.whatsapp+'?text='+encodeURIComponent(wt);
+    tgb.textContent='Отправить результат и получить разбор в WhatsApp';
+  } else {
+    tgb.href = LINKS.tgBot ? LINKS.tgBot+'?start='+encodeURIComponent(payload).slice(0,64) : LINKS.channel;
+  }
+  document.getElementById('club').onclick=function(e){ e.preventDefault(); if(PAGE){ location.href=BASE+'#price'; return; } closeApp(); setTimeout(function(){ document.getElementById('price').scrollIntoView(); },30); };
+  document.getElementById('share').onclick=function(){
+    var url=new URL(testUrl(T.slug),location.href).href+'?src=friend', text='Тест «'+T.title+'» от Kaizen Track. 3 минуты, попробуйте:';
+    if(navigator.share){ navigator.share({title:T.title,text:text,url:url}).catch(function(){}); }
+    else { try{ navigator.clipboard.writeText(text+' '+url); this.textContent='Ссылка скопирована'; }catch(e){ prompt('Скопируйте ссылку',url); } }
+  };
+  document.getElementById('card').onclick=function(){ storyCard(T,r,weak,lv); };
+  var link=resUrl(T,r), li=document.getElementById('rlink'); li.value=link;
+  if(PAGE && history.replaceState) history.replaceState(null,'',location.pathname+location.search+'#'+resCode(r));
+  document.getElementById('rcopy').onclick=function(){ var b=this;
+    function ok(){ b.textContent='Скопировано'; setTimeout(function(){ b.textContent='Сохранить ссылку'; },2200); }
+    if(navigator.share && /Mobi|Android|iPhone/i.test(navigator.userAgent)){ navigator.share({title:'Мой результат: '+T.title,text:'Мой результат теста «'+T.title+'» (Kaizen Track):',url:link}).catch(function(){}); return; }
+    try{ navigator.clipboard.writeText(link).then(ok,function(){ li.select(); }); }catch(e){ li.select(); }
+  };
+}
+
+/* ===== Карточка для сторис 1080×1920 ===== */
+function drawLogo(x,X,Y,k){
+  x.save(); x.translate(X,Y); x.scale(k,k); x.lineCap='round'; x.lineJoin='round';
+  x.strokeStyle='#D6A25E'; x.lineWidth=3.2; x.beginPath(); x.arc(36,31.2,20,Math.PI*1.12,Math.PI*1.93); x.stroke();
+  var g=x.createLinearGradient(4,0,58,0); g.addColorStop(0,'#F6F2E8'); g.addColorStop(1,'#D6A25E');
+  x.strokeStyle=g; x.lineWidth=3.6; x.beginPath(); x.moveTo(4,52); x.lineTo(22,34); x.lineTo(28,40); x.lineTo(38,22); x.lineTo(58,52); x.stroke();
+  x.restore();
+}
+function fitFont(x,t,W,size,weight,fam){ var f=size; do{ x.font=weight+' '+f+'px '+fam; f-=4; }while(x.measureText(t).width>W && f>30); }
+function cardBase(x){
+  var g=x.createLinearGradient(0,0,0,1920); g.addColorStop(0,'#0B1E33'); g.addColorStop(1,'#173351'); x.fillStyle=g; x.fillRect(0,0,1080,1920);
+  var gm=x.createLinearGradient(0,1380,0,1920); gm.addColorStop(0,'rgba(214,162,94,.30)'); gm.addColorStop(1,'rgba(214,162,94,.04)');
+  x.fillStyle=gm; x.beginPath(); x.moveTo(0,1920); x.lineTo(240,1640); x.lineTo(390,1740); x.lineTo(620,1500); x.lineTo(800,1680); x.lineTo(1080,1460); x.lineTo(1080,1920); x.fill();
+  drawLogo(x,86,150,1.5);
+  x.textAlign='left'; x.fillStyle='#F6F2E8'; x.font='800 38px Manrope, sans-serif'; x.fillText('KAIZEN',196,216); var w=x.measureText('KAIZEN ').width; x.fillStyle='#D6A25E'; x.fillText('TRACK',196+w,216);
+}
+function cardFooter(x,path){
+  x.textAlign='center'; x.fillStyle='rgba(246,242,232,.78)'; x.font='500 38px Inter, sans-serif'; x.fillText('Узнайте свой результат за 3 минуты',540,1680);
+  x.fillStyle='#D6A25E'; x.font='800 46px Manrope, sans-serif'; x.fillText(path,540,1750);
+}
+function cardBars(x,list,Y,H){ // list: [{n,v,hi,max}]
+  list.forEach(function(it,i){ var y=Y+i*H, max=it.max||100;
+    x.textAlign='left'; x.fillStyle=it.hi?'#D6A25E':'#F6F2E8'; x.font='700 38px Manrope, sans-serif'; x.fillText(it.n,110,y);
+    x.textAlign='right'; x.fillText(it.v+(it.suf||''),970,y);
+    x.fillStyle='rgba(246,242,232,.13)'; roundRect(x,110,y+20,860,16,8); x.fill();
+    x.fillStyle=it.hi?'#D6A25E':'#F6F2E8'; roundRect(x,110,y+20,Math.max(16,860*it.v/max),16,8); x.fill();
+  });
+}
+function roundRect(x,X,Y,W,H,R){ x.beginPath(); x.moveTo(X+R,Y); x.arcTo(X+W,Y,X+W,Y+H,R); x.arcTo(X+W,Y+H,X,Y+H,R); x.arcTo(X,Y+H,X,Y,R); x.arcTo(X,Y,X+W,Y,R); x.closePath(); }
+function showCard(c,name,title){
+  c.toBlob(function(b){
+    var url=URL.createObjectURL(b), f=null; try{ f=new File([b],name,{type:'image/png'}); }catch(e){}
+    var ov=document.createElement('div'); ov.className='cardov';
+    var canShare=f && navigator.canShare && navigator.canShare({files:[f]});
+    ov.innerHTML='<img alt="Карточка результата">'+'<div class="row2">'+(canShare?'<button type="button" id="cvShare">Поделиться в сторис</button>':'')+'<a id="cvDl" download="'+name+'">Скачать картинку</a><button type="button" class="gh" id="cvX">Закрыть</button></div><p>Если кнопка не сработала, нажмите на картинку и удерживайте, затем «Сохранить в Фото».</p>';
+    ov.querySelector('img').src=url; ov.querySelector('#cvDl').href=url; document.body.appendChild(ov);
+    ov.querySelector('#cvX').onclick=function(){ ov.remove(); URL.revokeObjectURL(url); };
+    if(canShare) ov.querySelector('#cvShare').onclick=function(){ navigator.share({files:[f],title:title}).catch(function(){}); };
+  },'image/png');
+}
+function storyCard(T,r,weak,lv){
+  var ready=(document.fonts&&document.fonts.load)?Promise.all([document.fonts.load('800 80px Manrope'),document.fonts.load('700 40px Manrope'),document.fonts.load('500 38px Inter')]).catch(function(){}):Promise.resolve();
+  ready.then(function(){
+  var c=document.createElement('canvas'); c.width=1080; c.height=1920; var x=c.getContext('2d');
+  cardBase(x);
+  x.textAlign='left'; x.fillStyle='#D6A25E'; x.font='700 32px Manrope, sans-serif'; x.fillText('ТЕСТ · '+fmtDate(r.t).toUpperCase(),90,330);
+  x.fillStyle='#F6F2E8'; fitFont(x,T.title,900,72,'800','Manrope, sans-serif'); x.fillText(T.title,90,410);
+  var cx=300, cy=640, R=170; x.lineWidth=30; x.strokeStyle='rgba(246,242,232,.12)'; x.beginPath(); x.arc(cx,cy,R,0,Math.PI*2); x.stroke();
+  x.strokeStyle=r.index>=70?'#8FB59A':(r.index>=45?'#D6A25E':'#D07A5E'); x.lineCap='round'; x.beginPath(); x.arc(cx,cy,R,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(r.index,1)/100); x.stroke(); x.lineCap='butt';
+  x.textAlign='center'; x.fillStyle='#F6F2E8'; x.font='800 150px Manrope, sans-serif'; x.fillText(r.index,cx,cy+48); x.font='500 34px Inter, sans-serif'; x.fillStyle='rgba(246,242,232,.6)'; x.fillText('из 100',cx,cy+100);
+  x.textAlign='left'; x.fillStyle='#D6A25E'; x.font='700 34px Manrope, sans-serif'; x.fillText((T.up?'Слабая сфера':'Главное место'),540,580);
+  x.fillStyle='#F6F2E8'; var ty='«'+weak.type+'»'; fitFont(x,ty,470,58,'800','Manrope, sans-serif');
+  var words=ty.split(' '), line='', yy=650; for(var i=0;i<words.length;i++){ var tt=line?line+' '+words[i]:words[i]; if(x.measureText(tt).width>470 && line){ x.fillText(line,540,yy); yy+=66; line=words[i]; } else line=tt; } x.fillText(line,540,yy);
+  x.fillStyle='rgba(246,242,232,.7)'; x.font='500 32px Inter, sans-serif'; x.fillText(lv[1],540,yy+60);
+  x.fillStyle='rgba(246,242,232,.13)'; x.fillRect(90,900,900,2);
+  x.textAlign='left'; x.fillStyle='#D6A25E'; x.font='700 32px Manrope, sans-serif'; x.fillText(T.up?'ПО СФЕРАМ, ИЗ 100':'ПО ЗОНАМ, ИЗ 100',90,970);
+  var list=T.groups.slice().sort(function(a,b){return r.groups[a.id]-r.groups[b.id];}).map(function(g){ return {n:g.name,v:r.groups[g.id],hi:g.id===r.weak}; });
+  var H=Math.min(96,500/list.length); cardBars(x,list,1060,H);
+  cardFooter(x,'kaizen-track.pro/'+T.slug);
+  showCard(c,'kaizen-'+T.slug+'.png',T.title);
+  });
+}
+/* ===== Маршрутизация ===== */
+function route(){
+  if(PAGE){ if(location.hash.indexOf('#r=')===0 && openFromLink(PAGE)) return; return open(PAGE, true); }
+  var m=location.hash.match(/^#test-(\w+)/);
+  if(m && TESTS[m[1]]){ return location.replace(testUrl(m[1])+location.search); }
+  else if(document.body.classList.contains('testing')){ document.body.classList.remove('testing'); st=null; renderCards(); }
+}
+window.addEventListener('hashchange',function(){ if(PAGE && location.hash.indexOf('#r=')===0 && st && st.result && location.hash==='#'+resCode(st.result)) return; route(); });
+renderCards(); route();
+</script>
+<!-- ===== Тестовая страница вкуса (только kaizen/vkus/). Вставляется build_pages.py перед </body>. ===== -->
+<style>
+/* панель */
+.vk-bar{position:sticky;top:0;z-index:40;background:#D6A25E;color:#0B1E33;font:700 13px Manrope,sans-serif;text-align:center;padding:7px 12px}
+body.vk header.top{top:31px}
+.vk-panel{position:fixed;left:14px;bottom:14px;z-index:70;background:rgba(10,24,40,.96);border:1px solid rgba(214,162,94,.45);border-radius:18px;padding:14px 16px;width:250px;box-shadow:0 18px 50px rgba(0,0,0,.45);font-family:Manrope,sans-serif;color:#F6F2E8;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.vk-panel h4{font:800 12px Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#D6A25E;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.vk-panel label{display:flex;align-items:center;gap:10px;padding:6px 0;font:600 14px Manrope,sans-serif;cursor:pointer}
+.vk-panel input{appearance:none;-webkit-appearance:none;width:36px;height:20px;border-radius:99px;background:rgba(246,242,232,.2);position:relative;flex:none;cursor:pointer;transition:background .2s}
+.vk-panel input:after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#F6F2E8;transition:left .2s}
+.vk-panel input:checked{background:#D6A25E}.vk-panel input:checked:after{left:19px}
+.vk-panel .pre{display:flex;gap:6px;margin-top:10px}
+.vk-panel .pre button{flex:1;border:1px solid rgba(246,242,232,.3);background:none;color:#F6F2E8;border-radius:10px;padding:8px 4px;font:700 12px Manrope,sans-serif;cursor:pointer}
+.vk-panel.min label,.vk-panel.min .pre{display:none}
+.vk-panel.min h4{margin:0}
+@media(max-width:600px){.vk-panel{left:8px;right:8px;width:auto;bottom:8px;padding:10px 14px}.vk-panel label{display:inline-flex;width:49%;font-size:13px;padding:4px 0}.vk-panel input{width:30px;height:18px}.vk-panel input:after{width:12px;height:12px}.vk-panel input:checked:after{left:15px}.vk-panel .pre{margin-top:6px}}
+
+/* 1. Тёмная тема */
+.v-dark section.light{background:#0F2640;color:#F6F2E8}
+.v-dark section.light:nth-of-type(even){background:#0D2239}
+.v-dark .light .muted,.v-dark .light p.muted{color:rgba(246,242,232,.66)}
+.v-dark .light .kicker{color:#D6A25E!important}
+.v-dark .light .card{background:#10283F;border-color:rgba(246,242,232,.08)}
+.v-dark .light .card .q{color:#D6A25E}
+.v-dark .phrase em{color:#D6A25E}
+.v-dark .ladder div{background:#10283F;color:#F6F2E8}
+.v-dark .ladder div span{color:rgba(246,242,232,.6)}
+.v-dark .ladder div i{background:#D6A25E;color:#0B1E33}
+.v-dark .weeks i{background:rgba(246,242,232,.12)}.v-dark .weeks i.c{background:#D6A25E}.v-dark .weeks i.q{background:#F6F2E8}
+.v-dark .wlab{color:rgba(246,242,232,.55)}
+.v-dark .rhythm,.v-dark .rhythm div,.v-dark details{border-color:rgba(246,242,232,.12)}
+.v-dark details p{color:rgba(246,242,232,.72)}
+.v-dark details summary:after{color:#D6A25E}
+.v-dark .light .quote+.who{color:rgba(246,242,232,.6)}
+.v-dark .whochips span{border-color:rgba(246,242,232,.22)}
+.v-dark .ba{color:rgba(246,242,232,.7)}.v-dark .ba b{color:rgba(246,242,232,.45)}.v-dark .ba.now b{color:#D6A25E}.v-dark .ba.now span{color:#F6F2E8}
+.v-dark .case .quote{border-color:rgba(246,242,232,.1)}
+.v-dark .case .avatar{background:#173351}
+.v-dark .case-you{color:#F6F2E8;border-color:rgba(214,162,94,.5)}
+.v-dark .light .btn.ghost{color:#F6F2E8;border-color:rgba(246,242,232,.4)}
+
+/* 2. Золотые акценты */
+.v-gold .hero h1 .gold,.v-gold .tcard .num,.v-gold .tcard .done b,.v-gold .prog .mon{background:linear-gradient(100deg,#F6D9A8 0%,#D6A25E 45%,#A8763A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.v-gold .kicker{display:flex;align-items:center;gap:10px}
+.v-gold .kicker:before{content:"";width:28px;height:1.5px;background:linear-gradient(90deg,#D6A25E,rgba(214,162,94,0))}
+.v-gold .card{box-shadow:inset 0 1px 0 rgba(214,162,94,.45)}
+.v-gold .btn.main{background:linear-gradient(100deg,#E9C287,#D6A25E 50%,#B98443);position:relative;overflow:hidden}
+.v-gold .btn.main:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.45),rgba(255,255,255,0));transform:skewX(-20deg);transition:left .6s}
+.v-gold .btn.main:hover:after{left:120%}
+.v-gold .hero .tag{background:rgba(214,162,94,.1);box-shadow:0 0 24px rgba(214,162,94,.25)}
+.v-gold section+section{border-top:1px solid transparent;border-image:linear-gradient(90deg,rgba(214,162,94,0),rgba(214,162,94,.5),rgba(214,162,94,0)) 1}
+.v-gold .avatar{background:linear-gradient(140deg,#173351,#0B1E33);box-shadow:inset 0 0 0 1.5px rgba(214,162,94,.6)}
+.v-gold .pointa .dots i.on{background:linear-gradient(140deg,#F6D9A8,#B98443)}
+
+/* 3. Микроанимации */
+.v-anim .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.v-anim .rv.in{opacity:1;transform:none}
+.v-anim .card,.v-anim .btn,.v-anim .next-test,.v-anim .case-you{transition:transform .25s ease,box-shadow .25s ease,border-color .2s,opacity .7s ease}
+.v-anim .card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.22)}
+.v-anim .btn:hover{transform:translateY(-2px)}
+.v-anim .hero .mount{animation:vkRise 1.6s cubic-bezier(.2,.7,.2,1) both}
+.v-anim .hero .mount circle{transform-origin:520px 120px;animation:vkSun 2.4s ease both}
+.v-anim .hero h1,.v-anim .hero .lead,.v-anim .hero .row,.v-anim .hero .facts,.v-anim .hero .tag{animation:vkUp .9s cubic-bezier(.2,.7,.2,1) both}
+.v-anim .hero .lead{animation-delay:.12s}.v-anim .hero .row{animation-delay:.24s}.v-anim .hero .facts{animation-delay:.36s}
+.v-anim .weeks i{transition:background .25s}
+.v-anim .weeks:not(.in) i.c,.v-anim .weeks:not(.in) i.q{background:rgba(11,30,51,.12)}
+.v-anim.v-dark .weeks:not(.in) i.c,.v-anim.v-dark .weeks:not(.in) i.q{background:rgba(246,242,232,.12)}
+@keyframes vkRise{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:.9}}
+@keyframes vkSun{from{transform:translateY(40px) scale(.8);opacity:0}to{transform:none;opacity:1}}
+@keyframes vkUp{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.v-anim .rv{opacity:1;transform:none}.v-anim *{animation:none!important}}
+
+/* 4. Горный путь вместо полосы прокрутки */
+.vk-path{display:none;position:fixed;z-index:30;pointer-events:none}
+.v-path .vk-path{display:block}
+.vk-path svg{width:100%;height:100%;overflow:visible}
+.vk-path .trail{fill:none;stroke:rgba(246,242,232,.18);stroke-width:2.5;stroke-dasharray:2 7;stroke-linecap:round}
+.vk-path .done{fill:none;stroke:#D6A25E;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.vk-path .cp{pointer-events:auto;cursor:pointer}
+.vk-path .cp circle{fill:#0B1E33;stroke:rgba(246,242,232,.4);stroke-width:2;transition:fill .3s,stroke .3s}
+.vk-path .cp.on circle{fill:#D6A25E;stroke:#D6A25E}
+.vk-path .cp text{font:700 11px Manrope,sans-serif;fill:rgba(246,242,232,.55);transition:fill .3s}
+.vk-path .cp.on text{fill:#F6F2E8}
+.vk-path .me{fill:#F6F2E8;stroke:#D6A25E;stroke-width:3}
+.vk-path .flag{fill:#D6A25E}
+.vk-path .ridge{fill:rgba(11,30,51,.88);stroke:rgba(214,162,94,.35);stroke-width:1}
+@media(min-width:901px){.vk-path{right:10px;top:120px;bottom:40px;width:120px}.vk-path .h{display:none}}
+@media(max-width:900px){.vk-path{left:0;right:0;bottom:0;height:58px}.vk-path .v{display:none}.v-path .vk-panel{bottom:66px}.v-path footer{padding-bottom:90px}}
+
+/* 5. Видео-герой */
+.vk-vhero{display:none}
+.v-video .vk-vhero{display:block}
+.v-video .hero .mount{display:none}
+.v-video .hero{min-height:min(88vh,760px);display:flex;align-items:center}
+.vk-vhero{position:absolute;right:max(20px,calc(50% - 520px));top:40px;bottom:40px;aspect-ratio:9/16;border-radius:26px;overflow:hidden;border:1.5px solid rgba(214,162,94,.55);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.vk-vhero video{width:100%;height:100%;object-fit:cover;display:block}
+.vk-vhero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,30,51,0) 45%,rgba(11,30,51,.85))}
+.vk-vhero .sub{position:absolute;left:16px;right:16px;bottom:22px;text-align:center;font:800 22px/1.2 Manrope,sans-serif;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6);min-height:2.4em}
+.vk-vhero .sub b{color:#D6A25E}
+.vk-vhero .sub span{display:inline-block;animation:vkUp .35s ease both}
+.vk-vhero .live{position:absolute;left:14px;top:14px;font:700 11px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:rgba(11,30,51,.7);border-radius:99px;padding:6px 10px;color:#F6F2E8}
+.v-video .hero .wrap{width:100%}
+.v-video .hero h1,.v-video .hero p.lead{max-width:min(560px,52%)}
+@media(max-width:900px){
+  .vk-vhero{inset:0;right:0;top:0;bottom:0;aspect-ratio:auto;border-radius:0;border:0;box-shadow:none}
+  .vk-vhero .shade{background:linear-gradient(180deg,rgba(11,30,51,.55),rgba(11,30,51,.78) 55%,rgba(11,30,51,.96))}
+  .vk-vhero .sub{top:auto;bottom:auto;top:18px;font-size:19px;display:none}
+  .v-video .hero h1,.v-video .hero p.lead{max-width:none}
+  .v-video .hero p.lead{color:rgba(246,242,232,.85)}
+}
+</style>
+
+<div class="vk-panel" id="vkPanel">
+  <h4 id="vkHead">Вкус сайта <span id="vkMin">свернуть</span></h4>
+  <label><input type="checkbox" data-v="person">Блок «Узнаёте себя?»</label>
+  <label><input type="checkbox" data-v="dark">Тёмная тема</label>
+  <label><input type="checkbox" data-v="gold">Золотые акценты</label>
+  <label><input type="checkbox" data-v="anim">Микроанимации</label>
+  <label><input type="checkbox" data-v="path">Горный путь</label>
+  <label><input type="checkbox" data-v="video">Видео-герой</label>
+  <div class="pre"><button type="button" data-p="">Как сейчас</button><button type="button" data-p="person,dark,gold,anim,path,video">Всё вместе</button></div>
+</div>
+
+<div class="vk-path" id="vkPath" aria-hidden="true"></div>
+
+<script>
+(function(){
+  var ALL=['person','dark','gold','anim','path','video'];
+  document.body.classList.add('vk');
+  var bar=document.createElement('div'); bar.className='vk-bar'; bar.textContent='Тестовая страница: варианты оформления. Клиенты её не видят, основной сайт не меняется.';
+  document.getElementById('site').insertBefore(bar,document.getElementById('site').firstChild);
+
+  /* --- выбор вариантов: ?v=dark,gold или сохранённое --- */
+  var q=new URLSearchParams(location.search).get('v'), on;
+  if(q!==null) on=q.split(',').filter(function(x){return ALL.indexOf(x)>=0;});
+  else { try{ on=JSON.parse(localStorage.getItem('kt_vkus')||'null'); }catch(e){} if(!on) on=ALL.slice(); if(on.indexOf('person')<0) on.unshift('person'); }
+  var boxes=document.querySelectorAll('#vkPanel input');
+  function apply(){
+    ALL.forEach(function(v){ document.body.classList.toggle('v-'+v,on.indexOf(v)>=0); });
+    boxes.forEach(function(b){ b.checked=on.indexOf(b.dataset.v)>=0; });
+    try{ localStorage.setItem('kt_vkus',JSON.stringify(on)); }catch(e){}
+    var u=new URL(location.href); u.searchParams.set('v',on.join(',')); history.replaceState(null,'',u.pathname+u.search+u.hash);
+    if(on.indexOf('anim')>=0) reveal(); if(on.indexOf('path')>=0) drawPath(); vid();
+  }
+  boxes.forEach(function(b){ b.onchange=function(){ on=ALL.filter(function(v){ return v===b.dataset.v ? b.checked : on.indexOf(v)>=0; }); apply(); }; });
+  document.querySelectorAll('#vkPanel .pre button').forEach(function(b){ b.onclick=function(){ on=b.dataset.p?b.dataset.p.split(','):[]; apply(); }; });
+  document.getElementById('vkHead').onclick=function(){ var p=document.getElementById('vkPanel'); p.classList.toggle('min'); document.getElementById('vkMin').textContent=p.classList.contains('min')?'открыть':'свернуть'; };
+
+  /* --- микроанимации: появление при прокрутке --- */
+  var io=null;
+  function reveal(){
+    if(io) return;
+    var sel='#site section h2, #site section .lead, #site .card, #site .ladder div, #site .rhythm div, #site details, #site .phrase, #site .next-test, #site .pointa, #site .case-you, #site .whochips, #site .ptime li, #site .pthinks button, #site .pwant div';
+    var els=document.querySelectorAll(sel);
+    io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(el){ if(el.closest('.hero')) return; el.classList.add('rv');
+      var sib=el.parentElement?Array.prototype.indexOf.call(el.parentElement.children,el):0; el.style.transitionDelay=Math.min(sib,5)*70+'ms'; io.observe(el); });
+    var w=document.getElementById('weeks');
+    if(w){ var wi=w.querySelectorAll('i'); wi.forEach(function(i,k){ i.style.transitionDelay=(k*25)+'ms'; });
+      new IntersectionObserver(function(es,o){ es.forEach(function(e){ if(e.isIntersecting){ w.classList.add('in'); o.disconnect(); } }); },{threshold:.5}).observe(w); }
+  }
+
+  /* --- горный путь --- */
+  var CP=[['you','Это Вы'],['tests','Точка А'],['system','Система'],['program','Программа'],['how','Клуб'],['club-people','Люди'],['price','Вступить']];
+  var built=false, pv, ph;
+  function buildPath(){
+    if(built) return; built=true;
+    // вертикальный (компьютер): тропа зигзагом снизу вверх к вершине
+    var V='M60 980 C 20 930, 100 890, 70 840 S 20 740, 62 690 S 110 590, 58 540 S 14 440, 60 390 S 104 290, 58 240 S 30 120, 60 40';
+    var H='M0 54 L60 40 L95 46 L150 28 L190 36 L250 18 L300 30 L360 12 L400 22 L460 8';
+    document.getElementById('vkPath').innerHTML=
+      '<svg class="v" viewBox="0 0 120 1020" preserveAspectRatio="none"><path class="trail" d="'+V+'"/><path class="done" d="'+V+'"/><g class="cps"></g><path class="flag" d="M60 40 L60 10 L84 18 L60 26Z"/><circle class="me" r="7"/></svg>'+
+      '<svg class="h" viewBox="0 0 460 58" preserveAspectRatio="none"><path class="ridge" d="'+H+' L460 58 L0 58Z"/><path class="trail" d="'+H+'"/><path class="done" d="'+H+'"/><circle class="me" r="5"/></svg>';
+    pv=prep(document.querySelector('#vkPath svg.v')); ph=prep(document.querySelector('#vkPath svg.h'));
+    var g=document.querySelector('#vkPath svg.v .cps'), h='';
+    CP.forEach(function(c,i){ var p=pv.path.getPointAtLength(pv.len*(i+1)/(CP.length+1)); h+='<g class="cp" data-id="'+c[0]+'"><circle cx="'+p.x+'" cy="'+p.y+'" r="6.5"/><text x="'+(p.x<60?p.x+12:p.x-12)+'" y="'+(p.y+4)+'" text-anchor="'+(p.x<60?'start':'end')+'">'+c[1]+'</text></g>'; });
+    g.innerHTML=h;
+    g.querySelectorAll('.cp').forEach(function(el){ el.onclick=function(){ var s=document.getElementById(el.dataset.id); if(s) s.scrollIntoView({behavior:'smooth'}); }; });
+    window.addEventListener('scroll',drawPath,{passive:true}); window.addEventListener('resize',drawPath);
+  }
+  function prep(svg){ var p=svg.querySelectorAll('path.done')[0], len=p.getTotalLength(); p.style.strokeDasharray=len; p.style.strokeDashoffset=len; return {svg:svg,path:p,len:len,me:svg.querySelector('.me')}; }
+  function setP(o,f,vert){ var L=o.len*f; o.path.style.strokeDashoffset=o.len-L; var pt=o.path.getPointAtLength(vert?o.len-L:L);
+    // вертикальную тропу рисуем снизу вверх: путь задан снизу, длина от начала
+    if(vert){ pt=o.path.getPointAtLength(L); } o.me.setAttribute('cx',pt.x); o.me.setAttribute('cy',pt.y); }
+  function drawPath(){
+    buildPath();
+    var max=document.documentElement.scrollHeight-innerHeight, f=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+    setP(pv,f,true); setP(ph,f,false);
+    var mid=innerHeight*.45;
+    document.querySelectorAll('#vkPath .cp').forEach(function(el){ var s=document.getElementById(el.dataset.id); el.classList.toggle('on',!!s && s.getBoundingClientRect().top<mid); });
+  }
+
+  /* --- видео-герой --- */
+  var vb=null, subT=null;
+  var SUBS=['Можно очень <b>эффективно</b>','идти <b>не туда</b>','Поэтому начинаем','с <b>точки А</b>','3 минуты, <b>бесплатно</b>'];
+  function vid(){
+    var hero=document.getElementById('top');
+    if(!vb){ vb=document.createElement('div'); vb.className='vk-vhero';
+      vb.innerHTML='<video src="hero.mp4" poster="hero.jpg" muted loop playsinline autoplay preload="metadata"></video><div class="shade"></div><span class="live">Клуб · будни</span><div class="sub" id="vkSub"></div>';
+      hero.insertBefore(vb,hero.firstChild); }
+    var v=vb.querySelector('video');
+    if(on.indexOf('video')>=0){ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){});
+      if(!subT){ var i=0, s=document.getElementById('vkSub'); var tick=function(){ s.innerHTML='<span>'+SUBS[i%SUBS.length]+'</span>'; i++; }; tick(); subT=setInterval(tick,1600); } }
+    else { v.pause(); if(subT){ clearInterval(subT); subT=null; } }
+  }
+  if(innerWidth<=600){ document.getElementById('vkPanel').classList.add('min'); document.getElementById('vkMin').textContent='открыть'; }
+  apply();
+})();
+</script>
+
+</body>
+</html>
