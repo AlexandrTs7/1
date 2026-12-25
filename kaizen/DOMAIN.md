@@ -11,4 +11,6 @@
 - DNS: домен на ns1–ns3.hoster.kz, A-записи kaizen-track.pro и www → IP сервера Plesk.
 - HTTPS: Plesk → kaizen-track.pro → SSL/TLS → Let's Encrypt.
 
+- Практики «Итоги 2026» для участников клуба: `/itogi/` (папка `kaizen/itogi/`, закрыта от поисковиков, ссылку давать только участникам).
+
 Ссылки для роликов: `https://kaizen-track.pro/rul/?src=КОДОВОЕ_СЛОВО`.
