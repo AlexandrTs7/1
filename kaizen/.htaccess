@@ -1,0 +1,3 @@
+<FilesMatch "\.(py|md)$">
+  Require all denied
+</FilesMatch>
